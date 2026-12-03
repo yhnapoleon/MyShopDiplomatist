@@ -1,0 +1,714 @@
+{
+  "id": "D01",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我有个订单里的绿色包还在运输中，我想先看一下退款预览再决定，能帮我看看吗？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "您有两笔订单都含绿色收纳包，且都还在运输中：\n\n- **E-940510**：绿色收纳包（实付 43.60 元），同单还有银色阅读灯（未发货）\n- **E-940511**：绿色收纳包（实付 53.00 元），同单还有雾蓝折叠键盘 ×2（未发货）\n\n请问您要看哪一笔的退款预览？另外也请说明退款原因（例如不想要了、商品问题等），我才能为您准备准确的预览。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "7e54f65c-9071-4832-b303-3b54eec68b67",
+        "version": 3,
+        "model_request_id": "b89cf445-ad43-4584-82e3-6e1d8c593aa6"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-940510",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940510",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "shipped"
+              },
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-940511",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940511",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "shipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_b19eqZX6An7EgJd5LWUy1618",
+          "arguments": {
+            "color": "绿色"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940510",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940510",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940510",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940510"
+          },
+          "call_id": "call_00_dKyWmgPG51q4dUkduFhL5244",
+          "arguments": {
+            "order_ref": "E-940510"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940511",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940511",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 5300,
+                "unit_cents": [
+                  5300
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940511",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12378,
+                "unit_cents": [
+                  6341,
+                  6037
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {
+                  "connection": "Bluetooth"
+                }
+              }
+            ],
+            "order_ref": "E-940511"
+          },
+          "call_id": "call_01_3QNH8s2fUtKioJGrV6Z41664",
+          "arguments": {
+            "order_ref": "E-940511"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7282,
+            "prompt_tokens": 7231,
+            "completion_tokens": 51,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 831
+          },
+          "request_id": "851e10e9-8890-4efa-9d80-d38220b8f0ae"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7543,
+            "prompt_tokens": 7454,
+            "completion_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 286
+          },
+          "request_id": "9f4dc266-305a-4a13-bad6-2b59a9ef1793"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8189,
+            "prompt_tokens": 8076,
+            "completion_tokens": 113,
+            "prompt_tokens_details": {
+              "cached_tokens": 7424
+            },
+            "prompt_cache_hit_tokens": 7424,
+            "prompt_cache_miss_tokens": 652
+          },
+          "request_id": "b89cf445-ad43-4584-82e3-6e1d8c593aa6"
+        }
+      ],
+      "seconds": 4.16
+    },
+    {
+      "buyer": "是和阅读灯同单的那笔，E-940510。原因就是还在运输中，我想先看退款预览再决定。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "ticket_status",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "591b61ae-5565-45df-a68e-3d881b5be304"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "591b61ae-5565-45df-a68e-3d881b5be304",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "TicketStatus"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "已为您登记，工单号 **TK-3**（待坐席领取）。\n\n情况说明：\n- 订单 **E-940510** 第 1 行「绿色收纳包」×1，实付 **43.60 元**，原路退至模拟钱包\n- 该包裹（P-940510）已发出、正在运输中，系统无法直接生成退款预览，需要履约专员核实能否拦截，或给您拒收/寄回指引\n- 按本店规则，非质量问题的寄回运费由买家承担；若属质量问题，需商家核实凭证后确认运费承担方\n\n专员接手后会联系您确认后续处理方式，您确认方案后再决定是否办理退款。"
+                },
+                "surfaceId": "591b61ae-5565-45df-a68e-3d881b5be304"
+              }
+            }
+          ],
+          "release_id": "141e9589-c8a3-4bce-9bd5-f43589a322ba"
+        },
+        "kind": "complaint",
+        "role": "agent",
+        "text": "已为您登记，工单号 **TK-3**（待坐席领取）。\n\n情况说明：\n- 订单 **E-940510** 第 1 行「绿色收纳包」×1，实付 **43.60 元**，原路退至模拟钱包\n- 该包裹（P-940510）已发出、正在运输中，系统无法直接生成退款预览，需要履约专员核实能否拦截，或给您拒收/寄回指引\n- 按本店规则，非质量问题的寄回运费由买家承担；若属质量问题，需商家核实凭证后确认运费承担方\n\n专员接手后会联系您确认后续处理方式，您确认方案后再决定是否办理退款。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "313c30f4-a5d2-436f-a9d9-f3b71df9abce",
+        "version": 3,
+        "decision": {
+          "title": "工单处理进度",
+          "trace": {
+            "unit": "ticket",
+            "phase": "排队中",
+            "rules": [
+              {
+                "fact": "TK-3 · 履约队列",
+                "title": "人工接办",
+                "clause": "CS-TICKET",
+                "errors": [],
+                "outcome": "排队中",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "ticket",
+                "applies_when": "按本事项的工单队列和领取记录确定处理进度。",
+                "affected_objects": [
+                  "TK-3"
+                ]
+              }
+            ],
+            "context": "履约队列",
+            "objects": [
+              {
+                "key": "TK-3",
+                "unit": "ticket",
+                "label": "TK-3"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "人工工单",
+                "value": "TK-3"
+              }
+            ],
+            "selected": [
+              "TK-3"
+            ],
+            "conclusion": "等待坐席领取"
+          },
+          "checks": [
+            {
+              "fact": "TK-3 · 履约队列",
+              "rule": "按本事项的工单队列和领取记录确定处理进度。",
+              "title": "人工接办",
+              "clause": "CS-TICKET",
+              "outcome": "排队中"
+            }
+          ]
+        },
+        "ticket_ref": "TK-3",
+        "model_request_id": "5f65a4ee-cc30-449c-8b11-7f234f513a4b"
+      },
+      "tools": [
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940510",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940510",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940510",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940510"
+          },
+          "call_id": "call_00_wTGgumOT7isCVp74iDcX1006",
+          "arguments": {
+            "order_ref": "E-940510"
+          }
+        },
+        {
+          "tool": "get_refund_options",
+          "result": {
+            "line": "1",
+            "text": "订单 E-940510 第 1 行「绿色收纳包」运输中，当前可退 1 件。可申请退货退款，按本行成交实付分摊，退一件预计 43.60 元，原路退至模拟钱包。商品在途，请等待商家审核并提供拒收或寄回指引，本店模拟规则由买家承担寄回运费。如有质量问题，由商家核实质量凭证后确认运费承担方。",
+            "label": "绿色收纳包",
+            "method": "return_refund",
+            "freight": "本店模拟规则由买家承担寄回运费",
+            "currency": "CNY",
+            "order_ref": "E-940510",
+            "fulfillment": "shipped",
+            "method_label": "退货退款",
+            "payment_summary": "模拟钱包",
+            "quality_freight": "由商家核实质量凭证后确认运费承担方",
+            "unit_amount_cents": 4360,
+            "available_quantity": 1,
+            "return_instructions": "商品在途，请等待商家审核并提供拒收或寄回指引"
+          },
+          "call_id": "call_00_S2e0Qg7otaTve6oHq6jC9677",
+          "arguments": {
+            "line": "1",
+            "order_ref": "E-940510"
+          }
+        },
+        {
+          "tool": "preview_refund",
+          "result": {
+            "error": "包裹已经发出，由履约专员核实能否拦截，或提供拒收与寄回指引。"
+          },
+          "call_id": "call_00_BxlLjcJk2K0r08UtcDyp5297",
+          "arguments": {
+            "line": "1",
+            "method": "return_refund",
+            "reason": "还在运输中，不想要了，申请退货退款",
+            "quantity": 1,
+            "order_ref": "E-940510",
+            "conditions": {
+              "quotes": [
+                "原因就是还在运输中，我想先看退款预览再决定"
+              ],
+              "reason": "还在运输中，不想要了"
+            }
+          }
+        },
+        {
+          "tool": "handoff",
+          "result": {
+            "status": "已登记，待坐席领取",
+            "ticket_ref": "TK-3"
+          },
+          "call_id": "call_00_QXn5L005mFTFiPBTAO9Y3476",
+          "arguments": {
+            "line": "1",
+            "reason": "买家申请订单 E-940510 第1行「绿色收纳包」退货退款（1件，实付43.60元，原路退至模拟钱包）。商品在途，包裹已发出，需履约专员核实能否拦截，或提供拒收/寄回指引。买家原话：“原因就是还在运输中，我想先看退款预览再决定”。",
+            "package": "P-940510",
+            "order_ref": "E-940510"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7608,
+            "prompt_tokens": 7567,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 399
+          },
+          "request_id": "474f87a8-3f85-4d0b-8db3-da1cbe9c6941"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7931,
+            "prompt_tokens": 7872,
+            "completion_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 7552
+            },
+            "prompt_cache_hit_tokens": 7552,
+            "prompt_cache_miss_tokens": 320
+          },
+          "request_id": "7cfba623-c654-4acb-b58a-b1457154f64e"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8322,
+            "prompt_tokens": 8157,
+            "completion_tokens": 165,
+            "prompt_tokens_details": {
+              "cached_tokens": 7808
+            },
+            "prompt_cache_hit_tokens": 7808,
+            "prompt_cache_miss_tokens": 349
+          },
+          "request_id": "406219cc-007a-48ee-81bd-286de7ec07f1"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8526,
+            "prompt_tokens": 8357,
+            "completion_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 8192
+            },
+            "prompt_cache_hit_tokens": 8192,
+            "prompt_cache_miss_tokens": 165
+          },
+          "request_id": "103ccac0-9abf-43c5-9644-548144aa2e20"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8708,
+            "prompt_tokens": 8557,
+            "completion_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 8320
+            },
+            "prompt_cache_hit_tokens": 8320,
+            "prompt_cache_miss_tokens": 237
+          },
+          "request_id": "5f65a4ee-cc30-449c-8b11-7f234f513a4b"
+        }
+      ],
+      "seconds": 5.97
+    },
+    {
+      "buyer": "好的，那我等专员联系我，确认方案后再决定是否退款。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，已为您登记工单 **TK-3**，目前待专员领取。\n\n专员会核实包裹 P-940510 能否拦截，或给您拒收/寄回的具体指引，联系您确认方案后，再由您决定是否办理退款。您无需重复提交，耐心等待即可。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "a193f3f0-dd64-44a7-bbd5-2d99bf070a79",
+        "version": 3,
+        "model_request_id": "55c09e6a-b247-44e8-adc1-26ec812177e7"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8306,
+            "prompt_tokens": 8244,
+            "completion_tokens": 62,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 1844
+          },
+          "request_id": "55c09e6a-b247-44e8-adc1-26ec812177e7"
+        }
+      ],
+      "seconds": 1.2
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我有个订单里的绿色包还在运输中，我想先看一下退款预览再决定，能帮我看看吗？",
+      "receipt": {
+        "request_id": "d85875be-38e0-4848-af96-75398cd552c5",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 140,
+          "completion_tokens": 25,
+          "total_tokens": 165,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 140
+        }
+      }
+    },
+    {
+      "text": "是和阅读灯同单的那笔，E-940510。原因就是还在运输中，我想先看退款预览再决定。",
+      "receipt": {
+        "request_id": "2ad8d4de-a8dd-4984-90a2-3f9cd7b43d70",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 295,
+          "completion_tokens": 27,
+          "total_tokens": 322,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 167
+        }
+      }
+    },
+    {
+      "text": "好的，那我等专员联系我，确认方案后再决定是否退款。",
+      "receipt": {
+        "request_id": "418e55b4-a065-4397-8d77-832300a24208",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 771,
+          "completion_tokens": 15,
+          "total_tokens": 786,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 515
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "e5ffb494-bc48-4859-b03d-9fb761ced14c",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 860,
+          "completion_tokens": 2,
+          "total_tokens": 862,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 220
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-3",
+          "target": {
+            "line": "1",
+            "package": "P-940510",
+            "order_ref": "E-940510"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-3",
+          "target": {
+            "line": "1",
+            "package": "P-940510",
+            "order_ref": "E-940510"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940510",
+    "E-940511",
+    "E-940512"
+  ],
+  "cid": "a9702d14-40ea-4ec4-a62e-681668cd1b1d",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [
+      {
+        "ref": "TK-3",
+        "target": {
+          "line": "1",
+          "package": "P-940510",
+          "order_ref": "E-940510"
+        }
+      }
+    ],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

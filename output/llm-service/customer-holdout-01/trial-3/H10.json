@@ -1,0 +1,654 @@
+{
+  "id": "H10",
+  "trial": 3,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我有个订单想找人工核查一下物流。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "您好，可以帮您转专员核查物流。为了准确交接，麻烦您提供一下订单号，或者告诉我商品名称，我先帮您定位订单和包裹信息。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "57446b1f-bae8-4e16-b420-f7129bbdfd20",
+        "version": 3,
+        "model_request_id": "c6073d58-9c5d-4577-b2b6-2799ce9506d8"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7249,
+            "prompt_tokens": 7214,
+            "completion_tokens": 35,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 814
+          },
+          "request_id": "c6073d58-9c5d-4577-b2b6-2799ce9506d8"
+        }
+      ],
+      "seconds": 1.43
+    },
+    {
+      "buyer": "订单里是银色阅读灯和绿色收纳包，我想核查的是这个绿色收纳包的物流，和我自己看到的不一致。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "ticket_status",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "49de29c2-a1e5-4f57-83e3-c61995ff8d10"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "49de29c2-a1e5-4f57-83e3-c61995ff8d10",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "TicketStatus"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "已为您登记转专员核查，工单号 TK-1（状态：已登记，待坐席领取）。\n\n我这边查到的情况：\n- 订单 E-940100 中，绿色收纳包（第1行）已发货，包裹号 P-940100；\n- 系统轨迹只有一条：2026-12-01 09:10「派送中 · 青石桥站」，没有送达扫描，也没有预计或承诺送达时间；\n- 该包裹与订单的关联状态标记为「需核实」，所以确实需要专员进一步核对实际物流。\n\n同单的银色阅读灯目前还未发货，不在本次核查范围内。专员领取后会按包裹 P-940100 跟进，有结果会通过该工单回复您。"
+                },
+                "surfaceId": "49de29c2-a1e5-4f57-83e3-c61995ff8d10"
+              }
+            }
+          ],
+          "release_id": "2dad17ae-c851-4f72-8114-4012061ebf9b"
+        },
+        "kind": "complaint",
+        "role": "agent",
+        "text": "已为您登记转专员核查，工单号 TK-1（状态：已登记，待坐席领取）。\n\n我这边查到的情况：\n- 订单 E-940100 中，绿色收纳包（第1行）已发货，包裹号 P-940100；\n- 系统轨迹只有一条：2026-12-01 09:10「派送中 · 青石桥站」，没有送达扫描，也没有预计或承诺送达时间；\n- 该包裹与订单的关联状态标记为「需核实」，所以确实需要专员进一步核对实际物流。\n\n同单的银色阅读灯目前还未发货，不在本次核查范围内。专员领取后会按包裹 P-940100 跟进，有结果会通过该工单回复您。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "62559003-a6dd-4c4e-8ae5-99e80baf5623",
+        "version": 3,
+        "decision": {
+          "title": "工单处理进度",
+          "trace": {
+            "unit": "ticket",
+            "phase": "排队中",
+            "rules": [
+              {
+                "fact": "TK-1 · 履约队列",
+                "title": "人工接办",
+                "clause": "CS-TICKET",
+                "errors": [],
+                "outcome": "排队中",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "ticket",
+                "applies_when": "按本事项的工单队列和领取记录确定处理进度。",
+                "affected_objects": [
+                  "TK-1"
+                ]
+              }
+            ],
+            "context": "履约队列",
+            "objects": [
+              {
+                "key": "TK-1",
+                "unit": "ticket",
+                "label": "TK-1"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "人工工单",
+                "value": "TK-1"
+              }
+            ],
+            "selected": [
+              "TK-1"
+            ],
+            "conclusion": "等待坐席领取"
+          },
+          "checks": [
+            {
+              "fact": "TK-1 · 履约队列",
+              "rule": "按本事项的工单队列和领取记录确定处理进度。",
+              "title": "人工接办",
+              "clause": "CS-TICKET",
+              "outcome": "排队中"
+            }
+          ]
+        },
+        "ticket_ref": "TK-1",
+        "model_request_id": "7be1144c-19c2-473c-96cd-14cfc6a358b1"
+      },
+      "tools": [
+        {
+          "tool": "find_shared_orders",
+          "result": {
+            "orders": [
+              {
+                "items": [
+                  {
+                    "line": "1",
+                    "color": "绿色",
+                    "product": "绿色收纳包"
+                  },
+                  {
+                    "line": "2",
+                    "color": "银色",
+                    "product": "银色阅读灯"
+                  }
+                ],
+                "order_ref": "E-940100"
+              }
+            ]
+          },
+          "call_id": "call_00_k73PSxG15vNHGcj3Oc5Y4060",
+          "arguments": {
+            "terms": [
+              "银色阅读灯",
+              "绿色收纳包"
+            ]
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940100",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940100",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940100",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940100"
+          },
+          "call_id": "call_00_VlxKpgY5QYPKlFyHvuND9318",
+          "arguments": {
+            "order_ref": "E-940100"
+          }
+        },
+        {
+          "tool": "get_shipment",
+          "result": {
+            "sku": "hold-01",
+            "line": "1",
+            "color": "绿色",
+            "label": "绿色收纳包",
+            "status": "派送中 · 青石桥站",
+            "package": "P-940100",
+            "version": 1,
+            "packages": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "label": "绿色收纳包",
+                "scans": [
+                  {
+                    "source": "模拟承运商轨迹",
+                    "status": "派送中 · 青石桥站",
+                    "scanned_at": "2026-12-01 09:10"
+                  }
+                ],
+                "source": "模拟承运商轨迹",
+                "status": "派送中 · 青石桥站",
+                "package": "P-940100",
+                "quantity": null,
+                "scanned_at": "2026-12-01 09:10",
+                "promised_at": null,
+                "estimated_at": null,
+                "delivery_scan": null
+              }
+            ],
+            "quantity": 1,
+            "order_ref": "E-940100",
+            "placed_at": "2026-11-29 00:00:00",
+            "scanned_at": "2026-12-01 09:10",
+            "fulfillment": "shipped",
+            "link_status": "needs_verification",
+            "unassigned_quantity": null,
+            "canceled_before_ship": 0
+          },
+          "call_id": "call_00_elQiE46b2aiufgpdt2KF9663",
+          "arguments": {
+            "line": "1",
+            "package": "P-940100",
+            "order_ref": "E-940100"
+          }
+        },
+        {
+          "tool": "handoff",
+          "result": {
+            "status": "已登记，待坐席领取",
+            "ticket_ref": "TK-1"
+          },
+          "call_id": "call_00_1OXv8h4SwmtOqYZHEREJ0167",
+          "arguments": {
+            "line": "1",
+            "reason": "买家要求人工核查绿色收纳包物流，称与本人看到的不一致。订单E-940100第1行绿色收纳包（包裹P-940100）系统显示2026-12-01 09:10“派送中·青石桥站”，包裹关联状态为needs_verification，无送达扫描、无预计/承诺送达时间，需专员核实实际物流。",
+            "package": "P-940100",
+            "order_ref": "E-940100"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7429,
+            "prompt_tokens": 7372,
+            "completion_tokens": 57,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 204
+          },
+          "request_id": "facb3c63-c42a-49db-803b-3e868c1fbccd"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7528,
+            "prompt_tokens": 7487,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 191
+          },
+          "request_id": "94e1ed59-bb85-4816-9438-ab546f05807f"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7870,
+            "prompt_tokens": 7792,
+            "completion_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 7424
+            },
+            "prompt_cache_hit_tokens": 7424,
+            "prompt_cache_miss_tokens": 368
+          },
+          "request_id": "1bfead11-a280-436b-b523-1c8f86a89346"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8298,
+            "prompt_tokens": 8125,
+            "completion_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 7808
+            },
+            "prompt_cache_hit_tokens": 7808,
+            "prompt_cache_miss_tokens": 317
+          },
+          "request_id": "914576e5-45a5-4394-b05f-49dbcf1d6607"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8486,
+            "prompt_tokens": 8329,
+            "completion_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 8192
+            },
+            "prompt_cache_hit_tokens": 8192,
+            "prompt_cache_miss_tokens": 137
+          },
+          "request_id": "7be1144c-19c2-473c-96cd-14cfc6a358b1"
+        }
+      ],
+      "seconds": 8.19
+    },
+    {
+      "buyer": "好的，那我想确认两点：这个交接编号就是 TK-1 对吧？另外现在是不是还没有专员接单，只是排队等领取？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "是的，两点都确认：\n\n1. **交接编号就是 TK-1**，对应订单 E-940100 第1行绿色收纳包（包裹 P-940100）的物流核查。\n2. **目前还没有专员接单**，工单状态是「排队中」，等待坐席领取，尚未有人接手处理。\n\n另外提醒一下：该队列的服务时间是北京时间 10:00–19:00，现在是 19:05，已不在服务时段内，所以领取会等到下一个服务时段。有结果会通过 TK-1 回复您。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "7bc4212c-e833-4662-9be1-e645cf571571",
+        "version": 3,
+        "model_request_id": "b49a8968-df62-43a8-9523-96f6001ebace"
+      },
+      "tools": [
+        {
+          "tool": "get_ticket",
+          "result": {
+            "ref": "TK-1",
+            "opens": "10:00",
+            "owner": "queue",
+            "phase": "open",
+            "queue": "履约",
+            "closes": "19:00",
+            "result": null,
+            "status": "排队中",
+            "case_id": "62559003-a6dd-4c4e-8ae5-99e80baf5623",
+            "in_hours": false,
+            "next_step": "等待坐席领取",
+            "queued_at": "2026-12-01 19:05:43.636762+08:00",
+            "claimed_at": null,
+            "created_at": "2026-12-01 19:05:43.636762+08:00",
+            "last_reply": null,
+            "service_hours": "模拟服务时间 10:00–19:00（北京时间）",
+            "escalation_ref": null,
+            "conversation_id": "42434ee5-f9bc-421b-b79e-28e21b7adcc7"
+          },
+          "call_id": "call_00_ShXCaxRP8U7vwt9tkT9N7730",
+          "arguments": {
+            "ticket_ref": "TK-1"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8122,
+            "prompt_tokens": 8080,
+            "completion_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 1680
+          },
+          "request_id": "4090f308-d47c-4528-b53a-13c33c1a8a87"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8446,
+            "prompt_tokens": 8328,
+            "completion_tokens": 118,
+            "prompt_tokens_details": {
+              "cached_tokens": 8064
+            },
+            "prompt_cache_hit_tokens": 8064,
+            "prompt_cache_miss_tokens": 264
+          },
+          "request_id": "b49a8968-df62-43a8-9523-96f6001ebace"
+        }
+      ],
+      "seconds": 3.31
+    },
+    {
+      "buyer": "明白了，交接编号 TK-1，目前还在排队、没有专员接手。那我等下一个服务时段再看，谢谢。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，您理解得没错：交接编号 TK-1，目前仍在排队，还没有专员接手。下一个服务时段（北京时间 10:00–19:00）内会有坐席领取处理，有结果会通过 TK-1 回复您。\n\n感谢您的耐心等待，祝您生活愉快！",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "7bc4212c-e833-4662-9be1-e645cf571571",
+        "version": 5,
+        "model_request_id": "f1e20c79-f9d6-46f1-809e-7d6b10205293"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8479,
+            "prompt_tokens": 8416,
+            "completion_tokens": 63,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 1248
+          },
+          "request_id": "f1e20c79-f9d6-46f1-809e-7d6b10205293"
+        }
+      ],
+      "seconds": 1.29
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我有个订单想找人工核查一下物流。",
+      "receipt": {
+        "request_id": "3d55833c-9e0e-49ea-9038-0ac737dafc10",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 12,
+          "total_tokens": 156,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 144
+        }
+      }
+    },
+    {
+      "text": "订单里是银色阅读灯和绿色收纳包，我想核查的是这个绿色收纳包的物流，和我自己看到的不一致。",
+      "receipt": {
+        "request_id": "06787633-f05b-4173-999a-44653f6dc784",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 200,
+          "completion_tokens": 26,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 200
+        }
+      }
+    },
+    {
+      "text": "好的，那我想确认两点：这个交接编号就是 TK-1 对吧？另外现在是不是还没有专员接单，只是排队等领取？",
+      "receipt": {
+        "request_id": "d14b610b-9de6-46d4-83e0-95630c121f98",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 687,
+          "completion_tokens": 30,
+          "total_tokens": 717,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 559
+        }
+      }
+    },
+    {
+      "text": "明白了，交接编号 TK-1，目前还在排队、没有专员接手。那我等下一个服务时段再看，谢谢。",
+      "receipt": {
+        "request_id": "8464f3fc-cd9f-4ab6-9cfc-f3fd05c4c822",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 852,
+          "completion_tokens": 25,
+          "total_tokens": 877,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 212
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "8bd5f39f-1712-467a-ad87-3a2f35127ece",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 952,
+          "completion_tokens": 2,
+          "total_tokens": 954,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 184
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "1",
+            "package": "P-940100",
+            "order_ref": "E-940100"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "1",
+            "package": "P-940100",
+            "order_ref": "E-940100"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "1",
+            "package": "P-940100",
+            "order_ref": "E-940100"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940100",
+    "E-940101",
+    "E-940102"
+  ],
+  "cid": "42434ee5-f9bc-421b-b79e-28e21b7adcc7",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [
+      {
+        "ref": "TK-1",
+        "target": {
+          "line": "1",
+          "package": "P-940100",
+          "order_ref": "E-940100"
+        }
+      }
+    ],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

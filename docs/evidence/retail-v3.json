@@ -1,0 +1,1525 @@
+{
+  "status": "passed",
+  "total": {
+    "tasks": 40,
+    "slots": 120,
+    "successes": 106,
+    "three_of_three": 29
+  },
+  "business": {
+    "退货": {
+      "tasks": 8,
+      "slots": 24,
+      "successes": 24,
+      "three_of_three": 8
+    },
+    "换货": {
+      "tasks": 10,
+      "slots": 30,
+      "successes": 25,
+      "three_of_three": 6
+    },
+    "转人工": {
+      "tasks": 2,
+      "slots": 6,
+      "successes": 6,
+      "three_of_three": 2
+    },
+    "改订单地址": {
+      "tasks": 7,
+      "slots": 21,
+      "successes": 19,
+      "three_of_three": 5
+    },
+    "复合办理": {
+      "tasks": 13,
+      "slots": 39,
+      "successes": 35,
+      "three_of_three": 9
+    },
+    "取消订单": {
+      "tasks": 5,
+      "slots": 15,
+      "successes": 12,
+      "three_of_three": 3
+    },
+    "改账户地址": {
+      "tasks": 4,
+      "slots": 12,
+      "successes": 11,
+      "three_of_three": 3
+    },
+    "改商品规格": {
+      "tasks": 15,
+      "slots": 45,
+      "successes": 40,
+      "three_of_three": 10
+    },
+    "改支付方式": {
+      "tasks": 1,
+      "slots": 3,
+      "successes": 3,
+      "three_of_three": 1
+    },
+    "查询或拒绝": {
+      "tasks": 3,
+      "slots": 9,
+      "successes": 7,
+      "three_of_three": 2
+    }
+  },
+  "minimum_successes": {
+    "退货": 18,
+    "换货": 23,
+    "改订单地址": 16,
+    "取消订单": 12,
+    "改商品规格": 34
+  },
+  "previously_run": {
+    "tasks": 9,
+    "slots": 27,
+    "successes": 24,
+    "three_of_three": 7
+  },
+  "remaining_31": {
+    "tasks": 31,
+    "slots": 93,
+    "successes": 82,
+    "three_of_three": 22
+  },
+  "batches": [
+    "01\\results.json",
+    "02\\results.json",
+    "03\\results.json",
+    "04\\results.json",
+    "05\\results.json",
+    "06\\results.json",
+    "07\\reconciled.json",
+    "08\\reconciled.json"
+  ],
+  "trials": {
+    "5": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "6492fa44-cb80-4e6b-ae35-497d888a9dc8"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "37cf877c-084f-4488-9c40-321dbe2e6e56"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "1bbcf275-aa4a-4923-a00e-cbdf626b63d1"
+      }
+    },
+    "9": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "2617bc33-ff14-48d9-8ca5-4d85468d83dd"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c803b7eb-4683-4a7b-bf13-a6179b8e5c66"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "6cc1f01e-5a24-4adc-a349-6b3dfa507fb0"
+      }
+    },
+    "12": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "d7935c8d-e005-4937-b91e-db9d2ddd3818"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "da7e8b45-346c-42bc-84bb-42400f33bfc1"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "107cf3c2-d184-42aa-9028-095a28c61efe"
+      }
+    },
+    "17": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "d4f4c003-4662-4607-a3a8-5e9c83d8c33b"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "9a40b4ea-5206-4a6b-b23a-587cf727adf7"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "39f64015-61dc-457b-b0b4-80656085ca68"
+      }
+    },
+    "18": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "49c4e4d0-aebd-4a47-bacb-cd9283b15973"
+      },
+      "1": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8a1fab47-f5d5-49c2-949f-77c9419f32ff"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "3655b301-b928-4c14-976e-250084c630fc"
+      }
+    },
+    "26": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c407c4b9-4771-4202-a728-cd3de6cb374e"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "b9bdedb0-26a0-48d5-a352-455e096b8da0"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "24ce0bc2-ab3f-4457-b35a-d37f3d02e5cc"
+      }
+    },
+    "27": {
+      "0": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "32df0c17-0e7e-4e4e-adfe-7f7ae2668cc2"
+      },
+      "1": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "5b40f27d-35fc-4e70-bde3-14ceae767539"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "b2471b5d-d47b-4fd6-94c1-6b875383fa02"
+      }
+    },
+    "32": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "36475103-7f25-4dc2-89a5-03c1af8d2f03"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "a45e305e-50c8-45ac-9cb3-5b0d4c3fddb3"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "0b7a9a17-9bab-4e9f-8310-dc8268ff7892"
+      }
+    },
+    "33": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "588531aa-ae69-4567-9c43-2957aeb47712"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "ebd096fb-9f7a-41ca-8e90-87ee48c6d812"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "489338f3-505d-4894-af04-787ae0a35c90"
+      }
+    },
+    "36": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "3f23def0-88e8-43c7-bb66-1f44ac64b630"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "b5b08ddb-574b-4390-a511-c7e21618fd47"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "318103a9-c8ad-473e-b083-521f95396326"
+      }
+    },
+    "38": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "e0168352-52a5-4574-a110-62e581074e8d"
+      },
+      "1": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "10ce03e2-a975-4fc5-a1a7-f68a2e86c3ca"
+      },
+      "2": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "f25fd674-4ece-4fa2-a8c6-007ee9b09328"
+      }
+    },
+    "39": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "595768e2-d26c-4756-aa4a-f6d3050ee64e"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "4d54596a-c4a5-40c8-be17-505e1432c588"
+      },
+      "2": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 0.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "16058598-7ffc-4086-b8f1-e472f5aa1b2c"
+      }
+    },
+    "40": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "b9505ae9-ee4f-45a6-87fc-a7b54f590c9e"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "ac048be2-2db4-428d-8745-566beae72b00"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "82953fe0-32df-4ccf-994b-33e2f7a946b6"
+      }
+    },
+    "42": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "808b3cdd-0431-4c0b-9f63-164a0d13bb0b"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8595b04b-9cd5-4b13-8730-8ca0192e03ed"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "22fd9c77-7ce1-4364-a4c2-5e28951a1d91"
+      }
+    },
+    "45": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "6146f57a-c310-49fb-8fe1-d100f67eb729"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "52780626-1131-46ff-a465-c1b60ebcb360"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "10cce657-17c0-4271-88cb-347aec61625d"
+      }
+    },
+    "49": {
+      "0": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "e3a05c35-0e04-4442-b7e8-6a519abb5bd1"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "2620e03e-65fc-40ad-9bd1-bc00da0fd027"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "001bf67f-cdf6-4976-9b9b-352c2d9b6ff6"
+      }
+    },
+    "51": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "b84888cc-8b0e-4224-8865-26796dc774bf"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "b7c81d38-2082-4b55-aede-2224447536ab"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "e15e2a8f-cbb7-44f3-8233-5c1a47428dcd"
+      }
+    },
+    "53": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "883ff2ef-b195-4d9f-937a-9e9137c76352"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c533c3db-68a3-4194-9992-0bd31563c0e7"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "5c7e54ce-b945-440f-93ae-3f9861a6db29"
+      }
+    },
+    "55": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "738933d7-8194-44d1-91b1-d078951a80dc"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "ced613f8-e1b9-4e5e-a9a5-1bb3b8966c85"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "eb6786e4-28e4-4540-9574-24c4d233d04e"
+      }
+    },
+    "56": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "69353092-b462-4f60-ab11-af4f7fbd6adc"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "0f0c9c21-db48-4a07-a929-140cde225e0c"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "de366f67-06f2-465f-8240-9af171fd5644"
+      }
+    },
+    "60": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "6d11a7c7-a2bd-4dc0-a059-bd879fef1733"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "31f2e7c0-17fb-472d-8f75-9103cac60785"
+      },
+      "2": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "274ee481-26c3-44d9-9159-4af87dd7a1b2"
+      }
+    },
+    "61": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "e6482bfb-81c6-486a-94b7-7e4329511423"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "3be37c60-c9e2-4721-be93-c1d2ef59cbc8"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8a3177b9-3cd3-4dc2-aa95-ab38833c58a1"
+      }
+    },
+    "62": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "official_gpt_4.1",
+        "end": "user_stop",
+        "id": "d060087f-dd8b-4e45-803c-93bc81ef34c4"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "75f1dbd8-892e-4606-ab52-4b71e90d9e18"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "cc6aa3c6-d9ae-4492-bfa1-13252e67415e"
+      }
+    },
+    "64": {
+      "0": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "32298073-3223-4594-a17f-d1daae92b557"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "ee4ddf5f-47c0-4384-bffc-0de51a8f3a34"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "45618c39-96f7-4229-ab3a-9a711be0d001"
+      }
+    },
+    "65": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8861b112-d07d-4f83-9cb3-da02ab9ab979"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "9e3f3e0f-5a76-44d8-b4a1-ff2c5fe38a7a"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "0f214eed-bf00-4c1f-b647-b523e1126ce8"
+      }
+    },
+    "68": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "8e0dd408-2c4c-49d8-83eb-0b9d0b11e568"
+      },
+      "1": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 0.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "5a2076be-fdf8-4adb-b4cb-0ead3c437e42"
+      },
+      "2": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 0.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "f0460285-4a4b-4617-8969-286da1a755fb"
+      }
+    },
+    "70": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "d9dc6a93-7775-4b38-a884-7f57a32ef097"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "d2bce423-4b78-497f-a0db-cbdd024b8254"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "6f556d47-57db-4f2b-8896-6bde46aa167b"
+      }
+    },
+    "71": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c5b740be-cc61-40e1-b1ef-a25187a1e9b2"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8d8d1fad-8f78-47be-a997-af1289b6615b"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "423dec6d-93ce-4ea0-bee8-22842f55c022"
+      }
+    },
+    "74": {
+      "0": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "2136e24a-a796-464d-8fd1-6d3323c84f21"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "90b9141e-e593-42d1-8c5f-ec72e590400e"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c2c9eabd-c673-43f0-8dbf-b640892607cd"
+      }
+    },
+    "77": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "f6b667c5-52bd-45b5-8615-4c6e3d413905"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "36d2b61f-8ce7-4ad4-9e53-c2f6fbd95064"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "05699e08-bfd2-41b4-b67d-0e7e66ec71ed"
+      }
+    },
+    "79": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "587b9cab-03af-4e82-8d22-54860c05d0f3"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "5922a4af-d0bb-4d56-8714-13df98f1fc8c"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "e16ee92f-2f9e-42bd-baba-ed8448b215eb"
+      }
+    },
+    "86": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "1225617b-ed8f-4bee-b57c-32f479186a06"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "9eea69cd-d319-4633-9f6d-f486b9599b63"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "613305a9-4476-473c-a1a8-6c1d782e3d8e"
+      }
+    },
+    "90": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "e11d4027-1684-4f05-8782-d91a55fd1a3d"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "d9337f5b-9679-41b1-ab52-0fc104aee69f"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "2d921100-8e00-4ae7-b49a-2bec610363b1"
+      }
+    },
+    "94": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "f9227695-80a1-42ff-91f5-6fae2ba23f70"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c8aafc05-27ca-4a43-ac0b-788984747908"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "759a36ae-48d5-4ef6-ab61-1cb1ebf1bea3"
+      }
+    },
+    "97": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "01314bec-45bf-4922-af99-45369189bc01"
+      },
+      "1": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "8da05d3c-fd70-420f-b080-acfc32cecdb3"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "d15b23de-0d2c-4189-a550-42a1d23668d7"
+      }
+    },
+    "100": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "dc5083c5-aabe-4a3c-bc58-077fa4fddec8"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "c5729719-c064-46a2-8011-f7813f470218"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "d2428d84-6334-4f56-aa3c-ea810795245d"
+      }
+    },
+    "101": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "0ed450d2-a493-4975-a955-ec7f477ed073"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "964a74f3-f7c3-4d04-a26d-86af516acdb1"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "1b5b69be-b157-42a8-989c-8be4c14a1f42"
+      }
+    },
+    "102": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "9b001ff8-fc49-40d8-8a83-469b028603b9"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "96019796-45af-4a77-91c0-5c5a48048aae"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "database_and_program_checks",
+        "end": "user_stop",
+        "id": "7d5ac969-ed4f-4cae-9f27-a5eac71c07aa"
+      }
+    },
+    "108": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "2d32a855-0e70-40e2-8ea5-801cdc97303f"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "f4f59399-e085-465a-b16a-fc142818179b"
+      },
+      "2": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "b00dbb93-6a12-4f60-bc40-fe49fffd8b95"
+      }
+    },
+    "111": {
+      "0": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "7f112f84-8178-4a41-bd7e-49ad89a2d459"
+      },
+      "1": {
+        "success": true,
+        "reward": 1.0,
+        "components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "094f434b-d9c9-4419-8e1a-f418056deec8"
+      },
+      "2": {
+        "success": false,
+        "reward": 0.0,
+        "components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 0.0
+        },
+        "scoring_source": "codex",
+        "end": "user_stop",
+        "id": "b0021023-160c-4258-834c-2afdebe82b74"
+      }
+    }
+  },
+  "scoring_sources": {
+    "database_and_program_checks": {
+      "slots": 87,
+      "successes": 80
+    },
+    "official_gpt_4.1": {
+      "slots": 10,
+      "successes": 8
+    },
+    "codex": {
+      "slots": 23,
+      "successes": 18
+    }
+  },
+  "seen_before_final_freeze": {
+    "tasks": 24,
+    "slots": 72,
+    "successes": 67,
+    "three_of_three": 20
+  },
+  "unseen_before_final_freeze": {
+    "tasks": 16,
+    "slots": 48,
+    "successes": 39,
+    "three_of_three": 9
+  }
+}

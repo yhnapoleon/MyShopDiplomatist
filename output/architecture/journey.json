@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-11-30T13:18:50.499Z",
+  "browser": "158.0.4370.45",
+  "environment": "isolated local simulator",
+  "electronics": {
+    "case_id": "c8793767-8616-465d-86d8-b3d10fd4454d",
+    "ticket": "TK-1",
+    "result": "已核对兼容原表，Pixel 8 不支持无线充电，可直接答复。",
+    "source": "aaa56304-e161-47e8-b41e-f97fa93d01b8",
+    "eval": "30f1d04f-2fe9-4eea-9be8-c959f7637423",
+    "before": "f5686654-a1ed-479e-9071-69ec1fe61804",
+    "after": "dfbea1f3-9c64-41bf-811f-419878ddc617",
+    "holdout": [
+      "便携投影仪",
+      "应急启动电源"
+    ],
+    "new_case": "c4e17828-d344-4093-be02-46046fa021de",
+    "new_ticket": null,
+    "missing_ticket": "TK-17"
+  },
+  "apparel": {
+    "conversation": "/v1/conversations/de739696-6392-4054-9c27-07756b7af9b4",
+    "fit": "ee3ca260-8175-408d-ba22-1f0ef8c534b4",
+    "roles": {
+      "sku": "regular",
+      "question": "比较联名款 L 和常规款 M 的袖长，联名款 L 码作为参照。",
+      "target_size": "M",
+      "reference_sku": "collab",
+      "reference_size": "L"
+    },
+    "facts": [
+      58,
+      63
+    ],
+    "shipment": "746eafb5-50cb-4912-b6fb-f42014cded69",
+    "parcel": "P-201",
+    "order": "A-1002",
+    "line": "2",
+    "refund": "5649fb36-c7e5-47b7-9db7-c7f4a18140d5",
+    "amount_cents": 8900,
+    "operation": "451ef8a9-c89c-4b85-aebc-517e0a71f7cd",
+    "upstream": "AS-EF8BF590A57F422196CC6EFB101A5100",
+    "funds": "not_started"
+  },
+  "complaint": {
+    "case_id": "ff27c0bb-8a97-42dc-8f7f-54573837d7aa",
+    "ref": "TK-18",
+    "disputed": "P-401",
+    "other_package": "P-402",
+    "owner": "queue"
+  },
+  "page_errors": []
+}

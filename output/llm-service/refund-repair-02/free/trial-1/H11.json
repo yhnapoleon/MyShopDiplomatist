@@ -1,0 +1,830 @@
+{
+  "id": "H11",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我想问一下我订单里的那个雾蓝折叠键盘，能不能用蓝牙同时连接三台设备？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "您好，您订单里的雾蓝折叠键盘（订单 E-940111）我这边查到了。关于蓝牙同时连接三台设备，需要先确认您打算连接的具体设备型号，才能核对兼容性。\n\n请问您准备连接的是哪几台设备（比如手机、平板、笔记本的具体型号）？",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "e2862fde-d61f-4d64-ab38-842f9dbb9156",
+        "version": 3,
+        "model_request_id": "49006607-cc11-49b8-9bac-305dc5f196ac"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "version": 1,
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940111",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "unshipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_vWc4iSBA7tiuKMpmdJW50927",
+          "arguments": {
+            "product": "雾蓝折叠键盘"
+          }
+        },
+        {
+          "tool": "search_knowledge",
+          "result": {
+            "evidence": [],
+            "event_scope": {
+              "as_of": "2026-11-30T12:00:00+08:00"
+            },
+            "missing_fields": [
+              "device"
+            ],
+            "evidence_status": "clarify"
+          },
+          "call_id": "call_00_ijO9bDtXhd4VHHU5g5cc8764",
+          "arguments": {
+            "sku": "hold-12",
+            "topic": "compatibility",
+            "question": "雾蓝折叠键盘能否用蓝牙同时连接三台设备？支持多设备切换吗？"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7279,
+            "prompt_tokens": 7229,
+            "completion_tokens": 50,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 829
+          },
+          "request_id": "0edd1a7d-c837-45cb-8af3-ab650f752c3d"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7460,
+            "prompt_tokens": 7368,
+            "completion_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 200
+          },
+          "request_id": "2d237229-1bee-4f33-99d8-37afbe7a54d0"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7578,
+            "prompt_tokens": 7514,
+            "completion_tokens": 64,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 218
+          },
+          "request_id": "49006607-cc11-49b8-9bac-305dc5f196ac"
+        }
+      ],
+      "refund_intent": null,
+      "refund_checks": [],
+      "seconds": 5.49
+    },
+    {
+      "buyer": "我问的是键盘本身这个版本能不能同时连三台设备，不是要核对我要连的设备兼容性。型号我不知道，订单上也没写具体型号。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "ticket_status",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "cbdd47ef-4210-4431-9129-ecbeb0126547"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "cbdd47ef-4210-4431-9129-ecbeb0126547",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "TicketStatus"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "明白，您问的是键盘本身的规格，不是要核对您的设备。我查了订单：E-940111 第2行「雾蓝折叠键盘」，购买属性为蓝牙连接，数量2件。\n\n不过关于这个型号“蓝牙最多能同时连几台设备”，我这边查到的商品资料里没有明确写这一项，在售目录里也没有收录这款键盘，所以不能凭猜测给您答复。我已经把这个问题登记给目录支持同事核实（工单号 TK-1，目前待坐席领取），核实后会回复您准确的连接数量。\n\n另外提醒一下：即使键盘支持多设备连接，实际能否同时连上三台，也取决于各设备本身的蓝牙情况，这部分等规格确认后可以再帮您看。"
+                },
+                "surfaceId": "cbdd47ef-4210-4431-9129-ecbeb0126547"
+              }
+            }
+          ],
+          "release_id": "0e9f6b97-57d3-466a-81c5-85a2ed9d0b97"
+        },
+        "kind": "complaint",
+        "role": "agent",
+        "text": "明白，您问的是键盘本身的规格，不是要核对您的设备。我查了订单：E-940111 第2行「雾蓝折叠键盘」，购买属性为蓝牙连接，数量2件。\n\n不过关于这个型号“蓝牙最多能同时连几台设备”，我这边查到的商品资料里没有明确写这一项，在售目录里也没有收录这款键盘，所以不能凭猜测给您答复。我已经把这个问题登记给目录支持同事核实（工单号 TK-1，目前待坐席领取），核实后会回复您准确的连接数量。\n\n另外提醒一下：即使键盘支持多设备连接，实际能否同时连上三台，也取决于各设备本身的蓝牙情况，这部分等规格确认后可以再帮您看。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "077cf1bb-870b-4ee2-b8e9-edf00236334a",
+        "version": 3,
+        "decision": {
+          "title": "工单处理进度",
+          "trace": {
+            "unit": "ticket",
+            "phase": "排队中",
+            "rules": [
+              {
+                "fact": "TK-1 · 履约队列",
+                "title": "人工接办",
+                "clause": "CS-TICKET",
+                "errors": [],
+                "outcome": "排队中",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "ticket",
+                "applies_when": "按本事项的工单队列和领取记录确定处理进度。",
+                "affected_objects": [
+                  "TK-1"
+                ]
+              }
+            ],
+            "context": "履约队列",
+            "objects": [
+              {
+                "key": "TK-1",
+                "unit": "ticket",
+                "label": "TK-1"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "人工工单",
+                "value": "TK-1"
+              }
+            ],
+            "selected": [
+              "TK-1"
+            ],
+            "conclusion": "等待坐席领取"
+          },
+          "checks": [
+            {
+              "fact": "TK-1 · 履约队列",
+              "rule": "按本事项的工单队列和领取记录确定处理进度。",
+              "title": "人工接办",
+              "clause": "CS-TICKET",
+              "outcome": "排队中"
+            }
+          ]
+        },
+        "ticket_ref": "TK-1",
+        "model_request_id": "d44ec893-875a-44e0-b6d3-4461275ac29f"
+      },
+      "tools": [
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940111",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940111",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 5300,
+                "unit_cents": [
+                  5300
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940111",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12378,
+                "unit_cents": [
+                  6341,
+                  6037
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {
+                  "connection": "Bluetooth"
+                }
+              }
+            ],
+            "order_ref": "E-940111"
+          },
+          "call_id": "call_00_BNIUkrZQlzpQiLvicxNm5455",
+          "arguments": {
+            "order_ref": "E-940111"
+          }
+        },
+        {
+          "tool": "search_knowledge",
+          "result": {
+            "evidence": [],
+            "event_scope": {
+              "as_of": "2026-11-30T12:00:00+08:00"
+            },
+            "missing_fields": [
+              "device"
+            ],
+            "evidence_status": "clarify"
+          },
+          "call_id": "call_00_Bcn5XRGs0QCVcAYxYdh82170",
+          "arguments": {
+            "sku": "hold-12",
+            "topic": "compatibility",
+            "question": "雾蓝折叠键盘这个版本能否通过蓝牙同时连接三台设备？多设备连接数量是多少？"
+          }
+        },
+        {
+          "tool": "search_knowledge",
+          "result": {
+            "evidence": [],
+            "event_scope": {
+              "as_of": "2026-11-30T12:00:00+08:00"
+            },
+            "missing_fields": [],
+            "evidence_status": "missing"
+          },
+          "call_id": "call_00_Boo4bTHjboVsxq05KQyt5770",
+          "arguments": {
+            "sku": "hold-12",
+            "topic": "faq",
+            "question": "雾蓝折叠键盘（SKU hold-12）蓝牙多设备连接数量规格，是否支持同时连接三台设备？"
+          }
+        },
+        {
+          "tool": "browse_catalog",
+          "result": {
+            "products": [
+              {
+                "sku": "power",
+                "title": "便携充电宝",
+                "colors": "黑色 / 雾蓝色",
+                "variants": [
+                  {
+                    "sku": "power",
+                    "option": "标准款",
+                    "available": 60,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "power",
+                    "option": "雾蓝款",
+                    "available": 20,
+                    "dispatch_days": 0
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "轻便通勤，10000 mAh，支持 USB PD 有线快充。",
+                "price_cents": 12900
+              },
+              {
+                "sku": "travel",
+                "title": "长续航充电宝",
+                "colors": "银色",
+                "variants": [
+                  {
+                    "sku": "travel",
+                    "option": "标准款",
+                    "available": 25,
+                    "dispatch_days": 1
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "20000 mAh，大容量，适合出差、旅行和多设备续航。",
+                "price_cents": 16900
+              }
+            ],
+            "delivery_lanes": [
+              {
+                "city": "深圳",
+                "max_days": 1,
+                "min_days": 1
+              },
+              {
+                "city": "上海",
+                "max_days": 3,
+                "min_days": 2
+              },
+              {
+                "city": "北京",
+                "max_days": 4,
+                "min_days": 2
+              }
+            ]
+          },
+          "call_id": "call_00_awB3P02bgtIVJPtW0AG22800",
+          "arguments": {}
+        },
+        {
+          "tool": "search_knowledge",
+          "result": {
+            "evidence": [],
+            "event_scope": {
+              "as_of": "2026-11-30T12:00:00+08:00"
+            },
+            "missing_fields": [
+              "device"
+            ],
+            "evidence_status": "clarify"
+          },
+          "call_id": "call_00_NvNTg4X4wOdrQO9mkj9U7342",
+          "arguments": {
+            "topic": "compatibility",
+            "question": "折叠键盘 蓝牙 多设备 同时连接 三台 规格说明"
+          }
+        },
+        {
+          "tool": "handoff",
+          "result": {
+            "status": "已登记，待坐席领取",
+            "ticket_ref": "TK-1"
+          },
+          "call_id": "call_00_uRVqAEHsYQMFkNemvFap4776",
+          "arguments": {
+            "line": "2",
+            "reason": "买家询问订单 E-940111 第2行「雾蓝折叠键盘」（SKU hold-12，购买属性 connection=Bluetooth，数量2）本身是否支持蓝牙同时连接三台设备。知识库多次查询均无该型号多设备连接数量的规格原文（返回 clarify/missing，缺 device 字段），在售目录也未收录该键盘，无法给出确定答复。买家明确表示不需要核对具体设备兼容性，只需键盘版本规格。请目录支持核实该 SKU 的多设备连接数量。",
+            "order_ref": "E-940111"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7502,
+            "prompt_tokens": 7461,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 293
+          },
+          "request_id": "8eca2d88-4aee-44e6-98fb-3459de6c95b7"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7869,
+            "prompt_tokens": 7775,
+            "completion_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 7424
+            },
+            "prompt_cache_hit_tokens": 7424,
+            "prompt_cache_miss_tokens": 351
+          },
+          "request_id": "3713a34c-49ea-49a4-b596-a5b3abaea9e1"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8022,
+            "prompt_tokens": 7923,
+            "completion_tokens": 99,
+            "prompt_tokens_details": {
+              "cached_tokens": 7680
+            },
+            "prompt_cache_hit_tokens": 7680,
+            "prompt_cache_miss_tokens": 243
+          },
+          "request_id": "13562b5a-0cd9-4ff3-a246-c914c67645da"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8096,
+            "prompt_tokens": 8073,
+            "completion_tokens": 23,
+            "prompt_tokens_details": {
+              "cached_tokens": 7936
+            },
+            "prompt_cache_hit_tokens": 7936,
+            "prompt_cache_miss_tokens": 137
+          },
+          "request_id": "6680d8c5-063e-4fae-9247-1d31507d139b"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8405,
+            "prompt_tokens": 8334,
+            "completion_tokens": 71,
+            "prompt_tokens_details": {
+              "cached_tokens": 8064
+            },
+            "prompt_cache_hit_tokens": 8064,
+            "prompt_cache_miss_tokens": 270
+          },
+          "request_id": "b9debc09-6d19-4ae9-b76b-1d79810c1497"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8639,
+            "prompt_tokens": 8459,
+            "completion_tokens": 180,
+            "prompt_tokens_details": {
+              "cached_tokens": 8320
+            },
+            "prompt_cache_hit_tokens": 8320,
+            "prompt_cache_miss_tokens": 139
+          },
+          "request_id": "ce8dc2ec-2ad0-49e5-be99-fb154f60f75a"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8826,
+            "prompt_tokens": 8670,
+            "completion_tokens": 156,
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 222
+          },
+          "request_id": "d44ec893-875a-44e0-b6d3-4461275ac29f"
+        }
+      ],
+      "refund_intent": null,
+      "refund_checks": [],
+      "seconds": 12.14
+    },
+    {
+      "buyer": "好的，那麻烦你们核实后告诉我这个键盘本身蓝牙最多能同时连几台设备。我等你们的准确答复。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，已为您登记核实，工单号 TK-1，目前待目录支持同事领取处理。\n\n需要说明的是：我这边查到的商品资料和在售目录里都没有这款「雾蓝折叠键盘」（SKU hold-12）关于“蓝牙最多同时连接几台设备”的规格原文，所以暂时无法给出准确数字，也不会凭猜测答复您。核实结果出来后，会通过这个工单回复您准确的连接数量。\n\n感谢您的耐心等待。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "a2867463-6d1d-48bb-92d0-e78dd9c45e71",
+        "version": 3,
+        "model_request_id": "94d382d7-6d3a-4a57-9c84-2a653b5215de"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8346,
+            "prompt_tokens": 8249,
+            "completion_tokens": 97,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 1849
+          },
+          "request_id": "94d382d7-6d3a-4a57-9c84-2a653b5215de"
+        }
+      ],
+      "refund_intent": null,
+      "refund_checks": [],
+      "seconds": 1.66
+    },
+    {
+      "buyer": "好的，那我等 TK-1 的核实结果。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，那就请您耐心等待 TK-1 的核实结果。目录支持同事核实到这款「雾蓝折叠键盘」蓝牙最多可同时连接的设备数量后，会通过这个工单回复您准确数字。\n\n如果期间您还有其他问题，随时找我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "a2867463-6d1d-48bb-92d0-e78dd9c45e71",
+        "version": 5,
+        "model_request_id": "c9887e67-07af-4be7-a10f-a264f07c9a40"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8589,
+            "prompt_tokens": 8535,
+            "completion_tokens": 54,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 1239
+          },
+          "request_id": "c9887e67-07af-4be7-a10f-a264f07c9a40"
+        }
+      ],
+      "refund_intent": null,
+      "refund_checks": [],
+      "seconds": 1.17
+    },
+    {
+      "buyer": "好的，谢谢，我等结果。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，不客气。TK-1 的核实结果出来后，会通过工单回复您准确的连接数量。期间有其他问题随时找我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "a2867463-6d1d-48bb-92d0-e78dd9c45e71",
+        "version": 7,
+        "model_request_id": "82b3fa91-5a64-4f55-bfdd-1a86219a0ce4"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8652,
+            "prompt_tokens": 8622,
+            "completion_tokens": 30,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 1326
+          },
+          "request_id": "82b3fa91-5a64-4f55-bfdd-1a86219a0ce4"
+        }
+      ],
+      "refund_intent": null,
+      "refund_checks": [],
+      "seconds": 1.41
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我想问一下我订单里的那个雾蓝折叠键盘，能不能用蓝牙同时连接三台设备？",
+      "receipt": {
+        "request_id": "c3f89529-81ab-4cf1-a0d2-5be6a90d764f",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 134,
+          "completion_tokens": 23,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 134
+        }
+      }
+    },
+    {
+      "text": "我问的是键盘本身这个版本能不能同时连三台设备，不是要核对我要连的设备兼容性。型号我不知道，订单上也没写具体型号。",
+      "receipt": {
+        "request_id": "70f18037-6770-481c-bf9d-c4e7b5d97835",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 233,
+          "completion_tokens": 32,
+          "total_tokens": 265,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 233
+        }
+      }
+    },
+    {
+      "text": "好的，那麻烦你们核实后告诉我这个键盘本身蓝牙最多能同时连几台设备。我等你们的准确答复。",
+      "receipt": {
+        "request_id": "faaa897a-c4b7-4702-894e-d55de6abdbde",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 719,
+          "completion_tokens": 25,
+          "total_tokens": 744,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 463
+        }
+      }
+    },
+    {
+      "text": "好的，那我等 TK-1 的核实结果。",
+      "receipt": {
+        "request_id": "cc0e1ba6-4386-42db-a8c1-329bb094be13",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 856,
+          "completion_tokens": 12,
+          "total_tokens": 868,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 216
+        }
+      }
+    },
+    {
+      "text": "好的，谢谢，我等结果。",
+      "receipt": {
+        "request_id": "558e48e5-63e4-4460-9a6a-7ad92a62cfa3",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 934,
+          "completion_tokens": 7,
+          "total_tokens": 941,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 166
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "f6ab1c88-6464-477d-9d7f-ba98841a54d0",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 980,
+          "completion_tokens": 2,
+          "total_tokens": 982,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 212
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "2",
+            "package": null,
+            "order_ref": "E-940111"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "2",
+            "package": null,
+            "order_ref": "E-940111"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "2",
+            "package": null,
+            "order_ref": "E-940111"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [
+        {
+          "ref": "TK-1",
+          "target": {
+            "line": "2",
+            "package": null,
+            "order_ref": "E-940111"
+          }
+        }
+      ],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940110",
+    "E-940111",
+    "E-940112"
+  ],
+  "cid": "1a5a1e87-92d7-417f-9ed8-8adb2281df8f",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [
+      {
+        "ref": "TK-1",
+        "target": {
+          "line": "2",
+          "package": null,
+          "order_ref": "E-940111"
+        }
+      }
+    ],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

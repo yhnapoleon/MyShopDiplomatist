@@ -1,0 +1,1720 @@
+{
+  "id": "H08",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我键盘买重了，想退一下。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "您好，买重了想退没问题。我先帮您查一下订单，方便告诉我订单号吗？如果不记得，也可以告诉我键盘的品牌或型号，我按商品名帮您找。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "0bc47e75-ce9a-4d20-8ccf-d17ff57e9904",
+        "version": 3,
+        "model_request_id": "bfd6c5af-3a66-4f24-a8a3-3bd14eeb0869"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7258,
+            "prompt_tokens": 7218,
+            "completion_tokens": 40,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 818
+          },
+          "request_id": "bfd6c5af-3a66-4f24-a8a3-3bd14eeb0869"
+        }
+      ],
+      "seconds": 1.41
+    },
+    {
+      "buyer": "订单号我不太记得了，键盘是同一个型号买了两件，你能帮我查一下吗？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "帮您查到了，订单号 **E-940081**：\n\n- 雾蓝折叠键盘（雾蓝色，蓝牙版）× 2，**还未发货**\n- 同单另有一件绿色收纳包 × 1，已发货\n\n键盘这一行目前可以退 2 件，走**仅退款**：按成交实付分摊，退一件预计 **63.41 元**，原路退回模拟钱包；因为还没发货，无需寄回商品，也不收退货运费。\n\n您是想退**一件**还是**两件都退**？确认后我帮您准备退款方案。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "0bc47e75-ce9a-4d20-8ccf-d17ff57e9904",
+        "version": 5,
+        "model_request_id": "48a663eb-7054-4a13-a547-68b212f4ea67"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "version": 1,
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940081",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "unshipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_MLP83uIJo7eLGq0yRgWf3162",
+          "arguments": {
+            "limit": 20,
+            "product": "键盘"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940081",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940081",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 5300,
+                "unit_cents": [
+                  5300
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940081",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12378,
+                "unit_cents": [
+                  6341,
+                  6037
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {
+                  "connection": "Bluetooth"
+                }
+              }
+            ],
+            "order_ref": "E-940081"
+          },
+          "call_id": "call_00_dJN8ZpEWa2ofvNvROYMI0262",
+          "arguments": {
+            "order_ref": "E-940081"
+          }
+        },
+        {
+          "tool": "get_refund_options",
+          "result": {
+            "line": "2",
+            "text": "订单 E-940081 第 2 行「雾蓝折叠键盘」未发货，当前可退 2 件。可申请仅退款，按本行成交实付分摊，退一件预计 63.41 元，原路退至模拟钱包。无需寄回商品，本次无需支付退货运费。",
+            "label": "雾蓝折叠键盘",
+            "method": "refund_only",
+            "freight": "本次无需支付退货运费",
+            "currency": "CNY",
+            "order_ref": "E-940081",
+            "fulfillment": "unshipped",
+            "method_label": "仅退款",
+            "payment_summary": "模拟钱包",
+            "quality_freight": "本次无需支付退货运费",
+            "unit_amount_cents": 6341,
+            "available_quantity": 2,
+            "return_instructions": "无需寄回商品"
+          },
+          "call_id": "call_00_b8Dj18fAKCW6ID7HqBSy4172",
+          "arguments": {
+            "line": "2",
+            "order_ref": "E-940081"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7452,
+            "prompt_tokens": 7385,
+            "completion_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 217
+          },
+          "request_id": "891458e7-785e-4b3d-8d3b-9dfe0a2df932"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7582,
+            "prompt_tokens": 7541,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 245
+          },
+          "request_id": "e6000a81-ebde-4f27-82ae-8c7d28c3961a"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7914,
+            "prompt_tokens": 7855,
+            "completion_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 7552
+            },
+            "prompt_cache_hit_tokens": 7552,
+            "prompt_cache_miss_tokens": 303
+          },
+          "request_id": "cb608d24-d573-4fbf-bd87-e81471ad54cb"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8224,
+            "prompt_tokens": 8095,
+            "completion_tokens": 129,
+            "prompt_tokens_details": {
+              "cached_tokens": 7808
+            },
+            "prompt_cache_hit_tokens": 7808,
+            "prompt_cache_miss_tokens": 287
+          },
+          "request_id": "48a663eb-7054-4a13-a547-68b212f4ea67"
+        }
+      ],
+      "seconds": 8.47
+    },
+    {
+      "buyer": "一开始我是想两件都退的，不过先给我看看方案预览吧。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "refund_preview",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "326c62c7-273f-443b-8329-6d4e87bab39f"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "326c62c7-273f-443b-8329-6d4e87bab39f",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body",
+                      "actions"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "RefundPreview"
+                  },
+                  {
+                    "id": "option0",
+                    "child": "option0Label",
+                    "action": {
+                      "event": {
+                        "name": "confirm_refund",
+                        "context": {
+                          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+                          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+                          "expected_version": 3
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option0Label",
+                    "text": "确认申请",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "option1",
+                    "child": "option1Label",
+                    "action": {
+                      "event": {
+                        "name": "cancel_refund",
+                        "context": {
+                          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+                          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+                          "expected_version": 3
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option1Label",
+                    "text": "取消预览",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "actions",
+                    "items": [
+                      "option0",
+                      "option1"
+                    ],
+                    "component": "ActionGroup"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "方案预览如下（订单 **E-940081**，第 2 行「雾蓝折叠键盘」）：\n\n- 退款件数：**2 件**（该行全部）\n- 方式：**仅退款**（未发货，无需寄回商品）\n- 退款金额：**123.78 元**（两件实付分摊分别为 63.41 元和 60.37 元）\n- 退回方式：原路退至模拟钱包\n- 退货运费：本次无需支付\n- 原因：买重了\n\n同单的绿色收纳包不在此次退款范围内，不受影响。\n\n确认无误的话，请回复“确认办理”，我就提交；如果只想退一件或需要调整，也可以直接告诉我。"
+                },
+                "surfaceId": "326c62c7-273f-443b-8329-6d4e87bab39f"
+              }
+            }
+          ],
+          "release_id": "141e9589-c8a3-4bce-9bd5-f43589a322ba"
+        },
+        "kind": "refund",
+        "role": "agent",
+        "text": "方案预览如下（订单 **E-940081**，第 2 行「雾蓝折叠键盘」）：\n\n- 退款件数：**2 件**（该行全部）\n- 方式：**仅退款**（未发货，无需寄回商品）\n- 退款金额：**123.78 元**（两件实付分摊分别为 63.41 元和 60.37 元）\n- 退回方式：原路退至模拟钱包\n- 退货运费：本次无需支付\n- 原因：买重了\n\n同单的绿色收纳包不在此次退款范围内，不受影响。\n\n确认无误的话，请回复“确认办理”，我就提交；如果只想退一件或需要调整，也可以直接告诉我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+        "version": 3,
+        "decision": {
+          "title": "售后资格核对",
+          "trace": {
+            "unit": "operation",
+            "phase": "待确认",
+            "rules": [
+              {
+                "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "errors": [],
+                "outcome": "仅退款",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "退货政策 · 版本 28f47b54-a",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "errors": [],
+                "outcome": "已核对发布版本",
+                "revision": "28f47b54-ab22-4811-80d2-ed92860af506",
+                "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "scope_unit": "item",
+                "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "仅退款",
+                "title": "处置",
+                "clause": "AS-2",
+                "errors": [],
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "可退 2 件，本次 2 件",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "errors": [],
+                "outcome": "原路退回 123.78 元",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "雾蓝折叠键盘 · 2 件 · ¥123.78",
+                "title": "本次交易范围",
+                "clause": "TX-SCOPE",
+                "errors": [],
+                "outcome": "待确认",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "operation",
+                "applies_when": "确认绑定同一份试算的商品、件数和金额。",
+                "affected_objects": [
+                  "d8ef9861-5458-4362-892f-48d9ed2a62cb"
+                ]
+              }
+            ],
+            "context": "E-940081 / 商品行 2",
+            "objects": [
+              {
+                "key": "E-940081/1",
+                "unit": "item",
+                "label": "绿色收纳包 · 第 1 项"
+              },
+              {
+                "key": "E-940081/2",
+                "unit": "item",
+                "label": "雾蓝折叠键盘 · 第 2 项"
+              },
+              {
+                "key": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+                "unit": "operation",
+                "label": "雾蓝折叠键盘 · 2 件 · ¥123.78"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "试算编号",
+                "value": "d8ef9861-5458-4362-892f-48d9ed2a62cb"
+              }
+            ],
+            "selected": [
+              "E-940081/2",
+              "d8ef9861-5458-4362-892f-48d9ed2a62cb"
+            ],
+            "conclusion": "确认后提交这份退款试算。"
+          },
+          "checks": [
+            {
+              "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+              "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+              "title": "核对办理类型",
+              "clause": "TX-1",
+              "outcome": "仅退款"
+            },
+            {
+              "fact": "退货政策 · 版本 28f47b54-a",
+              "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+              "title": "店铺条款",
+              "clause": "R-1",
+              "outcome": "已核对发布版本"
+            },
+            {
+              "fact": "仅退款",
+              "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+              "title": "处置",
+              "clause": "AS-2",
+              "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            {
+              "fact": "可退 2 件，本次 2 件",
+              "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+              "title": "实付与件数",
+              "clause": "TX-2",
+              "outcome": "原路退回 123.78 元"
+            },
+            {
+              "fact": "雾蓝折叠键盘 · 2 件 · ¥123.78",
+              "rule": "确认绑定同一份试算的商品、件数和金额。",
+              "title": "本次交易范围",
+              "clause": "TX-SCOPE",
+              "outcome": "待确认"
+            }
+          ],
+          "method": "仅退款",
+          "result": "direct",
+          "source": {
+            "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "title": "退货政策",
+            "revision": "28f47b54-ab22-4811-80d2-ed92860af506"
+          },
+          "target": null,
+          "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+        },
+        "refund_preview": {
+          "id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+          "line": "2",
+          "text": "订单 E-940081 第 2 行「雾蓝折叠键盘」未发货，当前可退 2 件，本次申请仅退款 2 件。按成交优惠后实付分摊，预计退款 123.78 元，原路退至模拟钱包。原因：买重了，两件都退。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+          "label": "雾蓝折叠键盘",
+          "method": "refund_only",
+          "reason": "买重了，两件都退",
+          "freight": "本次无需支付退货运费",
+          "variant": "hold-12",
+          "currency": "CNY",
+          "quantity": 2,
+          "revision": 1,
+          "automatic": true,
+          "order_ref": "E-940081",
+          "expires_at": "2026-12-01T19:16:45.167099+08:00",
+          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+          "fulfillment": "unshipped",
+          "amount_cents": 12378,
+          "case_version": 1,
+          "method_label": "仅退款",
+          "unit_numbers": [
+            1,
+            2
+          ],
+          "terms_version": 1,
+          "payment_summary": "模拟钱包",
+          "policy_decision": {
+            "title": "售后资格核对",
+            "trace": {
+              "unit": "item",
+              "phase": "资格已核对",
+              "rules": [
+                {
+                  "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                  "title": "核对办理类型",
+                  "clause": "TX-1",
+                  "errors": [],
+                  "outcome": "仅退款",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                },
+                {
+                  "fact": "退货政策 · 版本 28f47b54-a",
+                  "title": "店铺条款",
+                  "clause": "R-1",
+                  "errors": [],
+                  "outcome": "已核对发布版本",
+                  "revision": "28f47b54-ab22-4811-80d2-ed92860af506",
+                  "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "scope_unit": "item",
+                  "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                },
+                {
+                  "fact": "仅退款",
+                  "title": "处置",
+                  "clause": "AS-2",
+                  "errors": [],
+                  "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                }
+              ],
+              "context": "E-940081",
+              "objects": [
+                {
+                  "key": "E-940081/1",
+                  "unit": "item",
+                  "label": "绿色收纳包 · 第 1 项"
+                },
+                {
+                  "key": "E-940081/2",
+                  "unit": "item",
+                  "label": "雾蓝折叠键盘 · 第 2 项"
+                }
+              ],
+              "version": 1,
+              "receipts": [],
+              "selected": [
+                "E-940081/2"
+              ],
+              "conclusion": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            "checks": [
+              {
+                "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "outcome": "仅退款"
+              },
+              {
+                "fact": "退货政策 · 版本 28f47b54-a",
+                "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "outcome": "已核对发布版本"
+              },
+              {
+                "fact": "仅退款",
+                "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "title": "处置",
+                "clause": "AS-2",
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+              },
+              {
+                "fact": "可退 2 件，本次 2 件",
+                "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "outcome": "原路退回 123.78 元"
+              }
+            ],
+            "method": "仅退款",
+            "result": "direct",
+            "source": {
+              "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+              "title": "退货政策",
+              "revision": "28f47b54-ab22-4811-80d2-ed92860af506"
+            },
+            "target": null,
+            "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+          },
+          "reason_category": "general",
+          "buyer_conditions": {
+            "tags": null,
+            "manual": null,
+            "quotes": [
+              "我键盘买重了，想退一下",
+              "一开始我是想两件都退的"
+            ],
+            "reason": "买重了",
+            "target": null,
+            "unworn": null,
+            "dispute": null,
+            "no_return": true,
+            "packaging": null,
+            "accessories": null
+          },
+          "available_quantity": 2,
+          "purchased_quantity": 2,
+          "unit_amounts_cents": [
+            6341,
+            6037
+          ],
+          "return_instructions": "无需寄回商品"
+        },
+        "model_request_id": "e49bcc7a-94bd-4c3e-942d-1c1d7bfdae9e"
+      },
+      "tools": [
+        {
+          "tool": "preview_refund",
+          "result": {
+            "error": "[{'type': 'int_type', 'loc': ('quantity', 'constrained-int'), 'msg': 'Input should be a valid integer'}, {'type': 'literal_error', 'loc': ('quantity', \"literal['remaining']\"), 'msg': \"Input should be 'remaining'\"}]"
+          },
+          "call_id": "call_00_hvYrEwVpIyi2lkeDo4Ve2064",
+          "arguments": {
+            "line": "雾蓝折叠键盘",
+            "method": "refund_only",
+            "reason": "买重了，两件都退",
+            "quantity": "2",
+            "order_ref": "E-940081",
+            "conditions": {
+              "tags": null,
+              "manual": null,
+              "quotes": [
+                "我键盘买重了，想退一下",
+                "一开始我是想两件都退的"
+              ],
+              "reason": "买重了",
+              "unworn": null,
+              "no_return": true,
+              "packaging": null,
+              "accessories": null
+            }
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940081",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940081",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 5300,
+                "unit_cents": [
+                  5300
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940081",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12378,
+                "unit_cents": [
+                  6341,
+                  6037
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {
+                  "connection": "Bluetooth"
+                }
+              }
+            ],
+            "order_ref": "E-940081"
+          },
+          "call_id": "call_00_858bN8bKOAkFHaGRPZ9m9875",
+          "arguments": {
+            "order_ref": "E-940081"
+          }
+        },
+        {
+          "tool": "preview_refund",
+          "result": {
+            "id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+            "line": "2",
+            "text": "订单 E-940081 第 2 行「雾蓝折叠键盘」未发货，当前可退 2 件，本次申请仅退款 2 件。按成交优惠后实付分摊，预计退款 123.78 元，原路退至模拟钱包。原因：买重了，两件都退。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+            "label": "雾蓝折叠键盘",
+            "method": "refund_only",
+            "reason": "买重了，两件都退",
+            "freight": "本次无需支付退货运费",
+            "variant": "hold-12",
+            "currency": "CNY",
+            "quantity": 2,
+            "revision": 1,
+            "automatic": true,
+            "order_ref": "E-940081",
+            "expires_at": "2026-12-01T19:16:45.167099+08:00",
+            "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+            "fulfillment": "unshipped",
+            "amount_cents": 12378,
+            "case_version": 1,
+            "method_label": "仅退款",
+            "unit_numbers": [
+              1,
+              2
+            ],
+            "terms_version": 1,
+            "payment_summary": "模拟钱包",
+            "reason_category": "general",
+            "buyer_conditions": {
+              "tags": null,
+              "manual": null,
+              "quotes": [
+                "我键盘买重了，想退一下",
+                "一开始我是想两件都退的"
+              ],
+              "reason": "买重了",
+              "target": null,
+              "unworn": null,
+              "dispute": null,
+              "no_return": true,
+              "packaging": null,
+              "accessories": null
+            },
+            "available_quantity": 2,
+            "purchased_quantity": 2,
+            "unit_amounts_cents": [
+              6341,
+              6037
+            ],
+            "return_instructions": "无需寄回商品"
+          },
+          "call_id": "call_00_DlLC3DL2PCdS9L26nkSC0810",
+          "arguments": {
+            "line": "2",
+            "method": "refund_only",
+            "reason": "买重了，两件都退",
+            "quantity": 2,
+            "order_ref": "E-940081",
+            "conditions": {
+              "quotes": [
+                "我键盘买重了，想退一下",
+                "一开始我是想两件都退的"
+              ],
+              "reason": "买重了",
+              "no_return": true
+            }
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7907,
+            "prompt_tokens": 7706,
+            "completion_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 538
+          },
+          "request_id": "46f9b3e2-7c77-45a1-bbf6-3d5036690fb8"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8026,
+            "prompt_tokens": 7985,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7808
+            },
+            "prompt_cache_hit_tokens": 7808,
+            "prompt_cache_miss_tokens": 177
+          },
+          "request_id": "b0a67700-d2d9-4751-9823-48ecd2bb9d98"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8469,
+            "prompt_tokens": 8299,
+            "completion_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 7936
+            },
+            "prompt_cache_hit_tokens": 7936,
+            "prompt_cache_miss_tokens": 363
+          },
+          "request_id": "423fc5d3-6df0-4bc9-9ecf-fab5f746d2e8"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 9044,
+            "prompt_tokens": 8885,
+            "completion_tokens": 159,
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 437
+          },
+          "request_id": "e49bcc7a-94bd-4c3e-942d-1c1d7bfdae9e"
+        }
+      ],
+      "seconds": 7.22
+    },
+    {
+      "buyer": "看了预览，我改主意了，只退一件吧。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "refund_preview",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "bbd404ff-54c7-4be5-af87-f9aff2095faa"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "bbd404ff-54c7-4be5-af87-f9aff2095faa",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body",
+                      "actions"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "RefundPreview"
+                  },
+                  {
+                    "id": "option0",
+                    "child": "option0Label",
+                    "action": {
+                      "event": {
+                        "name": "confirm_refund",
+                        "context": {
+                          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+                          "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+                          "expected_version": 8
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option0Label",
+                    "text": "确认申请",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "option1",
+                    "child": "option1Label",
+                    "action": {
+                      "event": {
+                        "name": "cancel_refund",
+                        "context": {
+                          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+                          "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+                          "expected_version": 8
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option1Label",
+                    "text": "取消预览",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "actions",
+                    "items": [
+                      "option0",
+                      "option1"
+                    ],
+                    "component": "ActionGroup"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "好的，已按“只退一件”重新出方案（订单 **E-940081**，第 2 行「雾蓝折叠键盘」）：\n\n- 退款件数：**1 件**（该行共 2 件，另一件保留）\n- 方式：**仅退款**（未发货，无需寄回商品）\n- 退款金额：**63.41 元**（按成交优惠后实付分摊）\n- 退回方式：原路退至模拟钱包\n- 退货运费：本次无需支付\n- 原因：买重了\n\n同单的绿色收纳包不受影响。\n\n确认无误请回复“确认办理”，我就提交；想再调整也可以直接说。"
+                },
+                "surfaceId": "bbd404ff-54c7-4be5-af87-f9aff2095faa"
+              }
+            }
+          ],
+          "release_id": "141e9589-c8a3-4bce-9bd5-f43589a322ba"
+        },
+        "kind": "refund",
+        "role": "agent",
+        "text": "好的，已按“只退一件”重新出方案（订单 **E-940081**，第 2 行「雾蓝折叠键盘」）：\n\n- 退款件数：**1 件**（该行共 2 件，另一件保留）\n- 方式：**仅退款**（未发货，无需寄回商品）\n- 退款金额：**63.41 元**（按成交优惠后实付分摊）\n- 退回方式：原路退至模拟钱包\n- 退货运费：本次无需支付\n- 原因：买重了\n\n同单的绿色收纳包不受影响。\n\n确认无误请回复“确认办理”，我就提交；想再调整也可以直接说。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+        "version": 8,
+        "decision": {
+          "title": "售后资格核对",
+          "trace": {
+            "unit": "operation",
+            "phase": "待确认",
+            "rules": [
+              {
+                "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "errors": [],
+                "outcome": "仅退款",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "退货政策 · 版本 28f47b54-a",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "errors": [],
+                "outcome": "已核对发布版本",
+                "revision": "28f47b54-ab22-4811-80d2-ed92860af506",
+                "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "scope_unit": "item",
+                "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "仅退款",
+                "title": "处置",
+                "clause": "AS-2",
+                "errors": [],
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "可退 2 件，本次 1 件",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "errors": [],
+                "outcome": "原路退回 63.41 元",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "affected_objects": [
+                  "E-940081/2"
+                ]
+              },
+              {
+                "fact": "雾蓝折叠键盘 · 1 件 · ¥63.41",
+                "title": "本次交易范围",
+                "clause": "TX-SCOPE",
+                "errors": [],
+                "outcome": "待确认",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "operation",
+                "applies_when": "确认绑定同一份试算的商品、件数和金额。",
+                "affected_objects": [
+                  "b2871767-78dc-4fbe-99d2-95e55874db87"
+                ]
+              }
+            ],
+            "context": "E-940081 / 商品行 2",
+            "objects": [
+              {
+                "key": "E-940081/1",
+                "unit": "item",
+                "label": "绿色收纳包 · 第 1 项"
+              },
+              {
+                "key": "E-940081/2",
+                "unit": "item",
+                "label": "雾蓝折叠键盘 · 第 2 项"
+              },
+              {
+                "key": "b2871767-78dc-4fbe-99d2-95e55874db87",
+                "unit": "operation",
+                "label": "雾蓝折叠键盘 · 1 件 · ¥63.41"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "试算编号",
+                "value": "b2871767-78dc-4fbe-99d2-95e55874db87"
+              }
+            ],
+            "selected": [
+              "E-940081/2",
+              "b2871767-78dc-4fbe-99d2-95e55874db87"
+            ],
+            "conclusion": "确认后提交这份退款试算。"
+          },
+          "checks": [
+            {
+              "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+              "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+              "title": "核对办理类型",
+              "clause": "TX-1",
+              "outcome": "仅退款"
+            },
+            {
+              "fact": "退货政策 · 版本 28f47b54-a",
+              "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+              "title": "店铺条款",
+              "clause": "R-1",
+              "outcome": "已核对发布版本"
+            },
+            {
+              "fact": "仅退款",
+              "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+              "title": "处置",
+              "clause": "AS-2",
+              "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            {
+              "fact": "可退 2 件，本次 1 件",
+              "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+              "title": "实付与件数",
+              "clause": "TX-2",
+              "outcome": "原路退回 63.41 元"
+            },
+            {
+              "fact": "雾蓝折叠键盘 · 1 件 · ¥63.41",
+              "rule": "确认绑定同一份试算的商品、件数和金额。",
+              "title": "本次交易范围",
+              "clause": "TX-SCOPE",
+              "outcome": "待确认"
+            }
+          ],
+          "method": "仅退款",
+          "result": "direct",
+          "source": {
+            "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "title": "退货政策",
+            "revision": "28f47b54-ab22-4811-80d2-ed92860af506"
+          },
+          "target": null,
+          "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+        },
+        "refund_preview": {
+          "id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+          "line": "2",
+          "text": "订单 E-940081 第 2 行「雾蓝折叠键盘」未发货，当前可退 2 件，本次申请仅退款 1 件。按成交优惠后实付分摊，预计退款 63.41 元，原路退至模拟钱包。原因：买重了，只退一件。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+          "label": "雾蓝折叠键盘",
+          "method": "refund_only",
+          "reason": "买重了，只退一件",
+          "freight": "本次无需支付退货运费",
+          "variant": "hold-12",
+          "currency": "CNY",
+          "quantity": 1,
+          "revision": 2,
+          "automatic": true,
+          "order_ref": "E-940081",
+          "expires_at": "2026-12-01T19:16:52.660482+08:00",
+          "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+          "fulfillment": "unshipped",
+          "amount_cents": 6341,
+          "case_version": 6,
+          "method_label": "仅退款",
+          "unit_numbers": [
+            1
+          ],
+          "terms_version": 1,
+          "payment_summary": "模拟钱包",
+          "policy_decision": {
+            "title": "售后资格核对",
+            "trace": {
+              "unit": "item",
+              "phase": "资格已核对",
+              "rules": [
+                {
+                  "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                  "title": "核对办理类型",
+                  "clause": "TX-1",
+                  "errors": [],
+                  "outcome": "仅退款",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                },
+                {
+                  "fact": "退货政策 · 版本 28f47b54-a",
+                  "title": "店铺条款",
+                  "clause": "R-1",
+                  "errors": [],
+                  "outcome": "已核对发布版本",
+                  "revision": "28f47b54-ab22-4811-80d2-ed92860af506",
+                  "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "scope_unit": "item",
+                  "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                },
+                {
+                  "fact": "仅退款",
+                  "title": "处置",
+                  "clause": "AS-2",
+                  "errors": [],
+                  "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                  "affected_objects": [
+                    "E-940081/2"
+                  ]
+                }
+              ],
+              "context": "E-940081",
+              "objects": [
+                {
+                  "key": "E-940081/1",
+                  "unit": "item",
+                  "label": "绿色收纳包 · 第 1 项"
+                },
+                {
+                  "key": "E-940081/2",
+                  "unit": "item",
+                  "label": "雾蓝折叠键盘 · 第 2 项"
+                }
+              ],
+              "version": 1,
+              "receipts": [],
+              "selected": [
+                "E-940081/2"
+              ],
+              "conclusion": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            "checks": [
+              {
+                "fact": "E-940081 · 雾蓝折叠键盘 · 未发货",
+                "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "outcome": "仅退款"
+              },
+              {
+                "fact": "退货政策 · 版本 28f47b54-a",
+                "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "outcome": "已核对发布版本"
+              },
+              {
+                "fact": "仅退款",
+                "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "title": "处置",
+                "clause": "AS-2",
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+              },
+              {
+                "fact": "可退 2 件，本次 1 件",
+                "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "outcome": "原路退回 63.41 元"
+              }
+            ],
+            "method": "仅退款",
+            "result": "direct",
+            "source": {
+              "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+              "title": "退货政策",
+              "revision": "28f47b54-ab22-4811-80d2-ed92860af506"
+            },
+            "target": null,
+            "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+          },
+          "reason_category": "general",
+          "buyer_conditions": {
+            "tags": null,
+            "manual": null,
+            "quotes": [
+              "我键盘买重了，想退一下",
+              "一开始我是想两件都退的",
+              "看了预览，我改主意了，只退一件吧"
+            ],
+            "reason": "买重了",
+            "target": null,
+            "unworn": null,
+            "dispute": null,
+            "no_return": true,
+            "packaging": null,
+            "accessories": null
+          },
+          "available_quantity": 2,
+          "purchased_quantity": 2,
+          "unit_amounts_cents": [
+            6341
+          ],
+          "return_instructions": "无需寄回商品"
+        },
+        "model_request_id": "70f1ccad-3cd0-45e6-aa7a-d6d0184a8891"
+      },
+      "tools": [
+        {
+          "tool": "manage_case",
+          "result": {
+            "kind": "refund",
+            "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+            "relation": "revise"
+          },
+          "call_id": "call_00_ia2pQQvkHZdKSbJl6T518542",
+          "arguments": {
+            "goal": "退款 E-940081 / 1",
+            "kind": "refund",
+            "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+            "relation": "revise"
+          }
+        },
+        {
+          "tool": "preview_refund",
+          "result": {
+            "id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+            "line": "2",
+            "text": "订单 E-940081 第 2 行「雾蓝折叠键盘」未发货，当前可退 2 件，本次申请仅退款 1 件。按成交优惠后实付分摊，预计退款 63.41 元，原路退至模拟钱包。原因：买重了，只退一件。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+            "label": "雾蓝折叠键盘",
+            "method": "refund_only",
+            "reason": "买重了，只退一件",
+            "freight": "本次无需支付退货运费",
+            "variant": "hold-12",
+            "currency": "CNY",
+            "quantity": 1,
+            "revision": 2,
+            "automatic": true,
+            "order_ref": "E-940081",
+            "expires_at": "2026-12-01T19:16:52.660482+08:00",
+            "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+            "fulfillment": "unshipped",
+            "amount_cents": 6341,
+            "case_version": 6,
+            "method_label": "仅退款",
+            "unit_numbers": [
+              1
+            ],
+            "terms_version": 1,
+            "payment_summary": "模拟钱包",
+            "reason_category": "general",
+            "buyer_conditions": {
+              "tags": null,
+              "manual": null,
+              "quotes": [
+                "我键盘买重了，想退一下",
+                "一开始我是想两件都退的",
+                "看了预览，我改主意了，只退一件吧"
+              ],
+              "reason": "买重了",
+              "target": null,
+              "unworn": null,
+              "dispute": null,
+              "no_return": true,
+              "packaging": null,
+              "accessories": null
+            },
+            "available_quantity": 2,
+            "purchased_quantity": 2,
+            "unit_amounts_cents": [
+              6341
+            ],
+            "return_instructions": "无需寄回商品"
+          },
+          "call_id": "call_00_rD3wvj0dy0DeghJIs2hd3186",
+          "arguments": {
+            "line": "2",
+            "method": "refund_only",
+            "reason": "买重了，只退一件",
+            "quantity": 1,
+            "order_ref": "E-940081",
+            "conditions": {
+              "quotes": [
+                "我键盘买重了，想退一下",
+                "一开始我是想两件都退的",
+                "看了预览，我改主意了，只退一件吧"
+              ],
+              "reason": "买重了",
+              "no_return": true
+            }
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8740,
+            "prompt_tokens": 8621,
+            "completion_tokens": 119,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 2221
+          },
+          "request_id": "9f67e54e-3ed2-48e7-a304-4a03bd20c044"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8974,
+            "prompt_tokens": 8792,
+            "completion_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 8576
+            },
+            "prompt_cache_hit_tokens": 8576,
+            "prompt_cache_miss_tokens": 216
+          },
+          "request_id": "d73668e7-c89d-41d7-ad09-5764f5bce136"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 9546,
+            "prompt_tokens": 9394,
+            "completion_tokens": 152,
+            "prompt_tokens_details": {
+              "cached_tokens": 8960
+            },
+            "prompt_cache_hit_tokens": 8960,
+            "prompt_cache_miss_tokens": 434
+          },
+          "request_id": "70f1ccad-3cd0-45e6-aa7a-d6d0184a8891"
+        }
+      ],
+      "seconds": 7.65
+    },
+    {
+      "buyer": "看到金额是 63.41 元，我想了想，还是两件都留下吧，这个退款不办了。",
+      "reply": {
+        "kind": "refund",
+        "role": "agent",
+        "text": "好的，那这次退款就不办了，两件键盘都给您留着。订单 **E-940081** 保持原样，不做任何退款处理。\n\n之后如果还有需要，随时找我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+        "version": 10,
+        "model_request_id": "1674c534-93a5-4d0a-9dce-de4be4a4476c"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8920,
+            "prompt_tokens": 8880,
+            "completion_tokens": 40,
+            "prompt_tokens_details": {
+              "cached_tokens": 7040
+            },
+            "prompt_cache_hit_tokens": 7040,
+            "prompt_cache_miss_tokens": 1840
+          },
+          "request_id": "1674c534-93a5-4d0a-9dce-de4be4a4476c"
+        }
+      ],
+      "seconds": 1.16
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我键盘买重了，想退一下。",
+      "receipt": {
+        "request_id": "12a164c1-faab-472c-aedd-c97ddee24891",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 135,
+          "completion_tokens": 12,
+          "total_tokens": 147,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 135
+        }
+      }
+    },
+    {
+      "text": "订单号我不太记得了，键盘是同一个型号买了两件，你能帮我查一下吗？",
+      "receipt": {
+        "request_id": "7e67ffd9-4e8a-4c13-83a1-bbc2e66977e7",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 196,
+          "completion_tokens": 21,
+          "total_tokens": 217,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 196
+        }
+      }
+    },
+    {
+      "text": "一开始我是想两件都退的，不过先给我看看方案预览吧。",
+      "receipt": {
+        "request_id": "fcea8dde-4423-4e36-9260-ecbedb083221",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 364,
+          "completion_tokens": 17,
+          "total_tokens": 381,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 236
+        }
+      }
+    },
+    {
+      "text": "看了预览，我改主意了，只退一件吧。",
+      "receipt": {
+        "request_id": "e9763484-c854-4d07-9e29-40e570262e7d",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1963,
+          "completion_tokens": 13,
+          "total_tokens": 1976,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1707
+        }
+      }
+    },
+    {
+      "text": "看到金额是 63.41 元，我想了想，还是两件都留下吧，这个退款不办了。",
+      "receipt": {
+        "request_id": "e8f6ae60-bdd5-4eba-b030-5572ec8de68b",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 3547,
+          "completion_tokens": 26,
+          "total_tokens": 3573,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 1627
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "a9dd9657-5ef9-430f-9888-02f448bcf22d",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 3625,
+          "completion_tokens": 2,
+          "total_tokens": 3627,
+          "prompt_tokens_details": {
+            "cached_tokens": 3456
+          },
+          "prompt_cache_hit_tokens": 3456,
+          "prompt_cache_miss_tokens": 169
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [
+        {
+          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+          "status": "pending",
+          "frozen": {
+            "order_ref": "E-940081",
+            "line": "2",
+            "quantity": 2,
+            "amount_cents": 12378,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1"
+        }
+      ],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [
+        {
+          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+          "status": "superseded",
+          "frozen": {
+            "order_ref": "E-940081",
+            "line": "2",
+            "quantity": 2,
+            "amount_cents": 12378,
+            "payment_summary": "模拟钱包"
+          }
+        },
+        {
+          "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+          "status": "pending",
+          "frozen": {
+            "order_ref": "E-940081",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 6341,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1"
+        }
+      ],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [
+        {
+          "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+          "status": "superseded",
+          "frozen": {
+            "order_ref": "E-940081",
+            "line": "2",
+            "quantity": 2,
+            "amount_cents": 12378,
+            "payment_summary": "模拟钱包"
+          }
+        },
+        {
+          "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+          "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+          "status": "pending",
+          "frozen": {
+            "order_ref": "E-940081",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 6341,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1"
+        }
+      ],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940080",
+    "E-940081",
+    "E-940082"
+  ],
+  "cid": "23e3b18d-926f-4312-ae2b-6746e092f383",
+  "final": {
+    "operations": [],
+    "previews": [
+      {
+        "preview_id": "d8ef9861-5458-4362-892f-48d9ed2a62cb",
+        "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+        "status": "superseded",
+        "frozen": {
+          "order_ref": "E-940081",
+          "line": "2",
+          "quantity": 2,
+          "amount_cents": 12378,
+          "payment_summary": "模拟钱包"
+        }
+      },
+      {
+        "preview_id": "b2871767-78dc-4fbe-99d2-95e55874db87",
+        "case_id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1",
+        "status": "pending",
+        "frozen": {
+          "order_ref": "E-940081",
+          "line": "2",
+          "quantity": 1,
+          "amount_cents": 6341,
+          "payment_summary": "模拟钱包"
+        }
+      }
+    ],
+    "tickets": [],
+    "refund_cases": [
+      {
+        "id": "51b8fcaf-2076-4427-a2a3-4be8a1b77ca1"
+      }
+    ],
+    "funds": [],
+    "memory": []
+  }
+}

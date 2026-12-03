@@ -1,0 +1,5 @@
+SKU,设备型号,用途,协议,线材要求,兼容结果
+6942297802,iPhone 15,有线快充,USB PD,USB-C to USB-C,支持
+6942297802,iPhone 14,有线快充,USB PD,USB-C to Lightning,支持
+6942297802,Xiaomi 14,普通有线充电,USB 5V,,支持
+6942297802,Pixel 8,无线充电,Qi,,不支持

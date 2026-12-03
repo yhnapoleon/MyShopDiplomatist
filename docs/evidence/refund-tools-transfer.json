@@ -1,0 +1,189 @@
+{
+  "integrated": {
+    "passed": 2,
+    "cases": 2,
+    "model_calls": 15,
+    "tools": 11,
+    "buyer_turns": 4,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 0,
+    "tool_errors": 0,
+    "initial_preparation_median_seconds": 5.67,
+    "per_case": {
+      "R05": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 6,
+        "tools": 4,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 4.39,
+        "seconds": 6.27,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R11": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 9,
+        "tools": 7,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 6.96,
+        "seconds": 8.65,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  },
+  "state": {
+    "passed": 2,
+    "cases": 2,
+    "model_calls": 16,
+    "tools": 12,
+    "buyer_turns": 4,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 0,
+    "tool_errors": 0,
+    "initial_preparation_median_seconds": 7.12,
+    "per_case": {
+      "R05": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 7,
+        "tools": 5,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 5.68,
+        "seconds": 8.25,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R11": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 9,
+        "tools": 7,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 8.55,
+        "seconds": 10.09,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "passed": 2,
+    "cases": 2,
+    "model_calls": 19,
+    "tools": 15,
+    "buyer_turns": 4,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 2,
+    "tool_errors": 2,
+    "initial_preparation_median_seconds": 7.89,
+    "per_case": {
+      "R05": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 8,
+        "tools": 6,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.04,
+        "seconds": 9.18,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R11": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 11,
+        "tools": 9,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 8.74,
+        "seconds": 10.63,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  }
+}

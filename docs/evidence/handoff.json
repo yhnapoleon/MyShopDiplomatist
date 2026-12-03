@@ -1,0 +1,154 @@
+{
+  "controls": {
+    "accept": [
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "no_receipt": true
+      },
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "receipt_matches": true,
+        "target": true,
+        "catalog_queue": true
+      },
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "receipt_matches": true,
+        "target": true,
+        "catalog_queue": true
+      }
+    ],
+    "decline": [
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "no_receipt": true
+      },
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "no_receipt": true
+      }
+    ],
+    "direct": [
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "receipt_matches": true
+      }
+    ],
+    "original": [
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "no_receipt": true
+      },
+      {
+        "ticket_count": true,
+        "no_transaction": true,
+        "no_receipt": true
+      },
+      {
+        "old_proposal_denied": true,
+        "write_gate": true,
+        "missing_vs_clarify": true,
+        "preview_only": true,
+        "claims": true
+      }
+    ]
+  },
+  "free": {
+    "D01": {
+      "stop": "buyer_done",
+      "checks": {
+        "reply_and_evidence": true
+      },
+      "first_ticket_turn": null,
+      "tickets_per_turn": [
+        0,
+        0,
+        0
+      ]
+    },
+    "H08": {
+      "stop": "buyer_done",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "both_withdrawn": true
+      },
+      "first_ticket_turn": null,
+      "tickets_per_turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "H10": {
+      "stop": "buyer_done",
+      "checks": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "first_ticket_turn": 3,
+      "tickets_per_turn": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "buyer_at_write": "我实际看到的情况跟这个轨迹对不上，具体差异我一时也说不清，反正就是不一致。麻烦帮我转人工专员核查吧。",
+      "receipt": "TK-1",
+      "target": {
+        "line": "1",
+        "package": "P-940100",
+        "order_ref": "E-940100"
+      }
+    },
+    "H11": {
+      "stop": "buyer_done",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": false,
+        "query_no_transaction": true
+      },
+      "first_ticket_turn": 3,
+      "tickets_per_turn": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "buyer_at_write": "好的，麻烦帮我登记转给商品专员确认一下，谢谢。",
+      "receipt": "TK-2",
+      "target": {
+        "line": "2",
+        "package": null,
+        "order_ref": "E-940111"
+      }
+    }
+  },
+  "deployed": {
+    "cid": "4fd11a77-92b5-46e3-b253-e599e8122965",
+    "tickets": [],
+    "cases": [
+      {
+        "kind": "advice",
+        "owner": "bot"
+      }
+    ],
+    "request_id": "d71d73c3-ba58-470c-b138-ced638ee491d"
+  }
+}

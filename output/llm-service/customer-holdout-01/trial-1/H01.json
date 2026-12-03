@@ -1,0 +1,461 @@
+{
+  "id": "H01",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我想比较一下便携款和长续航款充电宝的容量和价格，先看看这两个标准款。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "两款标准款对比如下：\n\n| | 便携充电宝（标准款） | 长续航充电宝（标准款） |\n|---|---|---|\n| 容量 | 10000 mAh | 20000 mAh |\n| 价格 | ¥129 | ¥169 |\n| 特点 | 轻便通勤，支持 USB PD 有线快充 | 大容量，适合出差、旅行和多设备续航 |\n| 颜色 | 黑色 / 雾蓝色 | 银色 |\n| 库存 | 充足 | 25 件 |\n\n差价 ¥40，容量翻倍。日常通勤选便携款更轻便；经常出差或需要给多台设备充电，长续航款更省心。\n\n需要我帮你确认这两款是否兼容你的手机或充电线吗？告诉我设备型号和线材规格就行。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "5cfe2bd3-5c18-43c4-9478-d0b14ac82224",
+        "version": 3,
+        "decision": {
+          "items": [
+            {
+              "sku": "power",
+              "size": "标准款",
+              "price": 129.0,
+              "title": "便携充电宝",
+              "detail": "10000 mAh，轻便通勤，支持 USB PD 有线快充，¥129",
+              "eligible": true
+            },
+            {
+              "sku": "travel",
+              "size": "标准款",
+              "price": 169.0,
+              "title": "长续航充电宝",
+              "detail": "20000 mAh 大容量，适合出差旅行和多设备续航，¥169",
+              "eligible": true
+            }
+          ],
+          "title": "商品建议",
+          "checks": []
+        },
+        "model_request_id": "75ae797f-2a02-4f37-b5d9-2d0fa2107faf"
+      },
+      "tools": [
+        {
+          "tool": "browse_catalog",
+          "result": {
+            "products": [
+              {
+                "sku": "power",
+                "title": "便携充电宝",
+                "colors": "黑色 / 雾蓝色",
+                "variants": [
+                  {
+                    "sku": "power",
+                    "option": "标准款",
+                    "available": 60,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "power",
+                    "option": "雾蓝款",
+                    "available": 20,
+                    "dispatch_days": 0
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "轻便通勤，10000 mAh，支持 USB PD 有线快充。",
+                "price_cents": 12900
+              },
+              {
+                "sku": "travel",
+                "title": "长续航充电宝",
+                "colors": "银色",
+                "variants": [
+                  {
+                    "sku": "travel",
+                    "option": "标准款",
+                    "available": 25,
+                    "dispatch_days": 1
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "20000 mAh，大容量，适合出差、旅行和多设备续航。",
+                "price_cents": 16900
+              }
+            ],
+            "delivery_lanes": [
+              {
+                "city": "深圳",
+                "max_days": 1,
+                "min_days": 1
+              },
+              {
+                "city": "上海",
+                "max_days": 3,
+                "min_days": 2
+              },
+              {
+                "city": "北京",
+                "max_days": 4,
+                "min_days": 2
+              }
+            ]
+          },
+          "call_id": "call_00_NgsaD3FTkt3HZkvnmrWq1903",
+          "arguments": {}
+        },
+        {
+          "tool": "show_products",
+          "result": {
+            "products": [
+              {
+                "sku": "power",
+                "size": "标准款",
+                "price": 129.0,
+                "title": "便携充电宝",
+                "detail": "10000 mAh，轻便通勤，支持 USB PD 有线快充，¥129",
+                "eligible": true
+              },
+              {
+                "sku": "travel",
+                "size": "标准款",
+                "price": 169.0,
+                "title": "长续航充电宝",
+                "detail": "20000 mAh 大容量，适合出差旅行和多设备续航，¥169",
+                "eligible": true
+              }
+            ]
+          },
+          "call_id": "call_00_heqw6fz6M5ilC72JVUPn3583",
+          "arguments": {
+            "items": [
+              {
+                "sku": "power",
+                "option": "标准款",
+                "reason": "10000 mAh，轻便通勤，支持 USB PD 有线快充，¥129"
+              },
+              {
+                "sku": "travel",
+                "option": "标准款",
+                "reason": "20000 mAh 大容量，适合出差旅行和多设备续航，¥169"
+              }
+            ]
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7268,
+            "prompt_tokens": 7232,
+            "completion_tokens": 36,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 832
+          },
+          "request_id": "e520c5bf-9dd6-4e1d-ae8a-e7104d0ba24b"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7618,
+            "prompt_tokens": 7506,
+            "completion_tokens": 112,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 338
+          },
+          "request_id": "af3dc069-c550-4ee5-a0fa-5e6869bac24d"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7900,
+            "prompt_tokens": 7728,
+            "completion_tokens": 172,
+            "prompt_tokens_details": {
+              "cached_tokens": 7552
+            },
+            "prompt_cache_hit_tokens": 7552,
+            "prompt_cache_miss_tokens": 176
+          },
+          "request_id": "75ae797f-2a02-4f37-b5d9-2d0fa2107faf"
+        }
+      ],
+      "seconds": 4.15
+    },
+    {
+      "buyer": "好的，容量和价格我清楚了。接下来只把便携款改成雾蓝色，长续航款保持银色不变，麻烦给我看这两个规格的推荐卡。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "推荐卡已生成，按你的要求调整如下：\n\n| 商品 | 规格 | 价格 | 库存 |\n|---|---|---|---|\n| 便携充电宝 | 雾蓝款（10000 mAh） | ¥129 | 20 件 |\n| 长续航充电宝 | 标准款（银色，20000 mAh） | ¥169 | 25 件 |\n\n两件合计 ¥298。便携款雾蓝色现货 20 件，长续航款银色现货 25 件，都可以直接下单。\n\n需要我帮你确认这两款是否兼容你的手机或充电线吗？告诉我设备型号和线材规格即可。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "5cfe2bd3-5c18-43c4-9478-d0b14ac82224",
+        "version": 5,
+        "decision": {
+          "items": [
+            {
+              "sku": "power",
+              "size": "雾蓝款",
+              "price": 129.0,
+              "title": "便携充电宝",
+              "detail": "便携充电宝 10000 mAh，雾蓝色，¥129，现货 20 件",
+              "eligible": true
+            },
+            {
+              "sku": "travel",
+              "size": "标准款",
+              "price": 169.0,
+              "title": "长续航充电宝",
+              "detail": "长续航充电宝 20000 mAh，银色，¥169，现货 25 件",
+              "eligible": true
+            }
+          ],
+          "title": "商品建议",
+          "checks": []
+        },
+        "model_request_id": "de1f3d7d-8403-4ef2-8ac4-7284ef9b2339"
+      },
+      "tools": [
+        {
+          "tool": "browse_catalog",
+          "result": {
+            "products": [
+              {
+                "sku": "power",
+                "title": "便携充电宝",
+                "colors": "黑色 / 雾蓝色",
+                "variants": [
+                  {
+                    "sku": "power",
+                    "option": "标准款",
+                    "available": 60,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "power",
+                    "option": "雾蓝款",
+                    "available": 20,
+                    "dispatch_days": 0
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "轻便通勤，10000 mAh，支持 USB PD 有线快充。",
+                "price_cents": 12900
+              },
+              {
+                "sku": "travel",
+                "title": "长续航充电宝",
+                "colors": "银色",
+                "variants": [
+                  {
+                    "sku": "travel",
+                    "option": "标准款",
+                    "available": 25,
+                    "dispatch_days": 1
+                  }
+                ],
+                "fit_ranges": {},
+                "description": "20000 mAh，大容量，适合出差、旅行和多设备续航。",
+                "price_cents": 16900
+              }
+            ],
+            "delivery_lanes": [
+              {
+                "city": "深圳",
+                "max_days": 1,
+                "min_days": 1
+              },
+              {
+                "city": "上海",
+                "max_days": 3,
+                "min_days": 2
+              },
+              {
+                "city": "北京",
+                "max_days": 4,
+                "min_days": 2
+              }
+            ]
+          },
+          "call_id": "call_00_PiArZOMjd8scu4RV6Jdc8082",
+          "arguments": {}
+        },
+        {
+          "tool": "show_products",
+          "result": {
+            "products": [
+              {
+                "sku": "power",
+                "size": "雾蓝款",
+                "price": 129.0,
+                "title": "便携充电宝",
+                "detail": "便携充电宝 10000 mAh，雾蓝色，¥129，现货 20 件",
+                "eligible": true
+              },
+              {
+                "sku": "travel",
+                "size": "标准款",
+                "price": 169.0,
+                "title": "长续航充电宝",
+                "detail": "长续航充电宝 20000 mAh，银色，¥169，现货 25 件",
+                "eligible": true
+              }
+            ]
+          },
+          "call_id": "call_00_KSBsZE7YxaeOLCE9PI3f3046",
+          "arguments": {
+            "items": [
+              {
+                "sku": "power",
+                "option": "雾蓝款",
+                "reason": "便携充电宝 10000 mAh，雾蓝色，¥129，现货 20 件"
+              },
+              {
+                "sku": "travel",
+                "option": "标准款",
+                "reason": "长续航充电宝 20000 mAh，银色，¥169，现货 25 件"
+              }
+            ]
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7740,
+            "prompt_tokens": 7717,
+            "completion_tokens": 23,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 549
+          },
+          "request_id": "a557926b-b3bd-4d79-97a4-90a0c1325367"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8094,
+            "prompt_tokens": 7978,
+            "completion_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 7680
+            },
+            "prompt_cache_hit_tokens": 7680,
+            "prompt_cache_miss_tokens": 298
+          },
+          "request_id": "bf751afd-289a-44fb-9cb5-9c6fcf1c52c8"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8341,
+            "prompt_tokens": 8208,
+            "completion_tokens": 133,
+            "prompt_tokens_details": {
+              "cached_tokens": 8064
+            },
+            "prompt_cache_hit_tokens": 8064,
+            "prompt_cache_miss_tokens": 144
+          },
+          "request_id": "de1f3d7d-8403-4ef2-8ac4-7284ef9b2339"
+        }
+      ],
+      "seconds": 3.44
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我想比较一下便携款和长续航款充电宝的容量和价格，先看看这两个标准款。",
+      "receipt": {
+        "request_id": "d36e6004-46bc-42a1-a834-2a7656247837",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 24,
+          "total_tokens": 168,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 144
+        }
+      }
+    },
+    {
+      "text": "好的，容量和价格我清楚了。接下来只把便携款改成雾蓝色，长续航款保持银色不变，麻烦给我看这两个规格的推荐卡。",
+      "receipt": {
+        "request_id": "1da9ea50-8376-49b9-b9be-73d309fa119e",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 505,
+          "completion_tokens": 33,
+          "total_tokens": 538,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 377
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "6fd1bf81-6029-4103-9315-3bc96edd8751",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 834,
+          "completion_tokens": 2,
+          "total_tokens": 836,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 322
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940010",
+    "E-940011",
+    "E-940012"
+  ],
+  "cid": "40bf81d4-a304-4b1a-bed8-3d0d74380b4c",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

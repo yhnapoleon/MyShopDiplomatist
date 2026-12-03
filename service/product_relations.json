@@ -1,0 +1,230 @@
+{
+  "interchangeable": [
+    [
+      "power",
+      "travel",
+      "slimpower"
+    ],
+    [
+      "gan",
+      "travelplug"
+    ],
+    [
+      "qipad",
+      "dualqistand"
+    ],
+    [
+      "cable",
+      "cable100"
+    ],
+    [
+      "hub",
+      "docknet"
+    ],
+    [
+      "btmouse",
+      "ergomouse"
+    ],
+    [
+      "cearbuds",
+      "headphones"
+    ],
+    [
+      "videocable",
+      "usbc-240w-1m"
+    ],
+    [
+      "usbc-cc1m",
+      "usbc-240w-1m"
+    ],
+    [
+      "ada-5657",
+      "ada-5658",
+      "ada-5659"
+    ],
+    [
+      "usbc-e2500",
+      "usbc-e2500pd",
+      "usbc-e1000-2m"
+    ],
+    [
+      "ps-6cc",
+      "ps-10cc"
+    ],
+    [
+      "usbc-8in1e",
+      "usbc-10in1e",
+      "usbc-7in1"
+    ]
+  ],
+  "pairs": [
+    [
+      "gan",
+      "cable100",
+      "充电器单口上限 65 W，100 W 双 USB-C 线可留足线材余量；实际输出还取决于设备的 PD 档位。"
+    ],
+    [
+      "gan",
+      "cable",
+      "1.5 m 双 USB-C 线适合桌边补电；线材上限 60 W，这套组合不能按 65 W 估算。"
+    ],
+    [
+      "travelplug",
+      "cable100",
+      "旅行充电器的 C1 单口最高 67 W，2 m 线标称最高 100 W；多口同时用时还要看分配功率。"
+    ],
+    [
+      "travelplug",
+      "cable",
+      "两个 USB-C 口都可接这条双 C 线；线材标称上限 60 W，三口同时用时要再看功率分配。"
+    ],
+    [
+      "hub",
+      "hdmicable",
+      "用标准 HDMI 线从扩展坞接显示器；主机 USB-C 需支持 DP Alt Mode，这款坞的 HDMI 上限为 4K/30 Hz。"
+    ],
+    [
+      "docknet",
+      "hdmicable",
+      "扩展坞有标准 HDMI 口；4K/60 Hz 需主机支持 DP Alt Mode，显示器、线材也均需支持该档。"
+    ],
+    [
+      "pocketssd",
+      "videocable",
+      "两者均支持 USB-C 10 Gbps；已有配线时可作为备用。主机端也需支持 10 Gbps 才有机会达到标称速度。"
+    ],
+    [
+      "webcam",
+      "usbmic",
+      "摄像头本身有麦克风。需要单独收音和桌面静音键时才值得加独立麦克风；应用内需选对输入设备。"
+    ],
+    [
+      "webcam",
+      "usbextend",
+      "摄像头固定 USB-A 线够不到主机时可接桌面延长线；延长线没有主动供电或放大功能。"
+    ],
+    [
+      "laptopstand",
+      "keymini",
+      "支架抬高屏幕后可把键盘放在桌面。主机须支持蓝牙 HID，键盘的 USB-C 口用于充电。"
+    ],
+    [
+      "keymini",
+      "numpad",
+      "便携键盘没有独立数字区。经常录数字时可以加独立小键盘，主机需要 USB-A 接收器接口。"
+    ],
+    [
+      "keymini",
+      "btmouse",
+      "键鼠可分别放在顺手的位置；键盘需要蓝牙，鼠标可用蓝牙或随附的 USB-A 接收器。"
+    ],
+    [
+      "usbswitch",
+      "ergomouse",
+      "有线垂直鼠标可接切换器的下行 USB-A 口，两台主机轮流使用；这套只切 USB 外设。"
+    ],
+    [
+      "shirtdress",
+      "cardigan",
+      "系带衬衫裙能单穿，叠加开衫方便在室内外增减一层，腰带可保留裙身轮廓。"
+    ],
+    [
+      "shirtdress",
+      "trench",
+      "长裙外叠风衣适合需要外层的场合；两件都有腰带，可只系其中一条以减少腰部堆叠。"
+    ],
+    [
+      "usbc-240w-1m",
+      "usbc-pdmon",
+      "视频线可接便携屏；电脑须有 USB-C 视频输出，屏端须支持 USB-C 视频输入。"
+    ],
+    [
+      "ada-5657",
+      "ada-5721",
+      "此支架用于 Camera Module 3 面板固定。"
+    ],
+    [
+      "usbc-cc1m",
+      "ps-epr-140c1",
+      "纯充电线可接 USB-C 充电器，电源与设备协商实际功率。"
+    ]
+  ],
+  "capabilities": {
+    "视频输出": {
+      "skus": [
+        "hub",
+        "docknet",
+        "hdmicable",
+        "videocable",
+        "usbc-240w-1m",
+        "usbc-4in1",
+        "usbc-7in1",
+        "usbc-8in1e",
+        "usbc-10in1e",
+        "usbc-11in1e",
+        "usbc-hdmi8k",
+        "usbc-dp",
+        "dp-hdmi",
+        "hdmi-vga",
+        "usbc-dvi"
+      ],
+      "evidence": "适用条件"
+    },
+    "千兆网口": {
+      "skus": [
+        "docknet",
+        "usbc-e1000-2m"
+      ],
+      "evidence": "主要规格"
+    },
+    "10 Gbps 数据": {
+      "skus": [
+        "videocable",
+        "pocketssd",
+        "usbc-c100"
+      ],
+      "evidence": "主要规格"
+    },
+    "100 W 充电线": {
+      "skus": [
+        "videocable",
+        "cable100"
+      ],
+      "evidence": "主要规格"
+    },
+    "无线充电": {
+      "skus": [
+        "qipad",
+        "dualqistand"
+      ],
+      "evidence": "适用条件"
+    },
+    "SD 读卡": {
+      "skus": [
+        "hub",
+        "cardreader"
+      ],
+      "evidence": "接口与结构"
+    },
+    "蓝牙连接": {
+      "skus": [
+        "keymini",
+        "btmouse",
+        "headphones"
+      ],
+      "evidence": "接口与结构"
+    }
+  },
+  "directed_alternatives": [
+    [
+      "cable",
+      "videocable",
+      "同为双 USB-C，若还需 USB-C 投屏，可选全功能视频线。源端要支持 DP Alt Mode，显示器需支持 USB-C 视频输入。"
+    ],
+    [
+      "cable100",
+      "videocable",
+      "两款均支持最高 100 W 供电；全功能线还支持 10 Gbps 数据和 USB-C 视频，投屏需主机与显示器都支持。"
+    ]
+  ]
+}

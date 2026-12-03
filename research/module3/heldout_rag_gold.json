@@ -1,0 +1,494 @@
+{
+  "documents": [
+    {
+      "merchant": "apparel",
+      "key": "野径售后",
+      "filename": "野径售后.md",
+      "body": "## 凭证\n维修时须出示电子凭证，纸质票据可省略。\n## 扣具\n替换胸扣随货独立包装，数量为两枚。\n## 寄送\n修理寄回的运费由门店承担。",
+      "kind": "faq",
+      "metadata": {
+        "sku": "trail"
+      }
+    },
+    {
+      "merchant": "apparel",
+      "key": "野径清洗",
+      "filename": "野径清洗.md",
+      "body": "## 清洗\n卸下背架后可放入网袋机洗。\n\n例外：皮革拉片仅可擦拭。\n## 干燥\n内部防水膜禁止滚筒烘干。",
+      "kind": "wash",
+      "metadata": {
+        "sku": "trail"
+      }
+    },
+    {
+      "merchant": "apparel",
+      "key": "野径规格",
+      "filename": "野径规格.csv",
+      "body": "SKU,款式,尺码,袖长(cm),测量口径\ntrail,野径,M,62,平铺从肩点至袖口\ntrail-plus,野径加长,M,69,平铺从肩点至袖口",
+      "kind": "size",
+      "metadata": {}
+    },
+    {
+      "merchant": "apparel",
+      "key": "积分兑袋",
+      "filename": "积分兑袋.md",
+      "body": "## 规则\n活动期满三百积分可兑换帆布袋。",
+      "kind": "activity",
+      "metadata": {
+        "activity": "积分兑袋",
+        "event": "ordered",
+        "sku": "trail"
+      },
+      "valid_from": "2026-11-01T00:00:00+08:00",
+      "valid_until": "2026-11-15T00:00:00+08:00"
+    },
+    {
+      "merchant": "apparel",
+      "key": "积分兑袋",
+      "filename": "积分兑袋.md",
+      "body": "## 规则\n活动期满四百积分可兑换帆布袋。",
+      "kind": "activity",
+      "metadata": {
+        "activity": "积分兑袋",
+        "event": "ordered",
+        "sku": "trail"
+      },
+      "valid_from": "2026-11-15T00:00:00+08:00"
+    },
+    {
+      "merchant": "apparel",
+      "key": "旧扣具公告",
+      "filename": "旧扣具公告.md",
+      "body": "## 扣带\n补发旧款替换扣带需要额外支付 20 元。",
+      "kind": "faq",
+      "metadata": {
+        "sku": "trail"
+      },
+      "revoked": true
+    },
+    {
+      "merchant": "apparel",
+      "key": "跨店同名资料",
+      "filename": "跨店同名资料.md",
+      "body": "## 维护\n服饰柜台每周三提供免费缝补服务。",
+      "kind": "faq",
+      "metadata": {}
+    },
+    {
+      "merchant": "electronics",
+      "key": "跨店同名资料",
+      "filename": "跨店同名资料.md",
+      "body": "## 维护\n服务站每周六可免费清洁屏幕。",
+      "kind": "faq",
+      "metadata": {}
+    },
+    {
+      "merchant": "electronics",
+      "key": "读卡器资料",
+      "filename": "读卡器资料.md",
+      "body": "## 存储协议\nR9 读卡器支持 UHS-II 高速存储卡。\n## 指示灯\n读写期间蓝灯闪烁，拔出前请等灯熄灭。\n## 随机附件\n盒内附一条尼龙腕带。",
+      "kind": "faq",
+      "metadata": {
+        "sku": "r9"
+      }
+    },
+    {
+      "merchant": "electronics",
+      "key": "读卡器适配",
+      "filename": "读卡器适配.csv",
+      "body": "SKU,设备型号,用途,协议,线材要求,兼容结果\nr9,Slate 11,有线读卡,USB 3.2,USB-C to USB-C,支持\nr9,Slate 11 Pro,有线读卡,USB 2.0,USB-A to USB-C,支持",
+      "kind": "compatibility",
+      "metadata": {}
+    }
+  ],
+  "questions": [
+    {
+      "id": "A01",
+      "merchant": "apparel",
+      "question": "小票扔了还给修么？",
+      "scope": {
+        "topic": "faq",
+        "sku": "trail"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "野径售后",
+          "text": "维修时须出示电子凭证"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A02",
+      "merchant": "apparel",
+      "question": "替换胸扣一共有几枚？",
+      "scope": {
+        "topic": "faq",
+        "sku": "trail"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "野径售后",
+          "text": "数量为两枚"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A03",
+      "merchant": "apparel",
+      "question": "能机洗和烘干吗？",
+      "scope": {
+        "topic": "wash",
+        "sku": "trail"
+      },
+      "status": "supported",
+      "scenario": "多目标",
+      "gold": [
+        {
+          "key": "野径清洗",
+          "text": "可放入网袋机洗"
+        },
+        {
+          "key": "野径清洗",
+          "text": "禁止滚筒烘干"
+        }
+      ],
+      "required_parents": [
+        {
+          "key": "野径清洗",
+          "child_text": "可放入网袋机洗",
+          "role": "exception",
+          "text": "皮革拉片仅可擦拭"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "merchant": "apparel",
+      "question": "野径 M 袖长多少？",
+      "scope": {
+        "topic": "size",
+        "size": "M",
+        "sku": "trail"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "野径规格",
+          "text": "62"
+        }
+      ],
+      "required_parents": [
+        {
+          "key": "野径规格",
+          "child_text": "62",
+          "role": "header",
+          "text": "袖长(cm)"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "merchant": "apparel",
+      "question": "野径 M 袖长和胸围分别多少？",
+      "scope": {
+        "topic": "size",
+        "size": "M",
+        "sku": "trail"
+      },
+      "status": "partial",
+      "scenario": "多目标",
+      "gold": [
+        {
+          "key": "野径规格",
+          "text": "62"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A06",
+      "merchant": "apparel",
+      "question": "可以查一下野径的胸围吗？",
+      "scope": {
+        "topic": "size",
+        "size": "M",
+        "sku": "trail"
+      },
+      "status": "missing",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    },
+    {
+      "id": "A07",
+      "merchant": "apparel",
+      "question": "丢了一枚野径胸扣，可以开专票吗？",
+      "scope": {
+        "topic": "faq",
+        "sku": "trail"
+      },
+      "status": "missing",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    },
+    {
+      "id": "A08",
+      "merchant": "apparel",
+      "question": "几分可以换袋子？",
+      "scope": {
+        "topic": "activity",
+        "sku": "trail",
+        "activity": "积分兑袋",
+        "event": "ordered",
+        "as_of": "2026-11-14T23:59:59+08:00"
+      },
+      "status": "supported",
+      "scenario": "适用时点",
+      "gold": [
+        {
+          "key": "积分兑袋",
+          "text": "满三百积分"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A09",
+      "merchant": "apparel",
+      "question": "几分可以换袋子？",
+      "scope": {
+        "topic": "activity",
+        "sku": "trail",
+        "activity": "积分兑袋",
+        "event": "ordered",
+        "as_of": "2026-11-15T00:00:00+08:00"
+      },
+      "status": "supported",
+      "scenario": "适用时点",
+      "gold": [
+        {
+          "key": "积分兑袋",
+          "text": "满四百积分"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A10",
+      "merchant": "apparel",
+      "question": "需要多少分兑换？",
+      "scope": {
+        "topic": "activity",
+        "sku": "trail",
+        "activity": "积分兑袋",
+        "event": "delivered"
+      },
+      "status": "missing",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    },
+    {
+      "id": "A11",
+      "merchant": "apparel",
+      "question": "维修寄回的运费谁付？",
+      "scope": {
+        "topic": "faq",
+        "sku": "trail"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "野径售后",
+          "text": "运费由门店承担"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E01",
+      "merchant": "electronics",
+      "question": "支持 UHS-II 吗？",
+      "scope": {
+        "topic": "faq",
+        "sku": "r9"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "读卡器资料",
+          "text": "UHS-II"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E02",
+      "merchant": "electronics",
+      "question": "蓝灯闪的时候可以拔出来吗？",
+      "scope": {
+        "topic": "faq",
+        "sku": "r9"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "读卡器资料",
+          "text": "等灯熄灭"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E03",
+      "merchant": "electronics",
+      "question": "这款有多重？",
+      "scope": {
+        "topic": "faq",
+        "sku": "r9"
+      },
+      "status": "missing",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    },
+    {
+      "id": "E04",
+      "merchant": "electronics",
+      "question": "Slate 11 能用吗？",
+      "scope": {
+        "topic": "compatibility",
+        "sku": "r9",
+        "device": "Slate 11"
+      },
+      "status": "needs_cable",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "读卡器适配",
+          "text": "USB 3.2"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E05",
+      "merchant": "electronics",
+      "question": "Slate 11 Pro 有线可以吗？",
+      "scope": {
+        "topic": "compatibility",
+        "sku": "r9",
+        "device": "Slate 11 Pro",
+        "cable": "USB-A to USB-C"
+      },
+      "status": "supported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "读卡器适配",
+          "text": "USB 2.0"
+        }
+      ],
+      "required_parents": [
+        {
+          "key": "读卡器适配",
+          "child_text": "USB 2.0",
+          "role": "header",
+          "text": "线材要求"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "merchant": "electronics",
+      "question": "这条线可以插 Slate 11 吗？",
+      "scope": {
+        "topic": "compatibility",
+        "sku": "r9",
+        "device": "Slate 11",
+        "cable": "USB-A to USB-C"
+      },
+      "status": "unsupported",
+      "scenario": "商品资料",
+      "gold": [
+        {
+          "key": "读卡器适配",
+          "text": "USB 3.2"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E07",
+      "merchant": "electronics",
+      "question": "Slate 11 Mini 呢？",
+      "scope": {
+        "topic": "compatibility",
+        "sku": "r9",
+        "device": "Slate 11 Mini"
+      },
+      "status": "missing",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    },
+    {
+      "id": "E08",
+      "merchant": "electronics",
+      "question": "服务站什么时候擦屏幕？",
+      "scope": {
+        "topic": "faq"
+      },
+      "status": "supported",
+      "scenario": "同名店铺",
+      "gold": [
+        {
+          "key": "跨店同名资料",
+          "text": "周六"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "A12",
+      "merchant": "apparel",
+      "question": "周几可以免费缝补？",
+      "scope": {
+        "topic": "faq"
+      },
+      "status": "supported",
+      "scenario": "同名店铺",
+      "gold": [
+        {
+          "key": "跨店同名资料",
+          "text": "周三"
+        }
+      ],
+      "required_parents": []
+    },
+    {
+      "id": "E09",
+      "merchant": "electronics",
+      "question": "可以配什么电脑？",
+      "scope": {
+        "topic": "compatibility",
+        "sku": "r9"
+      },
+      "status": "clarify",
+      "scenario": "缺证",
+      "gold": [],
+      "required_parents": []
+    }
+  ]
+}

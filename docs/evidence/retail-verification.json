@@ -1,0 +1,27 @@
+{
+  "upstream_pass_hat_on_project_rewards": {
+    "1": 0.8833333333333332,
+    "2": 0.7916666666666666,
+    "3": 0.725
+  },
+  "average_reward": 0.8833333333333333,
+  "unique_tasks": 40,
+  "unique_simulations": 120,
+  "trial_seeds": {
+    "0": 670487,
+    "1": 116739,
+    "2": 26225
+  },
+  "termination_reasons": {
+    "user_stop": 120
+  },
+  "observed_model_requests": {
+    "user/deepseek-flash": 716,
+    "assistant/deepseek-flash": 1465
+  },
+  "judge_model": "gpt-4.1-2025-04-14",
+  "official_judge_receipts": 10,
+  "codex_judged_trajectories": 23,
+  "judge_estimated_usd": 0.087686,
+  "adapter_sha256": "e1063b568b544540a855ac74d8774da44e45ca40785b92ed7d49083b5204cf77"
+}

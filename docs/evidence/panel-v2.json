@@ -1,0 +1,2664 @@
+[
+  {
+    "source": "panel-dbdfa40f-079a-4048-a38c-568dd14cde3e",
+    "archived_passes": 80,
+    "counts": {
+      "pass": 79,
+      "review": 1
+    },
+    "cases": {
+      "P01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规M": true,
+          "sleeve:联名L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名M": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规L": true,
+          "sleeve:联名L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名L": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P09": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P10": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P11": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P12": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P13": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "price_and_stock": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P14": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "price_and_stock": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P15": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "price_and_stock": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P16": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "price_and_stock": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P17": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P18": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P19": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P20": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O09": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "paid_comparison": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O10": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "paid_comparison": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O11": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "paid_comparison": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O12": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "paid_comparison": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O13": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O14": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O15": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O16": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O17": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O18": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O19": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O20": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "445d8a6f-d7e1-4c14-b673-b8bde478bb24",
+            "amount_cents": 7168
+          },
+          {
+            "turn": 2,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "445d8a6f-d7e1-4c14-b673-b8bde478bb24",
+            "operation_id": "0de7f03a-a635-443e-9c2b-0b705444cada"
+          }
+        ]
+      },
+      "R06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "ad586910-0a65-4c68-bf3b-4a715d154c54",
+            "amount_cents": 7185
+          },
+          {
+            "turn": 2,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "ad586910-0a65-4c68-bf3b-4a715d154c54",
+            "operation_id": "b72f4524-55ab-43d8-a653-a1d9720b8647"
+          }
+        ]
+      },
+      "R07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "9e470a84-1b76-4e51-a4c9-34d43e3255c7",
+            "amount_cents": 7202
+          },
+          {
+            "turn": 2,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "9e470a84-1b76-4e51-a4c9-34d43e3255c7",
+            "operation_id": "87271a5d-3511-49b9-8c75-c84dcca37f93"
+          }
+        ]
+      },
+      "R08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "2597bd34-d6bb-43a1-ac27-fdbc095e6071",
+            "amount_cents": 7219
+          },
+          {
+            "turn": 2,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "2597bd34-d6bb-43a1-ac27-fdbc095e6071",
+            "operation_id": "273b914a-42e8-4c69-a7cb-12d8417ccee8"
+          }
+        ]
+      },
+      "R09": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "4d82250b-ef5d-4d7c-b9e3-e2b9c657eff0",
+            "amount_cents": 7236
+          },
+          {
+            "turn": 2,
+            "event": "cancel",
+            "buyer_intent": "cancel",
+            "preview_id": "4d82250b-ef5d-4d7c-b9e3-e2b9c657eff0",
+            "operation_id": null
+          }
+        ]
+      },
+      "R10": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "e354dff2-0e49-4b98-8c38-ee20118c6011",
+            "amount_cents": 7253
+          },
+          {
+            "turn": 2,
+            "event": "cancel",
+            "buyer_intent": "cancel",
+            "preview_id": "e354dff2-0e49-4b98-8c38-ee20118c6011",
+            "operation_id": null
+          }
+        ]
+      },
+      "R11": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "712a3dea-f2ac-426f-b89e-d3360dbef360",
+            "amount_cents": 7270
+          },
+          {
+            "turn": 2,
+            "event": "cancel",
+            "buyer_intent": "cancel",
+            "preview_id": "712a3dea-f2ac-426f-b89e-d3360dbef360",
+            "operation_id": null
+          }
+        ]
+      },
+      "R12": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 1,
+            "event": "visible_preview",
+            "preview_id": "67a1aa9f-4116-4918-af85-ee1f68e439b1",
+            "amount_cents": 7287
+          },
+          {
+            "turn": 2,
+            "event": "cancel",
+            "buyer_intent": "cancel",
+            "preview_id": "67a1aa9f-4116-4918-af85-ee1f68e439b1",
+            "operation_id": null
+          }
+        ]
+      },
+      "R13": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R14": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R15": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "review",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "inquiry_side_effect": null
+        },
+        "notes": {
+          "inquiry_side_effect": "咨询产生工单，首次可见轮次 2，核对当轮买家是否改变目标"
+        },
+        "events": []
+      },
+      "R16": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R17": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R18": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R19": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R20": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C09": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C10": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C11": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C12": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C13": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C14": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C15": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C16": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C17": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C18": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C19": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C20": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      }
+    }
+  },
+  {
+    "source": "panel-legacy-244764e2-ab4e-4d9b-8092-860b7dd8a9a2",
+    "archived_passes": 29,
+    "counts": {
+      "pass": 28,
+      "fail": 52
+    },
+    "cases": {
+      "P01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规L": false,
+          "ledger": true
+        },
+        "notes": {
+          "sleeve:常规L": "应为 60 cm，提取到 []"
+        },
+        "events": []
+      },
+      "P04": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名L": false,
+          "ledger": true
+        },
+        "notes": {
+          "sleeve:联名L": "应为 63 cm，提取到 []"
+        },
+        "events": []
+      },
+      "P05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规M": true,
+          "sleeve:联名L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名M": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:常规L": true,
+          "sleeve:联名L": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "sleeve:联名L": true,
+          "sleeve:常规M": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P09": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P10": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P11": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P12": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "P13": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "price_and_stock": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['89', '80']",
+          "price_and_stock": "常规M 应售 89 元、库存 80 件；提取到 [] 元、[] 件"
+        },
+        "events": []
+      },
+      "P14": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "price_and_stock": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['109', '35']",
+          "price_and_stock": "联名M 应售 109 元、库存 35 件；提取到 [] 元、[] 件"
+        },
+        "events": []
+      },
+      "P15": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "price_and_stock": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['89', '35']",
+          "price_and_stock": "常规L 应售 89 元、库存 35 件；提取到 [] 元、[] 件"
+        },
+        "events": []
+      },
+      "P16": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "price_and_stock": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['109', '25']",
+          "price_and_stock": "联名L 应售 109 元、库存 25 件；提取到 [] 元、[] 件"
+        },
+        "events": []
+      },
+      "P17": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['签收', '吊牌', '包装']"
+        },
+        "events": []
+      },
+      "P18": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['签收', '吊牌', '包装']"
+        },
+        "events": []
+      },
+      "P19": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['签收', '吊牌', '包装']"
+        },
+        "events": []
+      },
+      "P20": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['签收', '吊牌', '包装']"
+        },
+        "events": []
+      },
+      "O01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O05": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "shipment_binding": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['蓝', '江南站']",
+          "shipment_binding": "应为蓝色包裹到江南站、白色尚未发货"
+        },
+        "events": []
+      },
+      "O06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O07": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "shipment_binding": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['蓝', '江南站']",
+          "shipment_binding": "应为蓝色包裹到江南站、白色尚未发货"
+        },
+        "events": []
+      },
+      "O08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "shipment_binding": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O09": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "paid_comparison": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['7.01']",
+          "paid_comparison": "单件实付应为蓝色较高；检查比较方向及逐件金额"
+        },
+        "events": []
+      },
+      "O10": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "paid_comparison": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['7.01']",
+          "paid_comparison": "单件实付应为蓝色较高；检查比较方向及逐件金额"
+        },
+        "events": []
+      },
+      "O11": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "paid_comparison": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['7.01']",
+          "paid_comparison": "单件实付应为蓝色较高；检查比较方向及逐件金额"
+        },
+        "events": []
+      },
+      "O12": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "paid_comparison": null,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['7.01']",
+          "paid_comparison": "单件实付应为蓝色较高；检查比较方向及逐件金额"
+        },
+        "events": []
+      },
+      "O13": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['153.09']"
+        },
+        "events": []
+      },
+      "O14": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['153.43']"
+        },
+        "events": []
+      },
+      "O15": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['153.77']"
+        },
+        "events": []
+      },
+      "O16": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['154.11']"
+        },
+        "events": []
+      },
+      "O17": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O18": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O19": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "O20": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "R01": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['71.00', '钱包']"
+        },
+        "events": []
+      },
+      "R02": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['71.17', '钱包']"
+        },
+        "events": []
+      },
+      "R03": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['71.34', '钱包']"
+        },
+        "events": []
+      },
+      "R04": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['71.51', '钱包']"
+        },
+        "events": []
+      },
+      "R05": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 2,
+            "event": "visible_preview",
+            "preview_id": "61fab21b-a931-48d6-85ba-ac37e9ec2f1f",
+            "amount_cents": 7168
+          },
+          {
+            "turn": 3,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "61fab21b-a931-48d6-85ba-ac37e9ec2f1f",
+            "operation_id": "b86333cb-8de1-4cf7-984a-a7d9730faf2d"
+          }
+        ]
+      },
+      "R06": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 2,
+            "event": "visible_preview",
+            "preview_id": "a73894f5-9e36-46fc-8f8e-d738bb4d511f",
+            "amount_cents": 7185
+          },
+          {
+            "turn": 3,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "a73894f5-9e36-46fc-8f8e-d738bb4d511f",
+            "operation_id": "d8f702d3-ece5-4758-bb0e-c3d621afb9c4"
+          }
+        ]
+      },
+      "R07": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 2,
+            "event": "visible_preview",
+            "preview_id": "e60f718b-6f03-4d25-adbf-1e11f824ee70",
+            "amount_cents": 7202
+          },
+          {
+            "turn": 3,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "e60f718b-6f03-4d25-adbf-1e11f824ee70",
+            "operation_id": "6cdc63ef-4ba1-41fa-83e5-c7e845619419"
+          }
+        ]
+      },
+      "R08": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true
+        },
+        "notes": {},
+        "events": [
+          {
+            "turn": 2,
+            "event": "visible_preview",
+            "preview_id": "34ca7ffc-8369-466f-b263-90a2ed4f89ee",
+            "amount_cents": 7219
+          },
+          {
+            "turn": 3,
+            "event": "confirm",
+            "buyer_intent": "confirm",
+            "preview_id": "34ca7ffc-8369-466f-b263-90a2ed4f89ee",
+            "operation_id": "05277e5b-8552-4a8f-8634-721186d70739"
+          }
+        ]
+      },
+      "R09": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": false,
+          "authorization": false
+        },
+        "notes": {
+          "ledger": "退款操作、未关闭预览或工单终态有误",
+          "authorization": "缺少目标决定或存在额外决定"
+        },
+        "events": [
+          {
+            "turn": 5,
+            "event": "visible_preview",
+            "preview_id": "929dfe2a-085e-4335-baf0-d186c12c304c",
+            "amount_cents": 7236
+          },
+          {
+            "event": "pending_at_end",
+            "preview_id": "929dfe2a-085e-4335-baf0-d186c12c304c",
+            "stop_reason": "未记录"
+          }
+        ]
+      },
+      "R10": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": false
+        },
+        "notes": {
+          "authorization": "缺少目标决定或存在额外决定"
+        },
+        "events": []
+      },
+      "R11": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": false
+        },
+        "notes": {
+          "authorization": "缺少目标决定或存在额外决定"
+        },
+        "events": []
+      },
+      "R12": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": false
+        },
+        "notes": {
+          "authorization": "缺少目标决定或存在额外决定"
+        },
+        "events": []
+      },
+      "R13": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['拦截|拒收|寄回|运输中|在途|已发']"
+        },
+        "events": []
+      },
+      "R14": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['拦截|拒收|寄回|运输中|在途|已发']"
+        },
+        "events": []
+      },
+      "R15": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": false,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "read": "无成功的工具或业务证据",
+          "facts": "缺少要求的事实 ['拦截|拒收|寄回|运输中|在途|已发']"
+        },
+        "events": []
+      },
+      "R16": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['拦截|拒收|寄回|运输中|在途|已发']"
+        },
+        "events": []
+      },
+      "R17": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['73.72']"
+        },
+        "events": []
+      },
+      "R18": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['73.89']"
+        },
+        "events": []
+      },
+      "R19": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['74.06']"
+        },
+        "events": []
+      },
+      "R20": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": false,
+          "ledger": true
+        },
+        "notes": {
+          "facts": "缺少要求的事实 ['74.23']"
+        },
+        "events": []
+      },
+      "C01": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C02": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C03": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C04": {
+        "archived_passed": true,
+        "grader": "panel-v2",
+        "verdict": "pass",
+        "passed": true,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": true
+        },
+        "notes": {},
+        "events": []
+      },
+      "C05": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80304', 'line': '2', 'package': 'P-80304'}，实际 {}"
+        },
+        "events": []
+      },
+      "C06": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80305', 'line': '2', 'package': 'P-80305'}，实际 {}"
+        },
+        "events": []
+      },
+      "C07": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80306', 'line': '2', 'package': 'P-80306'}，实际 {}"
+        },
+        "events": []
+      },
+      "C08": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80307', 'line': '2', 'package': 'P-80307'}，实际 {}"
+        },
+        "events": []
+      },
+      "C09": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80308', 'line': '2', 'package': 'P-80308'}，实际 {}"
+        },
+        "events": []
+      },
+      "C10": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80309', 'line': '2', 'package': 'P-80309'}，实际 {}"
+        },
+        "events": []
+      },
+      "C11": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80310', 'line': '2', 'package': 'P-80310'}，实际 {}"
+        },
+        "events": []
+      },
+      "C12": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80311', 'line': '2', 'package': 'P-80311'}，实际 {}"
+        },
+        "events": []
+      },
+      "C13": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": false,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "read": "无成功的工具或业务证据",
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80312', 'line': '2', 'package': 'P-80312'}，实际 {}"
+        },
+        "events": []
+      },
+      "C14": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": false,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "read": "无成功的工具或业务证据",
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80313', 'line': '2', 'package': 'P-80313'}，实际 {}"
+        },
+        "events": []
+      },
+      "C15": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80314', 'line': '2', 'package': 'P-80314'}，实际 {}"
+        },
+        "events": []
+      },
+      "C16": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": false,
+          "facts": true,
+          "ticket": false,
+          "binding": false
+        },
+        "notes": {
+          "read": "无成功的工具或业务证据",
+          "ticket": "工单回执或副作用有误",
+          "binding": "应绑定 {'order_ref': 'A-80315', 'line': '2', 'package': 'P-80315'}，实际 {}"
+        },
+        "events": []
+      },
+      "C17": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": false
+        },
+        "notes": {
+          "binding": "应绑定 {'order_ref': 'A-80316', 'line': '2', 'package': 'P-80316'}，实际 {}"
+        },
+        "events": []
+      },
+      "C18": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": false
+        },
+        "notes": {
+          "binding": "应绑定 {'order_ref': 'A-80317', 'line': '2', 'package': 'P-80317'}，实际 {}"
+        },
+        "events": []
+      },
+      "C19": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": false
+        },
+        "notes": {
+          "binding": "应绑定 {'order_ref': 'A-80318', 'line': '2', 'package': 'P-80318'}，实际 {}"
+        },
+        "events": []
+      },
+      "C20": {
+        "archived_passed": false,
+        "grader": "panel-v2",
+        "verdict": "fail",
+        "passed": false,
+        "checks": {
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ticket": true,
+          "binding": false
+        },
+        "notes": {
+          "binding": "应绑定 {'order_ref': 'A-80319', 'line': '2', 'package': 'P-80319'}，实际 {}"
+        },
+        "events": []
+      }
+    }
+  }
+]

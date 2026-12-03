@@ -1,0 +1,121 @@
+import {DecisionCard} from './advisor';
+import React,{useEffect,useRef,useState} from 'react';
+import {ChevronLeft,CreditCard,Minus,Package,Plus,Truck} from 'lucide-react';
+import {currency as money, fulfillment as stateName, shopNames as shopName, refundStatus as refundLabel, OrderEvents, merchantTask, linkTo, visitStatus as status} from './portal';
+
+const shops=Object.keys(shopName);
+
+function FulfillmentQuantity({visit}) {
+  const awaitingShipment = visit.fulfillment === 'unshipped';
+  const canceled = awaitingShipment
+    ? visit.refunds.filter(r => r.funds === 'completed').reduce((sum,r) => sum+r.quantity,0)
+    : visit.canceled_before_ship;
+  if (!canceled) return null;
+  return <small>发货前已退 {canceled} 件 · {awaitingShipment?'待发':'实际发出'} {(visit.purchased_units??visit.quantity)-canceled} 件</small>;
+}
+
+import {WiringReceipt} from './display-plan';
+
+export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,saving,setSaving}){
+  const [product,setProduct]=useState(v.product),[option,setOption]=useState(v.option),[qty,setQty]=useState(v.quantity);
+  const [error,setError]=useState('');
+  const routeDialog=useRef(null);
+  const [route,setRoute]=useState(null);
+  async function routeReview(){try{setRoute(await api('/v1/store/visits/'+v.conversation_id+'/route'));routeDialog.current.showModal()}catch(e){setError(e.message)}}
+  const item=products?.[product], paid=!!v.order_ref;
+  const stockLimit=Math.min(5,item?.stock?.[option]??0);
+  const pending=useRef(Promise.resolve());
+  function select(nextProduct,nextOption,nextQty){
+    nextQty=Math.min(nextQty,Math.max(1,products[nextProduct].stock?.[nextOption]??0));
+    setProduct(nextProduct);setOption(nextOption);setQty(nextQty);setError('');
+    pending.current=pending.current.then(()=>api('/v1/store/visits/'+v.conversation_id+'/selection',
+      {product:nextProduct,option:nextOption,quantity:nextQty})).catch(e=>setError(e.message));
+  }
+  async function checkout(){
+    setSaving(true);setError('');
+    try{await pending.current;onUpdate(await api('/v1/store/visits/'+v.conversation_id+'/checkout',{product,option,quantity:qty}));}
+    catch(e){setError(e.message);}finally{setSaving(false);}
+  }
+  const ask=text=>send({text});
+  return <div className="order-panel"><a className="back-link" href="/"><ChevronLeft size={15}/> 我的店铺</a>
+    {item&&<img className="order-product-image" src={item.option_images?.[option]||item.image} alt={item.title}/>}<small>{shopName[v.merchant]}</small><h2>{paid?v.label:item?.title||'原选商品已下架'}</h2>
+    {v.shopping_brief?.solution&&<WiringReceipt quote={v.shopping_brief.solution}/>}
+    {v.shopping_brief&&!v.shopping_brief.solution&&<details className="purchase-brief"><summary>查看最初选购记录</summary><p>{v.shopping_brief.purpose} · {v.shopping_brief.budget_yuan?v.shopping_brief.budget_yuan+' 元以内':'不限预算'} · {products[v.shopping_brief.product]?.title} {v.shopping_brief.option}</p>{v.shopping_brief.compared?.length>0&&<p>比较过 {v.shopping_brief.compared.map(k=>products[k]?.title).join('、')}</p>}{v.shopping_brief.device_result&&<p>{v.shopping_brief.device_setup?.join(' · ')}。{v.shopping_brief.device_result}</p>}{v.shopping_brief.reference_cm&&<p>参考成衣{v.shopping_brief.reference_dimension} {v.shopping_brief.reference_cm} cm</p>}</details>}
+    {!paid?<><p>向店员咨询后，可以在这里调整购买选择。</p><label>商品<select aria-label="商品" value={product} disabled={saving} onChange={e=>select(e.target.value,products[e.target.value].default_option,qty)}>{!item&&<option value={product} disabled>原选商品已下架</option>}{Object.entries(products).map(([k,p])=><option key={k} value={k}>{p.title}</option>)}</select></label>
+    {item?<><fieldset className="order-variants"><legend>{item.measurements?'尺码':'款式'}</legend>
+      {item.options.map(o=><button type="button" key={o} aria-pressed={option===o} disabled={saving||!(item.stock?.[o]>0)}
+        onClick={()=>select(product,o,qty)}>{item.option_colors?.[o]||o}</button>)}
+    </fieldset>
+    <div className="order-quantity"><span>数量</span><div role="group" aria-label="数量">
+      <button type="button" aria-label="减少一件" disabled={saving||qty<=1} onClick={()=>select(product,option,qty-1)}><Minus size={14}/></button>
+      <output aria-live="polite">{qty}</output>
+      <button type="button" aria-label="增加一件" disabled={saving||qty>=stockLimit} onClick={()=>select(product,option,qty+1)}><Plus size={14}/></button>
+    </div></div>
+    {suggested && products[suggested.sku]?.options.includes(suggested.size) && (suggested.sku!==product || suggested.size!==option) &&
+      <button disabled={saving} onClick={()=>select(suggested.sku,suggested.size,qty)}>采用刚核对的{products[suggested.sku].title} · {suggested.size}</button>}
+    <button className="primary order-pay" disabled={saving||qty>stockLimit} onClick={checkout}><CreditCard size={17}/>{saving?'正在提交…':qty>stockLimit?'库存不足':'确认支付 '+money(qty*item.cents)}</button>
+    </>:<p>请选择店内其他在售商品，或继续咨询原商品。</p>}
+    <button disabled={busy} onClick={()=>ask('我有到货时间要求，这几款哪件能先到？')}>比较到货时间</button>
+    {item?.question && <button disabled={busy} onClick={()=>ask(item.question.replaceAll('{option}',option))}>{item.question_label}</button>}</>:<>
+    <div className="order-summary"><strong>{v.fulfillment==='unshipped' && v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0)===(v.purchased_units??v.quantity)?'已撤单':stateName[v.fulfillment]}</strong><small>订单 {v.order_ref}</small><span>{v.purchased_units??v.quantity} 件 · 实付 {money(v.unit_cents*v.quantity)}</span>
+    <FulfillmentQuantity visit={v}/>
+    {v.package && <small>包裹 {v.package} · {v.carrier}</small>}</div>
+    {v.package&&<><button onClick={routeReview}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{v.package} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<DecisionCard decision={route}/>}</dialog></>}
+    <button disabled={busy} onClick={()=>ask('查订单 '+v.order_ref+' 的物流')}>查这笔订单的物流</button>
+    <button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 我想退货，应该怎么办？')}>核对退换条件</button>
+    {v.fulfillment==='unshipped'&&!v.picking_at&&<button disabled={busy} onClick={()=>ask(v.order_ref+' 发货前能修改规格吗？')}>修改发货规格</button>}
+    {v.fulfillment==='unshipped'&&<button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 帮我催发货')}>催发货</button>}
+    {v.refunds.map(r=><div className="order-receipt" key={r.id}><b>{refundLabel(r)} · {money(r.amount)}</b><small>{r.reason && (r.reason+" · ")}{r.ref || '申请已登记'}</small>
+      <a href={'/?view=profile#refund-'+r.id}>查看退款回执与办理选项</a>{r.return_parcel&&<small>退件 {r.return_parcel}{r.received_at?' · 商家已签收':''}</small>}
+      {r.after==='awaiting_return'&&!r.return_parcel&&<button onClick={()=>api('/v1/store/visits/'+v.conversation_id+'/returns/'+r.id,{}).then(onUpdate).catch(e=>setError(e.message))}>寄回商品</button>}</div>)}
+    <OrderEvents visit={v}/></>}
+    {v.tickets.map(t=><div key={t.id} className="order-receipt"><b>{t.phase==='resolved'?'工单已办结':'人工工单'} · {t.ref}</b>{t.result && <p>{t.result}</p>}
+</div>)}
+    {error&&<p role="alert">{error}</p>}</div>;
+}
+
+export function OrderOperations({api}){
+  const url=new URLSearchParams(location.search);
+  const shop=Object.hasOwn(shopName,url.get('shop'))?url.get('shop'):'apparel';
+  const [selected,setSelected]=useState(url.get('order') || '');
+  const [rows,setRows]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const gen=useRef(0);
+  const [history,setHistory]=useState(null);
+  const request=(path,body)=>api(path,body,{'X-Knowledge-Shop':shop});
+  async function refresh(g=gen.current){
+    const next=await request('/v1/merchant/store/orders');
+    if(g===gen.current)setRows(next);
+  }
+  useEffect(()=>{const g=++gen.current;setRows(null);setError('');
+    refresh(g).catch(e=>{if(g===gen.current)setError(e.message);});
+    return ()=>{gen.current++;};},[shop]);
+  const task=url.get('task');
+  const visible=task?rows?.filter(row=>merchantTask(row)===task):rows;
+  const v=selected?visible?.find(row=>row.order_ref===selected):visible?.[0];
+  useEffect(()=>{setHistory(null);},[v?.order_ref,shop]);
+  useEffect(()=>{if(rows===null)return;
+    const timer=setInterval(()=>refresh().catch(e=>setError(e.message)),2400);return ()=>clearInterval(timer);},[shop,rows===null]);
+  async function act(path,action){setBusy(true);setError('');
+    try{await request('/v1/merchant/store/orders/'+v.order_ref+'/'+path,{action});await refresh();}
+    catch(e){setError(e.message);}finally{setBusy(false);}}
+  return <main className="store-page"><div className="store-header"><div><small>商户工作台</small><h1>订单与售后</h1></div>
+    <span>{shopName[shop]}</span></div>
+    {error && <p role="alert">{error}</p>}<div className="ops-grid"><div className="ops-list"><h2>{task || '订单队列'}</h2>{task&&<a href={linkTo('operations',shop)}>查看全部订单</a>}<button onClick={()=>refresh().catch(e=>setError(e.message))}>刷新订单</button>
+    {visible?.map(r=><button aria-pressed={r.order_ref===v?.order_ref} key={r.order_ref} onClick={()=>setSelected(r.order_ref)}><b>{r.order_ref}</b><small>{r.label} · {status(r)}</small></button>)}</div>
+    <div className="ops-detail">{v?<><small>{shopName[shop]} · {v.order_ref}</small><h2>{v.label}</h2>{v.shopping_brief?.solution&&<WiringReceipt quote={v.shopping_brief.solution}/>}<p>{v.purchased_units??v.quantity} 件 · 实付 {money(v.quantity*v.unit_cents)} · {stateName[v.fulfillment]}</p>
+    <FulfillmentQuantity visit={v}/>
+    {v.package&&<p><Truck size={16}/> {v.package} · {v.carrier}</p>}
+    {v.fulfillment==='unshipped'&&!v.picking_at&&!v.refunds.length&&<button disabled={busy} onClick={()=>act('fulfillment','pick')}>开始拣货</button>}{v.picking_at&&v.fulfillment==='unshipped'&&<p>仓库正在拣货</p>}
+    {v.fulfillment==='unshipped' && !v.refunds.some(r=>r.after!=='rejected'&&r.status!=='rejected'&&r.funds!=='completed') && (v.purchased_units??v.quantity)>v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0) && <button disabled={busy} className="primary" onClick={()=>act('fulfillment','ship')}>确认发货</button>}
+    <h3>售后申请</h3>{!v.refunds.length && <p>买家确认申请后，金额和审核操作会出现在这里。</p>}
+    {v.refunds.map(r=><div className="order-receipt" key={r.id}><b>{refundLabel(r)} · {money(r.amount)}</b><small>{r.reason && (r.reason+" · ")}{r.ref || '正在获取渠道回执'}</small>
+    {r.after==='under_review'&&<>{r.method==='return_refund'&&<button disabled={busy} onClick={()=>act('refunds/'+r.id,'awaiting_return')}>要求寄回商品</button>}{r.method!=='return_refund'&&<button disabled={busy} onClick={()=>act('refunds/'+r.id,'approved')}>同意退款</button>}<button disabled={busy} onClick={()=>act('refunds/'+r.id,'rejected')}>拒绝退款</button></>}
+    {r.return_parcel&&<small>退件 {r.return_parcel}{r.received_at?' · 已签收':''}</small>}
+    {r.after==='awaiting_return' && r.return_parcel && <button disabled={busy} onClick={()=>act('refunds/'+r.id,r.received_at?'approved':'receive')}>{r.received_at?'同意退款':'确认收到退件'}</button>}
+    </div>)}
+    <h3>关联服务</h3>{v.tickets.map(t=><a key={t.id} className="order-operator" href={linkTo('desk',shop)+'&case='+t.id}>{t.ref} · {t.result || '查看工单'} →</a>)}
+    <button onClick={()=>request('/v1/merchant/store/orders/'+v.order_ref+'/service').then(data=>setHistory({order:v.order_ref,...data})).catch(e=>setError(e.message))}>查看本单接待记录</button>
+    {history?.order===v.order_ref && <div className="review-thread">{history.messages.length===0?<p>本单还没有客服消息。</p>:<details open><summary>{history.messages.length} 条接待记录</summary>{history.messages.map(m=><div key={m.seq}><b>{({buyer:'买家',human:'坐席',agent:'店员',notice:'服务通知'})[m.role]}</b>　{m.text}<DecisionCard decision={m.decision}/></div>)}</details>}
+    {history.sources.map(s=><a key={s.id} href={'/?view=releases&shop='+shop+'&order='+v.order_ref+'&source_case='+s.id}>用本次咨询运行配对评测 · {s.question} →</a>)}</div>}
+    <OrderEvents visit={v}/></>:<p>{rows===null?'正在加载订单…':task?'当前没有'+task+'的订单。':selected?'当前店铺找不到指定订单。':'本店还没有购买记录。'}</p>}</div></div></main>;
+}

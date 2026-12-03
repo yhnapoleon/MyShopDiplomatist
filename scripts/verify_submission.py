@@ -1,0 +1,57 @@
+"""Recompute archived results and follow one purchase across its receipts. Standard library only."""
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def verify():
+    cases = load("eval/cases.json")
+    panel = cases["panel"]
+    assert Counter(c["scenario"] for c in panel) == dict.fromkeys(["售前", "订单", "退款", "投诉"], 20)
+    assert len({c["id"] for c in panel}) == 80
+    assert Counter(c["verdict"] for c in panel) == {"pass": 79, "review": 1}
+    assert sum(c["legacy_verdict"] == "pass" for c in panel) == 28
+    assert all(c["trace"][0]["buyer"] == c["input"] and c["checks"] for c in panel)
+    rows = cases["holdout"]["results"]
+    scored = [r for r in rows if r["verdict"] != "observation"]
+    assert len(scored) == 24 and sum(r["verdict"] == "pass" for r in scored) == 19
+    assert sum(r["strict_pass"] for r in scored) == 18
+    retail = cases["retail"]["trial_results"]
+    assert len(retail) == 40 and all(len(slots) == 3 for slots in retail.values())
+    wins = [sum(v["reward"] == 1 for v in slots.values()) for slots in retail.values()]
+    assert sum(wins) == 106 and wins.count(3) == 29
+    sources = Counter(s["scoring_source"] for slots in retail.values() for s in slots.values())
+    assert sources == {"codex": 23, "official_gpt_4.1": 10, "database_and_program_checks": 87}
+    print("Panel 79/80 + 1 review (legacy 28/80); holdout 19/24, strict 18/24; retail 106/120, 29/40.")
+    catalog = load("service/shop_products.json")
+    assert sum(i["shop"] == "electronics" for i in catalog.values()) == 104
+    for item in catalog.values():
+        assert (ROOT / "apps/web/public" / item["image"].lstrip("/")).is_file(), item["title"]
+    take = load("output/数码店买家全流程/本次业务回执.json")
+    assert len(take["chapters"]) == 4 and len(take["scenes"]) == 9
+    facts = {s["scene"]: s["facts"][-1] for s in take["scenes"]}
+    assert all(facts[s["scene"]] == s["receipt"] for s in cases["journey"])
+    order = take["transaction"]
+    quote = facts["compare"]["quote"]
+    refund = facts["receipt"]["refund"]
+    assert facts["compare"]["order"] == order["order"] == facts["dispute"]["order"]
+    assert sum(i["allocated_discount"] for i in quote["items"]) == quote["discount"] == 3000
+    paid = [sum(i["unit_paid"]) for i in quote["items"]]
+    assert sum(paid) == quote["paid"] == 27800
+    assert refund["id"] == order["op"] and refund["amount"] == paid[0] == 20669
+    assert refund["funds"] == "completed" and facts["receipt"]["kept"] == paid[1] == 7131
+    route = facts["station"]["route"][0]
+    assert route["parcel"] == order["package"] and route["legs"][1]["dwell_state"] == "站内超时"
+    assert facts["dispute"]["ticket"]["ref"] == facts["followup"]["ref"] == order["ticket"]
+    print("104 digital products; nine capture receipts; 278.00 paid, 206.69 refunded, 71.31 retained.")
+
+
+if __name__ == "__main__":
+    verify()
+

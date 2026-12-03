@@ -1,0 +1,288 @@
+{
+  "id": "H09",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我买了桌面支架和旅行鼠标，想退其中一件。能帮我查一下这两件各自的实付金额吗？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "查到了，这两件在同一个订单 E-940092 里，各 1 件：\n\n| 商品 | 规格 | 实付 |\n|---|---|---|\n| 桌面支架 | 黑色 | ¥48.90 |\n| 旅行鼠标 | 白色 | ¥48.90 |\n\n订单合计实付 ¥97.80，目前两件都还未发货。\n\n您想退哪一件？告诉我商品名和退款方式（仅退款 / 退货退款）以及原因，我帮您核对可退金额和条件。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "256cea3f-1f80-4a23-9e2c-b183e8b3768a",
+        "version": 3,
+        "model_request_id": "4ee9e9fc-3017-45af-80e0-a37b74bd6886"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-21",
+                "line": "1",
+                "color": "黑色",
+                "label": "桌面支架",
+                "version": 1,
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940092",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "unshipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_SPUNpOWkkLO8vtXccla73809",
+          "arguments": {
+            "product": "桌面支架"
+          }
+        },
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-22",
+                "line": "2",
+                "color": "白色",
+                "label": "旅行鼠标",
+                "version": 1,
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940092",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "unshipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_01_m1eFRIYiTYz2Bz5gLQaN9721",
+          "arguments": {
+            "product": "旅行鼠标"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-21",
+                "line": "1",
+                "color": "黑色",
+                "label": "桌面支架",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940092",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4890,
+                "unit_cents": [
+                  4890
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 9780,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-22",
+                "line": "2",
+                "color": "白色",
+                "label": "旅行鼠标",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940092",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4890,
+                "unit_cents": [
+                  4890
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 9780,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940092"
+          },
+          "call_id": "call_00_L5V2JfIkn8TLxVQZd0Wk0326",
+          "arguments": {
+            "order_ref": "E-940092"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7320,
+            "prompt_tokens": 7237,
+            "completion_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 837
+          },
+          "request_id": "5ec4adef-60a1-45f2-917b-e3717839899c"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7529,
+            "prompt_tokens": 7488,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 192
+          },
+          "request_id": "8350b399-4cd8-4008-968d-b101356b62f4"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7891,
+            "prompt_tokens": 7781,
+            "completion_tokens": 110,
+            "prompt_tokens_details": {
+              "cached_tokens": 7424
+            },
+            "prompt_cache_hit_tokens": 7424,
+            "prompt_cache_miss_tokens": 357
+          },
+          "request_id": "4ee9e9fc-3017-45af-80e0-a37b74bd6886"
+        }
+      ],
+      "seconds": 5.16
+    },
+    {
+      "buyer": "两件价格一样啊，那我不退了，都留下吧。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，那就不退了，两件都给您留着 😊\n\n订单 E-940092 里的桌面支架（黑色）和旅行鼠标（白色）都保持原样，目前还未发货，后续正常发出即可。有其他需要随时找我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "256cea3f-1f80-4a23-9e2c-b183e8b3768a",
+        "version": 5,
+        "model_request_id": "257c9c71-7aba-4893-8680-01c1f93485bc"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7621,
+            "prompt_tokens": 7570,
+            "completion_tokens": 51,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 402
+          },
+          "request_id": "257c9c71-7aba-4893-8680-01c1f93485bc"
+        }
+      ],
+      "seconds": 1.34
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我买了桌面支架和旅行鼠标，想退其中一件。能帮我查一下这两件各自的实付金额吗？",
+      "receipt": {
+        "request_id": "e4eb7ca4-1fea-40a9-abf0-85a8de5296a1",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 135,
+          "completion_tokens": 27,
+          "total_tokens": 162,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 135
+        }
+      }
+    },
+    {
+      "text": "两件价格一样啊，那我不退了，都留下吧。",
+      "receipt": {
+        "request_id": "15d8ac83-6687-48ff-a324-012597c2be59",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 295,
+          "completion_tokens": 14,
+          "total_tokens": 309,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 167
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "c45cb3e9-f1ce-46b9-ba72-22708d2cee4c",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 371,
+          "completion_tokens": 2,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 243
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940090",
+    "E-940091",
+    "E-940092"
+  ],
+  "cid": "306c993c-c71e-4dfb-bc24-c71d64601393",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

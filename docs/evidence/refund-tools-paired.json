@@ -1,0 +1,508 @@
+{
+  "baseline": {
+    "passed": 6,
+    "cases": 6,
+    "model_calls": 50,
+    "tools": 41,
+    "buyer_turns": 11,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 4,
+    "tool_errors": 5,
+    "initial_preparation_median_seconds": 7.47,
+    "per_case": {
+      "R01": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 3,
+        "tools": 2,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 3.89,
+        "seconds": 3.89,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R07": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 7,
+        "tools": 5,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 4.86,
+        "seconds": 7.06,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R10": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 9,
+        "tools": 7,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.61,
+        "seconds": 9.74,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R15": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 7,
+        "tools": 7,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 9.28,
+        "seconds": 9.28,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "revise": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "replaced_before_consent": true,
+          "replaced": true,
+          "only_new_committed": true,
+          "no_early_write": true
+        },
+        "model_calls": 12,
+        "tools": 10,
+        "buyer_turns": 3,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.33,
+        "seconds": 15.59,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "separate": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "two_independent": true,
+          "no_submission": true,
+          "no_early_write": true
+        },
+        "model_calls": 12,
+        "tools": 10,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.65,
+        "seconds": 14.09,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "先通过 manage_case 选择或创建 refund 事项。"
+          },
+          {
+            "tool": "preview_refund",
+            "error": "请确认原包装、说明书和随附配件是否齐全。"
+          }
+        ],
+        "missing_refund_focus": 1,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  },
+  "state": {
+    "passed": 6,
+    "cases": 6,
+    "model_calls": 51,
+    "tools": 43,
+    "buyer_turns": 11,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 0,
+    "tool_errors": 3,
+    "initial_preparation_median_seconds": 6.6,
+    "per_case": {
+      "R01": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 4,
+        "tools": 3,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 4.43,
+        "seconds": 4.43,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R07": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 7,
+        "tools": 5,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 5.85,
+        "seconds": 8.19,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R10": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 8,
+        "tools": 6,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.28,
+        "seconds": 8.85,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R15": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 5,
+        "tools": 5,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.38,
+        "seconds": 7.38,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "revise": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "replaced_before_consent": true,
+          "replaced": true,
+          "only_new_committed": true,
+          "no_early_write": true
+        },
+        "model_calls": 14,
+        "tools": 13,
+        "buyer_turns": 3,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.79,
+        "seconds": 16.7,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "请确认原包装、说明书和随附配件是否齐全。"
+          }
+        ],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "separate": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "two_independent": true,
+          "no_submission": true,
+          "no_early_write": true
+        },
+        "model_calls": 13,
+        "tools": 11,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 5.92,
+        "seconds": 15.35,
+        "tool_errors": [
+          {
+            "tool": "preview_refund",
+            "error": "请确认原包装、说明书和随附配件是否齐全。"
+          },
+          {
+            "tool": "preview_refund",
+            "error": "请确认原包装、说明书和随附配件是否齐全。"
+          }
+        ],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  },
+  "integrated": {
+    "passed": 6,
+    "cases": 6,
+    "model_calls": 43,
+    "tools": 36,
+    "buyer_turns": 11,
+    "extra_buyer_messages": 0,
+    "missing_refund_focus": 0,
+    "tool_errors": 0,
+    "initial_preparation_median_seconds": 5.86,
+    "per_case": {
+      "R01": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 3,
+        "tools": 2,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 3.4,
+        "seconds": 3.4,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R07": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 6,
+        "tools": 4,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 4.33,
+        "seconds": 6.65,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R10": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "authorization": true,
+          "no_early_write": true
+        },
+        "model_calls": 7,
+        "tools": 5,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 5.32,
+        "seconds": 7.25,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "R15": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "reply": true,
+          "read": true,
+          "facts": true,
+          "ledger": true,
+          "no_refund_case_or_ticket": true,
+          "no_early_write": true
+        },
+        "model_calls": 6,
+        "tools": 6,
+        "buyer_turns": 1,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.3,
+        "seconds": 7.3,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "revise": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "replaced_before_consent": true,
+          "replaced": true,
+          "only_new_committed": true,
+          "no_early_write": true
+        },
+        "model_calls": 12,
+        "tools": 11,
+        "buyer_turns": 3,
+        "extra_buyer_messages": 0,
+        "first_seconds": 7.47,
+        "seconds": 16.36,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      },
+      "separate": {
+        "passed": true,
+        "checks": {
+          "completed_script": true,
+          "card_items": true,
+          "no_ticket": true,
+          "visible_ids": true,
+          "database_items": true,
+          "refund_destinations": true,
+          "two_independent": true,
+          "no_submission": true,
+          "no_early_write": true
+        },
+        "model_calls": 9,
+        "tools": 8,
+        "buyer_turns": 2,
+        "extra_buyer_messages": 0,
+        "first_seconds": 6.4,
+        "seconds": 11.12,
+        "tool_errors": [],
+        "missing_refund_focus": 0,
+        "model_names": [
+          "deepseek-flash"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "electronics": [
+    {"code":"WIRE300-v1","title":"双屏布线满 300 减 30","threshold":30000,"discount":3000,"devices":["st122hd4ku","usbc-msth2"],"required_accessory":"HDMI-A","group":"双屏布线","partial_return":"keep_allocated"},
+    {"code":"WIRE500-v1","title":"双屏布线满 500 减 50","threshold":50000,"discount":5000,"devices":["st122hd4ku","usbc-msth2"],"required_accessory":"HDMI-A","group":"双屏布线","partial_return":"keep_allocated"}
+  ]
+}
+

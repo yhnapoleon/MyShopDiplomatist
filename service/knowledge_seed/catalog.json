@@ -1,0 +1,156 @@
+[
+  {
+    "merchant": "apparel",
+    "documents": [
+      {
+        "document_key": "regular-size",
+        "file": "apparel/常规款尺码表.csv",
+        "filename": "常规款尺码表.csv",
+        "title": "常规款尺码表",
+        "kind": "size"
+      },
+      {
+        "document_key": "collab-size",
+        "file": "apparel/联名款尺码表.xlsx",
+        "filename": "联名款尺码表.xlsx",
+        "title": "联名款尺码表",
+        "kind": "size"
+      },
+      {
+        "document_key": "wash-regular",
+        "file": "apparel/常规款洗标.md",
+        "filename": "常规款洗标.md",
+        "title": "常规款洗标",
+        "kind": "wash",
+        "metadata": {
+          "sku": "regular"
+        }
+      },
+      {
+        "document_key": "wash-collab",
+        "file": "apparel/联名款洗标.md",
+        "filename": "联名款洗标.md",
+        "title": "联名款洗标",
+        "kind": "wash",
+        "metadata": {
+          "sku": "collab"
+        }
+      },
+      {
+        "document_key": "winter-cup",
+        "file": "apparel/旧版/冬日赠杯活动.md",
+        "filename": "冬日赠杯活动.md",
+        "title": "冬日赠杯活动",
+        "kind": "activity",
+        "valid_from": "2026-11-01T00:00:00+08:00",
+        "valid_until": "2026-11-30T00:00:00+08:00",
+        "metadata": {
+          "sku": "9612497925",
+          "activity": "winter-cup",
+          "event": "ordered"
+        }
+      },
+      {
+        "document_key": "return-policy",
+        "file": "apparel/退货政策.md",
+        "filename": "退货政策.md",
+        "title": "退货政策",
+        "kind": "return",
+        "metadata": {
+          "event": "delivered"
+        }
+      },
+      {
+        "document_key": "apparel-faq",
+        "file": "apparel/常见问题.md",
+        "filename": "常见问题.md",
+        "title": "常见问题",
+        "kind": "faq"
+      },
+      {
+        "document_key": "custom-platform",
+        "file": "apparel/平台定制服务约定.md",
+        "filename": "平台定制服务约定.md",
+        "title": "平台定制服务约定",
+        "kind": "faq",
+        "metadata": {
+          "sku": "custom-print",
+          "fact_key": "custom_cancel",
+          "value": "允许"
+        }
+      },
+      {
+        "document_key": "custom-shop",
+        "file": "apparel/商户定制服务约定.md",
+        "filename": "商户定制服务约定.md",
+        "title": "商户定制服务约定",
+        "kind": "faq",
+        "metadata": {
+          "sku": "custom-print",
+          "fact_key": "custom_cancel",
+          "value": "禁止"
+        }
+      }
+    ]
+  },
+  {
+    "merchant": "electronics",
+    "documents": [
+      {
+        "document_key": "compatibility",
+        "file": "electronics/充电宝兼容表.csv",
+        "filename": "充电宝兼容表.csv",
+        "title": "充电宝兼容表",
+        "kind": "compatibility"
+      },
+      {
+        "document_key": "winter-cup",
+        "file": "electronics/冬日赠杯活动.md",
+        "filename": "冬日赠杯活动.md",
+        "title": "冬日赠杯活动",
+        "kind": "activity",
+        "metadata": {
+          "sku": "6942297802",
+          "activity": "winter-cup",
+          "event": "ordered"
+        }
+      },
+      {
+        "document_key": "return-policy",
+        "file": "electronics/退货政策.md",
+        "filename": "退货政策.md",
+        "title": "退货政策",
+        "kind": "return",
+        "metadata": {
+          "event": "delivered"
+        }
+      },
+      {
+        "document_key": "electronics-faq",
+        "file": "electronics/常见问题.md",
+        "filename": "常见问题.md",
+        "title": "常见问题",
+        "kind": "faq"
+      }
+    ]
+  },
+  {
+    "merchant": "apparel",
+    "documents": [
+      {
+        "document_key": "winter-cup",
+        "file": "apparel/新版/冬日赠杯活动.md",
+        "filename": "冬日赠杯活动.md",
+        "title": "冬日赠杯活动",
+        "kind": "activity",
+        "valid_from": "2026-11-30T00:00:00+08:00",
+        "valid_until": null,
+        "metadata": {
+          "sku": "9612497925",
+          "activity": "winter-cup",
+          "event": "ordered"
+        }
+      }
+    ]
+  }
+]

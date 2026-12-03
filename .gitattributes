@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.xlsx binary
+*.gz binary
+service/knowledge_seed/** -text
+service/holdout_sources/** -text
+research/customer_holdout_01.json -text
+research/module3/heldout_rag_gold.json -text
+

@@ -1,0 +1,27 @@
+.service-card { background: #fcfdfb; color: #1c302c; border: 1px solid #b9cec5; border-radius: 12px; padding: 12px; min-width: 0; max-width: 100%; white-space: normal; }
+.service-body h3 { margin: 0 0 6px; font-size: 1rem; color: #235f50; }
+.service-body p { margin: 0 0 8px; white-space: pre-line; }
+.service-body { min-width: 0; overflow-wrap: anywhere; }
+.service-table { max-width: 100%; overflow-x: auto; }
+.service-table table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.service-table td,.service-table th { text-align: left; vertical-align: top; padding: 5px; border-bottom: 1px solid #d9e3dc; }
+.service-records dl { margin: 6px 0; padding: 7px; background: #edf4ef; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.service-records dt { color: #496159; }
+.service-records dd { margin: 0; min-width: 0; }
+.service-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.preferences { margin: 6px 0 10px; }
+.preferences label { display: block; margin-top: 6px; }
+.service-preview { margin: 12px 0; }
+.service-preview select { max-width: 100%; }
+.message,.bubble { min-width: 0; }
+@media(max-width: 560px) { .service-card { padding: 8px; } .service-table th,.service-table td { padding: 3px; } }
+
+.guide-entry { margin: .5rem 1rem; color: #245653; font-size: .9rem; }
+.guide-entry summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.guide-entry > div { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
+.guide-entry button { background:#f0f7f5; border:1px solid #a9c9c2; padding:.4rem .7rem; border-radius:.45rem; color:inherit; }
+
+.service-card[data-preset="use_guide"] { background:#f3f8f5; border:1px solid #c0d6c9; border-left:3px solid #34836a; border-radius:12px; padding:14px; }
+.service-card[data-preset="use_guide"] h3 { font-size:1.05rem; color:#164b3e; }
+.service-card[data-preset="use_guide"] button { white-space:normal; border-radius:8px; padding:6px 9px; }
+.service-card[data-step="result"] .service-actions button:first-child { color:#164b3e; }

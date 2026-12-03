@@ -1,0 +1,3 @@
+SKU,设备型号,用途,协议,线材要求,兼容结果
+jump-b6,Huawei P60,无线充电,Qi2,,不支持
+jump-b6,iPhone 14,有线快充,USB PD,USB-C to Lightning,支持

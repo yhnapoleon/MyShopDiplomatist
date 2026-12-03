@@ -1,0 +1,3 @@
+SKU,设备型号,用途,协议,线材要求,兼容结果
+dock-7p,Pixel 7,无线充电,Qi2,,不支持
+dock-7p,iPhone 15,有线快充,USB PD,USB-C to USB-C,支持

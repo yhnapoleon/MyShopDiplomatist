@@ -1,0 +1,87 @@
+{
+  "spec_version": 1,
+  "merchant": "apparel",
+  "flow": "compare_fit",
+  "revision": 2,
+  "entry": "resolve",
+  "nodes": {
+    "resolve": {
+      "kind": "branch",
+      "routes": {
+        "rules": [
+          {
+            "when": [
+              {
+                "field": "target_sku",
+                "op": "present"
+              }
+            ],
+            "next": "lookup"
+          },
+          {
+            "when": [
+              {
+                "field": "candidate_state",
+                "op": "eq",
+                "value": "ambiguous"
+              }
+            ],
+            "next": "choose"
+          }
+        ],
+        "default": "identify"
+      }
+    },
+    "identify": {
+      "kind": "ask",
+      "field": "target_sku",
+      "surface": "product_search",
+      "next": "lookup"
+    },
+    "choose": {
+      "kind": "ask",
+      "field": "target_sku",
+      "surface": "variant_picker",
+      "next": "lookup"
+    },
+    "lookup": {
+      "kind": "read",
+      "tool": "search_knowledge",
+      "inputs": {
+        "sku": "target_sku",
+        "question": "question",
+        "reference_sku": "reference_sku",
+        "target_size": "target_size",
+        "reference_size": "reference_size"
+      },
+      "result": "evidence",
+      "next": "check"
+    },
+    "check": {
+      "kind": "branch",
+      "routes": {
+        "rules": [
+          {
+            "when": [
+              {
+                "field": "evidence_status",
+                "op": "eq",
+                "value": "supported"
+              }
+            ],
+            "next": "answer"
+          }
+        ],
+        "default": "review"
+      }
+    },
+    "answer": {
+      "kind": "finish",
+      "surface": "variant_compare"
+    },
+    "review": {
+      "kind": "handoff",
+      "queue": "catalog_support"
+    }
+  }
+}

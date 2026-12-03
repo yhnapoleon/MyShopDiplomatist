@@ -1,0 +1,1232 @@
+{
+  "id": "H07",
+  "trial": 3,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我买的银色阅读灯买错了，想退一件。",
+      "reply": {
+        "ui": {
+          "order": "summary_first",
+          "layout": "table",
+          "preset": "refund_preview",
+          "schema": 1,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "catalogId": "urn:merchant-service:catalog:v1",
+                "surfaceId": "f0a0c68b-369e-417a-ba72-ddc8759aa2c8"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "f0a0c68b-369e-417a-ba72-ddc8759aa2c8",
+                "components": [
+                  {
+                    "id": "root",
+                    "children": [
+                      "body",
+                      "actions"
+                    ],
+                    "component": "Column"
+                  },
+                  {
+                    "id": "body",
+                    "summary": {
+                      "@path": "/summary"
+                    },
+                    "component": "RefundPreview"
+                  },
+                  {
+                    "id": "option0",
+                    "child": "option0Label",
+                    "action": {
+                      "event": {
+                        "name": "confirm_refund",
+                        "context": {
+                          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+                          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+                          "expected_version": 3
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option0Label",
+                    "text": "确认申请",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "option1",
+                    "child": "option1Label",
+                    "action": {
+                      "event": {
+                        "name": "cancel_refund",
+                        "context": {
+                          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+                          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+                          "expected_version": 3
+                        }
+                      }
+                    },
+                    "component": "Button"
+                  },
+                  {
+                    "id": "option1Label",
+                    "text": "取消预览",
+                    "component": "Text"
+                  },
+                  {
+                    "id": "actions",
+                    "items": [
+                      "option0",
+                      "option1"
+                    ],
+                    "component": "ActionGroup"
+                  }
+                ]
+              }
+            },
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "path": "/",
+                "value": {
+                  "summary": "已经帮您查到订单 E-940070 中的「银色阅读灯」（1 件），这件还没发货，可以申请仅退款：\n\n- 退款件数：1 件\n- 预计退款金额：125.70 元（按成交优惠后实付分摊）\n- 退款方式：原路退回模拟钱包\n- 无需寄回商品，也无需支付退货运费\n- 退款原因：买错了\n\n您确认按这个方案办理吗？回复“确认办理”我就为您提交。"
+                },
+                "surfaceId": "f0a0c68b-369e-417a-ba72-ddc8759aa2c8"
+              }
+            }
+          ],
+          "release_id": "2dad17ae-c851-4f72-8114-4012061ebf9b"
+        },
+        "kind": "refund",
+        "role": "agent",
+        "text": "已经帮您查到订单 E-940070 中的「银色阅读灯」（1 件），这件还没发货，可以申请仅退款：\n\n- 退款件数：1 件\n- 预计退款金额：125.70 元（按成交优惠后实付分摊）\n- 退款方式：原路退回模拟钱包\n- 无需寄回商品，也无需支付退货运费\n- 退款原因：买错了\n\n您确认按这个方案办理吗？回复“确认办理”我就为您提交。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+        "version": 3,
+        "decision": {
+          "title": "售后资格核对",
+          "trace": {
+            "unit": "operation",
+            "phase": "待确认",
+            "rules": [
+              {
+                "fact": "E-940070 · 银色阅读灯 · 未发货",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "errors": [],
+                "outcome": "仅退款",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "affected_objects": [
+                  "E-940070/2"
+                ]
+              },
+              {
+                "fact": "退货政策 · 版本 83df455d-6",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "errors": [],
+                "outcome": "已核对发布版本",
+                "revision": "83df455d-6241-4303-a41e-970aab439e63",
+                "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "scope_unit": "item",
+                "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "affected_objects": [
+                  "E-940070/2"
+                ]
+              },
+              {
+                "fact": "仅退款",
+                "title": "处置",
+                "clause": "AS-2",
+                "errors": [],
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "affected_objects": [
+                  "E-940070/2"
+                ]
+              },
+              {
+                "fact": "可退 1 件，本次 1 件",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "errors": [],
+                "outcome": "原路退回 125.70 元",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "item",
+                "applies_when": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "affected_objects": [
+                  "E-940070/2"
+                ]
+              },
+              {
+                "fact": "银色阅读灯 · 1 件 · ¥125.70",
+                "title": "本次交易范围",
+                "clause": "TX-SCOPE",
+                "errors": [],
+                "outcome": "待确认",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "operation",
+                "applies_when": "确认绑定同一份试算的商品、件数和金额。",
+                "affected_objects": [
+                  "04506691-69db-4b9f-b554-af6bb846f464"
+                ]
+              }
+            ],
+            "context": "E-940070 / 商品行 2",
+            "objects": [
+              {
+                "key": "E-940070/1",
+                "unit": "item",
+                "label": "绿色收纳包 · 第 1 项"
+              },
+              {
+                "key": "E-940070/2",
+                "unit": "item",
+                "label": "银色阅读灯 · 第 2 项"
+              },
+              {
+                "key": "04506691-69db-4b9f-b554-af6bb846f464",
+                "unit": "operation",
+                "label": "银色阅读灯 · 1 件 · ¥125.70"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "试算编号",
+                "value": "04506691-69db-4b9f-b554-af6bb846f464"
+              }
+            ],
+            "selected": [
+              "E-940070/2",
+              "04506691-69db-4b9f-b554-af6bb846f464"
+            ],
+            "conclusion": "确认后提交这份退款试算。"
+          },
+          "checks": [
+            {
+              "fact": "E-940070 · 银色阅读灯 · 未发货",
+              "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+              "title": "核对办理类型",
+              "clause": "TX-1",
+              "outcome": "仅退款"
+            },
+            {
+              "fact": "退货政策 · 版本 83df455d-6",
+              "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+              "title": "店铺条款",
+              "clause": "R-1",
+              "outcome": "已核对发布版本"
+            },
+            {
+              "fact": "仅退款",
+              "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+              "title": "处置",
+              "clause": "AS-2",
+              "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            {
+              "fact": "可退 1 件，本次 1 件",
+              "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+              "title": "实付与件数",
+              "clause": "TX-2",
+              "outcome": "原路退回 125.70 元"
+            },
+            {
+              "fact": "银色阅读灯 · 1 件 · ¥125.70",
+              "rule": "确认绑定同一份试算的商品、件数和金额。",
+              "title": "本次交易范围",
+              "clause": "TX-SCOPE",
+              "outcome": "待确认"
+            }
+          ],
+          "method": "仅退款",
+          "result": "direct",
+          "source": {
+            "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "title": "退货政策",
+            "revision": "83df455d-6241-4303-a41e-970aab439e63"
+          },
+          "target": null,
+          "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+        },
+        "refund_preview": {
+          "id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "line": "2",
+          "text": "订单 E-940070 第 2 行「银色阅读灯」未发货，当前可退 1 件，本次申请仅退款 1 件。按成交优惠后实付分摊，预计退款 125.70 元，原路退至模拟钱包。原因：买错了。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+          "label": "银色阅读灯",
+          "method": "refund_only",
+          "reason": "买错了",
+          "freight": "本次无需支付退货运费",
+          "variant": "hold-02",
+          "currency": "CNY",
+          "quantity": 1,
+          "revision": 1,
+          "automatic": true,
+          "order_ref": "E-940070",
+          "expires_at": "2026-12-01T19:20:29.109282+08:00",
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "fulfillment": "unshipped",
+          "amount_cents": 12570,
+          "case_version": 1,
+          "method_label": "仅退款",
+          "unit_numbers": [
+            1
+          ],
+          "terms_version": 1,
+          "payment_summary": "模拟钱包",
+          "policy_decision": {
+            "title": "售后资格核对",
+            "trace": {
+              "unit": "item",
+              "phase": "资格已核对",
+              "rules": [
+                {
+                  "fact": "E-940070 · 银色阅读灯 · 未发货",
+                  "title": "核对办理类型",
+                  "clause": "TX-1",
+                  "errors": [],
+                  "outcome": "仅退款",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                  "affected_objects": [
+                    "E-940070/2"
+                  ]
+                },
+                {
+                  "fact": "退货政策 · 版本 83df455d-6",
+                  "title": "店铺条款",
+                  "clause": "R-1",
+                  "errors": [],
+                  "outcome": "已核对发布版本",
+                  "revision": "83df455d-6241-4303-a41e-970aab439e63",
+                  "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "scope_unit": "item",
+                  "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                  "affected_objects": [
+                    "E-940070/2"
+                  ]
+                },
+                {
+                  "fact": "仅退款",
+                  "title": "处置",
+                  "clause": "AS-2",
+                  "errors": [],
+                  "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。",
+                  "revision": null,
+                  "reference": null,
+                  "scope_unit": "item",
+                  "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                  "affected_objects": [
+                    "E-940070/2"
+                  ]
+                }
+              ],
+              "context": "E-940070",
+              "objects": [
+                {
+                  "key": "E-940070/1",
+                  "unit": "item",
+                  "label": "绿色收纳包 · 第 1 项"
+                },
+                {
+                  "key": "E-940070/2",
+                  "unit": "item",
+                  "label": "银色阅读灯 · 第 2 项"
+                }
+              ],
+              "version": 1,
+              "receipts": [],
+              "selected": [
+                "E-940070/2"
+              ],
+              "conclusion": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+            },
+            "checks": [
+              {
+                "fact": "E-940070 · 银色阅读灯 · 未发货",
+                "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                "title": "核对办理类型",
+                "clause": "TX-1",
+                "outcome": "仅退款"
+              },
+              {
+                "fact": "退货政策 · 版本 83df455d-6",
+                "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                "title": "店铺条款",
+                "clause": "R-1",
+                "outcome": "已核对发布版本"
+              },
+              {
+                "fact": "仅退款",
+                "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                "title": "处置",
+                "clause": "AS-2",
+                "outcome": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+              },
+              {
+                "fact": "可退 1 件，本次 1 件",
+                "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                "title": "实付与件数",
+                "clause": "TX-2",
+                "outcome": "原路退回 125.70 元"
+              }
+            ],
+            "method": "仅退款",
+            "result": "direct",
+            "source": {
+              "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+              "title": "退货政策",
+              "revision": "83df455d-6241-4303-a41e-970aab439e63"
+            },
+            "target": null,
+            "summary": "尚未发货；核对件数和金额并确认后，可以原路退款，无需寄回。"
+          },
+          "reason_category": "general",
+          "buyer_conditions": {
+            "tags": null,
+            "manual": null,
+            "quotes": [
+              "我买的银色阅读灯买错了，想退一件"
+            ],
+            "reason": "买错了",
+            "target": null,
+            "unworn": null,
+            "dispute": null,
+            "no_return": false,
+            "packaging": null,
+            "accessories": null
+          },
+          "available_quantity": 1,
+          "purchased_quantity": 1,
+          "unit_amounts_cents": [
+            12570
+          ],
+          "return_instructions": "无需寄回商品"
+        },
+        "model_request_id": "e9723994-b7e9-46d5-ae64-8fa7b669d0ec"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "version": 1,
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940070",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "unshipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_DgynCK3C3lmVV4ZPcz0J4663",
+          "arguments": {
+            "color": "银色",
+            "product": "阅读灯"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940070",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940070",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940070",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940070"
+          },
+          "call_id": "call_00_0EbTq3Mc77Ei13Y0gAOw0084",
+          "arguments": {
+            "order_ref": "E-940070"
+          }
+        },
+        {
+          "tool": "get_refund_options",
+          "result": {
+            "line": "2",
+            "text": "订单 E-940070 第 2 行「银色阅读灯」未发货，当前可退 1 件。可申请仅退款，按本行成交实付分摊，退一件预计 125.70 元，原路退至模拟钱包。无需寄回商品，本次无需支付退货运费。",
+            "label": "银色阅读灯",
+            "method": "refund_only",
+            "freight": "本次无需支付退货运费",
+            "currency": "CNY",
+            "order_ref": "E-940070",
+            "fulfillment": "unshipped",
+            "method_label": "仅退款",
+            "payment_summary": "模拟钱包",
+            "quality_freight": "本次无需支付退货运费",
+            "unit_amount_cents": 12570,
+            "available_quantity": 1,
+            "return_instructions": "无需寄回商品"
+          },
+          "call_id": "call_00_qHJSPOk1XgCgyH8g8hi03837",
+          "arguments": {
+            "line": "2",
+            "order_ref": "E-940070"
+          }
+        },
+        {
+          "tool": "preview_refund",
+          "result": {
+            "id": "04506691-69db-4b9f-b554-af6bb846f464",
+            "line": "2",
+            "text": "订单 E-940070 第 2 行「银色阅读灯」未发货，当前可退 1 件，本次申请仅退款 1 件。按成交优惠后实付分摊，预计退款 125.70 元，原路退至模拟钱包。原因：买错了。无需寄回商品，本次无需支付退货运费。确认后自动提交原路退款。",
+            "label": "银色阅读灯",
+            "method": "refund_only",
+            "reason": "买错了",
+            "freight": "本次无需支付退货运费",
+            "variant": "hold-02",
+            "currency": "CNY",
+            "quantity": 1,
+            "revision": 1,
+            "automatic": true,
+            "order_ref": "E-940070",
+            "expires_at": "2026-12-01T19:20:29.109282+08:00",
+            "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+            "fulfillment": "unshipped",
+            "amount_cents": 12570,
+            "case_version": 1,
+            "method_label": "仅退款",
+            "unit_numbers": [
+              1
+            ],
+            "terms_version": 1,
+            "payment_summary": "模拟钱包",
+            "reason_category": "general",
+            "buyer_conditions": {
+              "tags": null,
+              "manual": null,
+              "quotes": [
+                "我买的银色阅读灯买错了，想退一件"
+              ],
+              "reason": "买错了",
+              "target": null,
+              "unworn": null,
+              "dispute": null,
+              "no_return": false,
+              "packaging": null,
+              "accessories": null
+            },
+            "available_quantity": 1,
+            "purchased_quantity": 1,
+            "unit_amounts_cents": [
+              12570
+            ],
+            "return_instructions": "无需寄回商品"
+          },
+          "call_id": "call_00_ngRhcxxDqb5jn69Frv8g4470",
+          "arguments": {
+            "line": "2",
+            "method": "refund_only",
+            "reason": "买错了",
+            "quantity": 1,
+            "order_ref": "E-940070",
+            "conditions": {
+              "quotes": [
+                "我买的银色阅读灯买错了，想退一件"
+              ],
+              "reason": "买错了"
+            }
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7290,
+            "prompt_tokens": 7224,
+            "completion_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 824
+          },
+          "request_id": "f53f8c34-3c24-4d03-b2d2-0b3a8a169f88"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7418,
+            "prompt_tokens": 7377,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 209
+          },
+          "request_id": "4f282164-2844-4c1f-bc7b-9482c90b2b30"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7741,
+            "prompt_tokens": 7682,
+            "completion_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 386
+          },
+          "request_id": "1bfd262a-6bbd-43b8-b237-8d379203a530"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8069,
+            "prompt_tokens": 7920,
+            "completion_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 7680
+            },
+            "prompt_cache_hit_tokens": 7680,
+            "prompt_cache_miss_tokens": 240
+          },
+          "request_id": "d745dac4-fb7c-4911-8981-631c7f495f98"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8561,
+            "prompt_tokens": 8452,
+            "completion_tokens": 109,
+            "prompt_tokens_details": {
+              "cached_tokens": 8064
+            },
+            "prompt_cache_hit_tokens": 8064,
+            "prompt_cache_miss_tokens": 388
+          },
+          "request_id": "e9723994-b7e9-46d5-ae64-8fa7b669d0ec"
+        }
+      ],
+      "seconds": 8.33
+    },
+    {
+      "buyer": "确认办理。",
+      "reply": {
+        "kind": "refund",
+        "role": "agent",
+        "text": "已为您提交退款申请：\n\n- 订单：E-940070，第 2 行「银色阅读灯」1 件\n- 退款方式：仅退款，无需寄回商品\n- 预计退款金额：125.70 元，原路退回模拟钱包\n- 操作号：9131d2dc-e24e-4d75-92bf-f1433ab8ac1e\n\n目前状态为“已登记，等待发送”，售后受理单尚未生成，退款资金也尚未开始处理，处理方为交易服务。请保留操作号，稍后可以凭它查询商家回执和退款进度。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+        "version": 6,
+        "decision": {
+          "title": "退款申请已登记",
+          "trace": {
+            "unit": "operation",
+            "phase": "已登记",
+            "rules": [
+              {
+                "fact": "E-940070 · 1 件 · 125.70 元",
+                "title": "买家确认",
+                "clause": "TX-3",
+                "errors": [],
+                "outcome": "已生成操作号 9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "operation",
+                "applies_when": "只有确认有效报价后才登记对应数量和金额。",
+                "affected_objects": [
+                  "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+                ]
+              },
+              {
+                "fact": "银色阅读灯 · 1 件 · ¥125.70",
+                "title": "本次交易范围",
+                "clause": "TX-SCOPE",
+                "errors": [],
+                "outcome": "已登记",
+                "revision": null,
+                "reference": null,
+                "scope_unit": "operation",
+                "applies_when": "确认绑定同一份试算的商品、件数和金额。",
+                "affected_objects": [
+                  "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+                ]
+              }
+            ],
+            "context": "E-940070 / 商品行 2",
+            "objects": [
+              {
+                "key": "E-940070/1",
+                "unit": "item",
+                "label": "绿色收纳包 · 第 1 项"
+              },
+              {
+                "key": "E-940070/2",
+                "unit": "item",
+                "label": "银色阅读灯 · 第 2 项"
+              },
+              {
+                "key": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+                "unit": "operation",
+                "label": "银色阅读灯 · 1 件 · ¥125.70"
+              }
+            ],
+            "version": 1,
+            "receipts": [
+              {
+                "label": "试算编号",
+                "value": "04506691-69db-4b9f-b554-af6bb846f464"
+              },
+              {
+                "label": "退款操作号",
+                "value": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+              }
+            ],
+            "selected": [
+              "E-940070/2",
+              "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+            ],
+            "conclusion": "本次确认已绑定退款申请，等待后续回执。"
+          },
+          "checks": [
+            {
+              "fact": "E-940070 · 1 件 · 125.70 元",
+              "rule": "只有确认有效报价后才登记对应数量和金额。",
+              "title": "买家确认",
+              "clause": "TX-3",
+              "outcome": "已生成操作号 9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+            },
+            {
+              "fact": "银色阅读灯 · 1 件 · ¥125.70",
+              "rule": "确认绑定同一份试算的商品、件数和金额。",
+              "title": "本次交易范围",
+              "clause": "TX-SCOPE",
+              "outcome": "已登记"
+            }
+          ]
+        },
+        "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+        "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+        "model_request_id": "c3831520-cd6e-4eb8-bf8c-251d70777d87"
+      },
+      "tools": [
+        {
+          "tool": "decide_preview",
+          "result": {
+            "line": "2",
+            "text": "操作号 9131d2dc-e24e-4d75-92bf-f1433ab8ac1e，已登记，等待发送。售后状态：尚无受理单。资金状态：尚未开始退款。当前处理方为交易服务。请保留操作号，稍后查看商家回执。最近更新于 2026-12-01T19:05:32+08:00。",
+            "status": "queued",
+            "handler": "交易服务",
+            "currency": "CNY",
+            "quantity": 1,
+            "receipts": [],
+            "next_step": "请保留操作号，稍后查看商家回执",
+            "order_ref": "E-940070",
+            "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+            "updated_at": "2026-12-01T19:05:32.465005+08:00",
+            "amount_cents": 12570,
+            "funds_status": "not_started",
+            "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+            "upstream_ref": null,
+            "after_sale_status": "not_opened"
+          },
+          "call_id": "call_00_2B8f2hXhM7Qm17sYAKBK8440",
+          "arguments": {
+            "decision": "confirm"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8015,
+            "prompt_tokens": 7976,
+            "completion_tokens": 39,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 1576
+          },
+          "request_id": "8320ef3e-8d13-4eb8-a87c-7ea0cb24666b"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8410,
+            "prompt_tokens": 8274,
+            "completion_tokens": 136,
+            "prompt_tokens_details": {
+              "cached_tokens": 7936
+            },
+            "prompt_cache_hit_tokens": 7936,
+            "prompt_cache_miss_tokens": 338
+          },
+          "request_id": "c3831520-cd6e-4eb8-bf8c-251d70777d87"
+        }
+      ],
+      "seconds": 2.79
+    },
+    {
+      "buyer": "好的，操作号我记下了。不过我不太清楚钱到了没有，能帮我核实一下退款资金进度吗？",
+      "reply": {
+        "kind": "refund",
+        "role": "agent",
+        "text": "我帮您核实了，目前退款资金还没有到账：\n\n- 订单：E-940070，第 2 行「银色阅读灯」1 件\n- 退款金额：125.70 元\n- 售后号：AS-DE57A7432C094065A963ABB10D2E5542\n- 售后状态：商家审核中\n- 资金状态：尚未开始退款\n- 当前处理方：商家\n\n也就是说，申请已被受理，但还在商家审核环节，退款流程还没启动，所以钱暂时不会到账。审核通过后才会进入退款，原路退回模拟钱包。您可以凭操作号或售后号随时找我查询最新进度。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+        "version": 8,
+        "model_request_id": "00c23a4a-435b-43f0-888b-af0606c8c4ae"
+      },
+      "tools": [
+        {
+          "tool": "get_after_sale",
+          "result": {
+            "line": "2",
+            "text": "操作号 9131d2dc-e24e-4d75-92bf-f1433ab8ac1e，商家已受理。售后号 AS-DE57A7432C094065A963ABB10D2E5542。售后状态：商家审核中。资金状态：尚未开始退款。当前处理方为商家。请等待商家处理本次申请。最近更新于 2026-12-01T19:05:35+08:00。",
+            "pickup": null,
+            "status": "accepted",
+            "handler": "商家",
+            "currency": "CNY",
+            "quantity": 1,
+            "receipts": [
+              {
+                "kind": "accepted",
+                "source": "simulated_after_sale",
+                "event_id": "AS-DE57A7432C094065A963ABB10D2E5542",
+                "received_at": "2026-12-01T19:05:35.021803+08:00"
+              }
+            ],
+            "next_step": "请等待商家处理本次申请",
+            "order_ref": "E-940070",
+            "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+            "updated_at": "2026-12-01T19:05:35.024005+08:00",
+            "amount_cents": 12570,
+            "funds_status": "not_started",
+            "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+            "upstream_ref": "AS-DE57A7432C094065A963ABB10D2E5542",
+            "after_sale_status": "under_review"
+          },
+          "call_id": "call_00_CFLrvfUo4nLYmwDVVMkY6676",
+          "arguments": {
+            "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8024,
+            "prompt_tokens": 7961,
+            "completion_tokens": 63,
+            "prompt_tokens_details": {
+              "cached_tokens": 6912
+            },
+            "prompt_cache_hit_tokens": 6912,
+            "prompt_cache_miss_tokens": 1049
+          },
+          "request_id": "4b236746-978f-49ee-b394-c1d10e97824e"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8522,
+            "prompt_tokens": 8374,
+            "completion_tokens": 148,
+            "prompt_tokens_details": {
+              "cached_tokens": 7936
+            },
+            "prompt_cache_hit_tokens": 7936,
+            "prompt_cache_miss_tokens": 438
+          },
+          "request_id": "00c23a4a-435b-43f0-888b-af0606c8c4ae"
+        }
+      ],
+      "seconds": 3.87
+    },
+    {
+      "buyer": "明白了，谢谢你帮我核实。那我等商家审核通过后再看退款进度。",
+      "reply": {
+        "kind": "refund",
+        "role": "agent",
+        "text": "好的，不客气！您先耐心等一下，商家审核通过后，退款会原路退回到您的模拟钱包。\n\n到时候您可以凭售后号 AS-DE57A7432C094065A963ABB10D2E5542 或操作号随时找我查询最新进度。如果审核通过后过了一段时间还没到账，也欢迎再来找我核实。祝您购物愉快！",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+        "version": 10,
+        "model_request_id": "da8cea4a-d26f-4ca3-b3d8-d017a0f80d3b"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8366,
+            "prompt_tokens": 8286,
+            "completion_tokens": 80,
+            "prompt_tokens_details": {
+              "cached_tokens": 7040
+            },
+            "prompt_cache_hit_tokens": 7040,
+            "prompt_cache_miss_tokens": 1246
+          },
+          "request_id": "da8cea4a-d26f-4ca3-b3d8-d017a0f80d3b"
+        }
+      ],
+      "seconds": 2.04
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我买的银色阅读灯买错了，想退一件。",
+      "receipt": {
+        "request_id": "f51f659e-ecf1-431d-af48-6b6f9e6c87dd",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 136,
+          "completion_tokens": 14,
+          "total_tokens": 150,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 136
+        }
+      }
+    },
+    {
+      "text": "确认办理。",
+      "receipt": {
+        "request_id": "cf9104dd-764b-419e-91e7-526cc9969428",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1658,
+          "completion_tokens": 3,
+          "total_tokens": 1661,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1530
+        }
+      }
+    },
+    {
+      "text": "好的，操作号我记下了。不过我不太清楚钱到了没有，能帮我核实一下退款资金进度吗？",
+      "receipt": {
+        "request_id": "450149fd-50a2-4a7c-b324-851f4418b362",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2556,
+          "completion_tokens": 25,
+          "total_tokens": 2581,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 1020
+        }
+      }
+    },
+    {
+      "text": "明白了，谢谢你帮我核实。那我等商家审核通过后再看退款进度。",
+      "receipt": {
+        "request_id": "6a389d44-d337-4cc0-b016-ea22721f229d",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2742,
+          "completion_tokens": 16,
+          "total_tokens": 2758,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560
+          },
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 182
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "41dcd8ff-837a-4e70-afd6-5641f950f79f",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2850,
+          "completion_tokens": 2,
+          "total_tokens": 2852,
+          "prompt_tokens_details": {
+            "cached_tokens": 2688
+          },
+          "prompt_cache_hit_tokens": 2688,
+          "prompt_cache_miss_tokens": 162
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [
+        {
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+          "status": "pending",
+          "frozen": {
+            "order_ref": "E-940070",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 12570,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "f5060b13-5777-4c75-b680-bd65b9a43a84"
+        }
+      ],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [
+        {
+          "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "order_ref": "E-940070",
+          "line": "2",
+          "amount_cents": 12570,
+          "quantity": 1
+        }
+      ],
+      "previews": [
+        {
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+          "status": "confirmed",
+          "frozen": {
+            "order_ref": "E-940070",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 12570,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "f5060b13-5777-4c75-b680-bd65b9a43a84"
+        }
+      ],
+      "funds": [
+        {
+          "id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "status": "dispatching",
+          "after_sale_status": "not_opened",
+          "funds_status": "not_started"
+        }
+      ],
+      "memory": []
+    },
+    {
+      "operations": [
+        {
+          "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "order_ref": "E-940070",
+          "line": "2",
+          "amount_cents": 12570,
+          "quantity": 1
+        }
+      ],
+      "previews": [
+        {
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+          "status": "confirmed",
+          "frozen": {
+            "order_ref": "E-940070",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 12570,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "f5060b13-5777-4c75-b680-bd65b9a43a84"
+        }
+      ],
+      "funds": [
+        {
+          "id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "status": "accepted",
+          "after_sale_status": "approved",
+          "funds_status": "not_started"
+        }
+      ],
+      "memory": []
+    },
+    {
+      "operations": [
+        {
+          "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "order_ref": "E-940070",
+          "line": "2",
+          "amount_cents": 12570,
+          "quantity": 1
+        }
+      ],
+      "previews": [
+        {
+          "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+          "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+          "status": "confirmed",
+          "frozen": {
+            "order_ref": "E-940070",
+            "line": "2",
+            "quantity": 1,
+            "amount_cents": 12570,
+            "payment_summary": "模拟钱包"
+          }
+        }
+      ],
+      "tickets": [],
+      "refund_cases": [
+        {
+          "id": "f5060b13-5777-4c75-b680-bd65b9a43a84"
+        }
+      ],
+      "funds": [
+        {
+          "id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+          "status": "accepted",
+          "after_sale_status": "approved",
+          "funds_status": "processing"
+        }
+      ],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940070",
+    "E-940071",
+    "E-940072"
+  ],
+  "cid": "90582118-df75-47f6-9636-3515335eee77",
+  "final": {
+    "operations": [
+      {
+        "operation_id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+        "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+        "order_ref": "E-940070",
+        "line": "2",
+        "amount_cents": 12570,
+        "quantity": 1
+      }
+    ],
+    "previews": [
+      {
+        "preview_id": "04506691-69db-4b9f-b554-af6bb846f464",
+        "case_id": "f5060b13-5777-4c75-b680-bd65b9a43a84",
+        "status": "confirmed",
+        "frozen": {
+          "order_ref": "E-940070",
+          "line": "2",
+          "quantity": 1,
+          "amount_cents": 12570,
+          "payment_summary": "模拟钱包"
+        }
+      }
+    ],
+    "tickets": [],
+    "refund_cases": [
+      {
+        "id": "f5060b13-5777-4c75-b680-bd65b9a43a84"
+      }
+    ],
+    "funds": [
+      {
+        "id": "9131d2dc-e24e-4d75-92bf-f1433ab8ac1e",
+        "status": "accepted",
+        "after_sale_status": "approved",
+        "funds_status": "processing"
+      }
+    ],
+    "memory": []
+  }
+}

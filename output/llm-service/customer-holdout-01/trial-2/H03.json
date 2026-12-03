@@ -1,0 +1,459 @@
+{
+  "id": "H03",
+  "trial": 2,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我买了两次绿色收纳包，想查一下跟银色阅读灯同一单的那个现在到哪里了，能帮我看看吗？我不记得单号。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "帮您找到了：与银色阅读灯同单的是订单 **E-940030**（另一笔绿色收纳包在 E-940031，同单是雾蓝折叠键盘）。\n\n这笔订单里：\n- **绿色收纳包**（1件）：已发货，包裹 P-940030，最新轨迹是 **12月1日 09:10 派送中 · 青石桥站**，目前正在派送途中。\n- **银色阅读灯**（1件）：还未发货，暂无包裹轨迹。\n\n需要说明的是，承运商没有给出预计送达时间，我无法保证今天一定送到，建议您留意派送电话。银色阅读灯这边需要我帮您跟进发货进度吗？",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "fb68d2bd-7daa-4ac4-8dd8-d3db8cc80415",
+        "version": 3,
+        "evidence": [
+          {
+            "sku": "hold-01",
+            "line": "1",
+            "color": "绿色",
+            "label": "绿色收纳包",
+            "status": "派送中 · 青石桥站",
+            "package": "P-940030",
+            "version": 1,
+            "packages": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "label": "绿色收纳包",
+                "scans": [
+                  {
+                    "source": "模拟承运商轨迹",
+                    "status": "派送中 · 青石桥站",
+                    "scanned_at": "2026-12-01 09:10"
+                  }
+                ],
+                "source": "模拟承运商轨迹",
+                "status": "派送中 · 青石桥站",
+                "package": "P-940030",
+                "quantity": null,
+                "scanned_at": "2026-12-01 09:10",
+                "promised_at": null,
+                "estimated_at": null,
+                "delivery_scan": null
+              }
+            ],
+            "quantity": 1,
+            "order_ref": "E-940030",
+            "placed_at": "2026-11-29 00:00:00",
+            "scanned_at": "2026-12-01 09:10",
+            "fulfillment": "shipped",
+            "link_status": "needs_verification",
+            "unassigned_quantity": null,
+            "canceled_before_ship": 0
+          }
+        ],
+        "model_request_id": "4836b2da-2544-4991-a7ed-86d32bca4e4c"
+      },
+      "tools": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-940030",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940030",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "shipped"
+              },
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-940031",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940031",
+                "placed_at": "2026-11-29 00:00:00",
+                "fulfillment": "shipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_Ah4kK4EAgGVDEPgeQngo7544",
+          "arguments": {
+            "limit": 20,
+            "product": "绿色收纳包"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940030",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940030",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940030",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940030"
+          },
+          "call_id": "call_00_OcTAosIiR6i5zgDs1nwY1943",
+          "arguments": {
+            "order_ref": "E-940030"
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-11",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940031",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940031",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 5300,
+                "unit_cents": [
+                  5300
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-12",
+                "line": "2",
+                "color": "雾蓝色",
+                "label": "雾蓝折叠键盘",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 2,
+                "order_ref": "E-940031",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12378,
+                "unit_cents": [
+                  6341,
+                  6037
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 17678,
+                "purchased_attributes": {
+                  "connection": "Bluetooth"
+                }
+              }
+            ],
+            "order_ref": "E-940031"
+          },
+          "call_id": "call_01_zC7VMvgOE0BI5SqM9R9M7422",
+          "arguments": {
+            "order_ref": "E-940031"
+          }
+        },
+        {
+          "tool": "get_shipment",
+          "result": {
+            "sku": "hold-01",
+            "line": "1",
+            "color": "绿色",
+            "label": "绿色收纳包",
+            "status": "派送中 · 青石桥站",
+            "package": "P-940030",
+            "version": 1,
+            "packages": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "label": "绿色收纳包",
+                "scans": [
+                  {
+                    "source": "模拟承运商轨迹",
+                    "status": "派送中 · 青石桥站",
+                    "scanned_at": "2026-12-01 09:10"
+                  }
+                ],
+                "source": "模拟承运商轨迹",
+                "status": "派送中 · 青石桥站",
+                "package": "P-940030",
+                "quantity": null,
+                "scanned_at": "2026-12-01 09:10",
+                "promised_at": null,
+                "estimated_at": null,
+                "delivery_scan": null
+              }
+            ],
+            "quantity": 1,
+            "order_ref": "E-940030",
+            "placed_at": "2026-11-29 00:00:00",
+            "scanned_at": "2026-12-01 09:10",
+            "fulfillment": "shipped",
+            "link_status": "needs_verification",
+            "unassigned_quantity": null,
+            "canceled_before_ship": 0
+          },
+          "call_id": "call_00_OEGp6yWTLqWKW7KgZTMI7168",
+          "arguments": {
+            "line": "1",
+            "package": "P-940030",
+            "order_ref": "E-940030"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7320,
+            "prompt_tokens": 7241,
+            "completion_tokens": 79,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 841
+          },
+          "request_id": "6ba5e615-3e42-46ba-b950-98526a88fa31"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7565,
+            "prompt_tokens": 7492,
+            "completion_tokens": 73,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 196
+          },
+          "request_id": "977927d3-b475-47af-b32b-5ad109272db9"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8176,
+            "prompt_tokens": 8098,
+            "completion_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 7552
+            },
+            "prompt_cache_hit_tokens": 7552,
+            "prompt_cache_miss_tokens": 546
+          },
+          "request_id": "3f87729d-a4e8-4c61-a077-2f9fefb76b99"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 8578,
+            "prompt_tokens": 8431,
+            "completion_tokens": 147,
+            "prompt_tokens_details": {
+              "cached_tokens": 8064
+            },
+            "prompt_cache_hit_tokens": 8064,
+            "prompt_cache_miss_tokens": 367
+          },
+          "request_id": "4836b2da-2544-4991-a7ed-86d32bca4e4c"
+        }
+      ],
+      "seconds": 5.12
+    },
+    {
+      "buyer": "好的，那绿色收纳包这个包裹号是 P-940030，站点是青石桥站，对吧？银色阅读灯先不用跟进，谢谢。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "是的，您记的没错：绿色收纳包在订单 **E-940030** 里，包裹号 **P-940030**，最新轨迹是 **12月1日 09:10 派送中 · 青石桥站**，目前正在派送途中。\n\n银色阅读灯这边就先不跟进，您有需要随时找我。",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "fb68d2bd-7daa-4ac4-8dd8-d3db8cc80415",
+        "version": 5,
+        "model_request_id": "cf093d3f-2b26-48b5-ac65-e93210ed51d0"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7731,
+            "prompt_tokens": 7657,
+            "completion_tokens": 74,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 489
+          },
+          "request_id": "cf093d3f-2b26-48b5-ac65-e93210ed51d0"
+        }
+      ],
+      "seconds": 1.12
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我买了两次绿色收纳包，想查一下跟银色阅读灯同一单的那个现在到哪里了，能帮我看看吗？我不记得单号。",
+      "receipt": {
+        "request_id": "f3a617d2-1af3-40a4-a7da-f177eb065e3a",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 130,
+          "completion_tokens": 33,
+          "total_tokens": 163,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 130
+        }
+      }
+    },
+    {
+      "text": "好的，那绿色收纳包这个包裹号是 P-940030，站点是青石桥站，对吧？银色阅读灯先不用跟进，谢谢。",
+      "receipt": {
+        "request_id": "bf97364b-b5e7-43c2-997e-17fb7daf7522",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 329,
+          "completion_tokens": 33,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 201
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "c13db594-0bb4-4ecf-8387-da78c50a5aaf",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 448,
+          "completion_tokens": 2,
+          "total_tokens": 450,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 192
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940030",
+    "E-940031",
+    "E-940032"
+  ],
+  "cid": "55fd7b78-e4f1-4988-be41-6b722a7e2409",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

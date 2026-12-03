@@ -1,0 +1,124 @@
+{
+  "spec_version": 1,
+  "merchant": "electronics",
+  "flow": "check_compatibility",
+  "revision": 2,
+  "entry": "resolve",
+  "nodes": {
+    "resolve": {
+      "kind": "branch",
+      "routes": {
+        "rules": [
+          {
+            "when": [
+              {
+                "field": "device_model",
+                "op": "absent"
+              }
+            ],
+            "next": "ask_model"
+          }
+        ],
+        "default": "lookup"
+      }
+    },
+    "ask_model": {
+      "kind": "ask",
+      "field": "device_model",
+      "surface": "device_picker",
+      "next": "lookup"
+    },
+    "lookup": {
+      "kind": "read",
+      "tool": "search_knowledge",
+      "inputs": {
+        "sku": "target_sku",
+        "device": "device_model",
+        "cable": "cable_spec",
+        "question": "question"
+      },
+      "result": "evidence",
+      "next": "check"
+    },
+    "check": {
+      "kind": "branch",
+      "routes": {
+        "rules": [
+          {
+            "when": [
+              {
+                "field": "evidence_status",
+                "op": "eq",
+                "value": "supported"
+              }
+            ],
+            "next": "answer"
+          },
+          {
+            "when": [{"field": "evidence_status", "op": "eq", "value": "unsupported"}],
+            "next": "answer"
+          },
+          {
+            "when": [
+              {
+                "field": "evidence_status",
+                "op": "eq",
+                "value": "needs_cable"
+              }
+            ],
+            "next": "ask_cable"
+          }
+        ],
+        "default": "review"
+      }
+    },
+    "answer": {
+      "kind": "finish",
+      "surface": "compatibility_matrix"
+    },
+    "review": {
+      "kind": "handoff",
+      "queue": "catalog_support"
+    },
+    "ask_cable": {
+      "kind": "ask",
+      "field": "cable_spec",
+      "surface": "cable_picker",
+      "next": "with_cable"
+    },
+    "with_cable": {
+      "kind": "read",
+      "tool": "search_knowledge",
+      "inputs": {
+        "sku": "target_sku",
+        "device": "device_model",
+        "question": "question",
+        "cable": "cable_spec"
+      },
+      "result": "evidence",
+      "next": "final_check"
+    },
+    "final_check": {
+      "kind": "branch",
+      "routes": {
+        "rules": [
+          {
+            "when": [{"field": "evidence_status", "op": "eq", "value": "unsupported"}],
+            "next": "answer"
+          },
+          {
+            "when": [
+              {
+                "field": "evidence_status",
+                "op": "eq",
+                "value": "supported"
+              }
+            ],
+            "next": "answer"
+          }
+        ],
+        "default": "review"
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "id": "H12",
+  "trial": 1,
+  "plan_sha256": "3875b8d7c1b053004688c4ed2667b2682962120501907b0b41580b88b5ff24e5",
+  "turns": [
+    {
+      "buyer": "你好，我想问一下我那一单里阅读灯和绿色收纳包两件合计实付是多少？",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "您好，已查到您的订单 E-940120（2026-11-29 下单），其中这两件商品的实付金额为：\n\n- 绿色收纳包（绿色）×1：43.60 元\n- 银色阅读灯（银色）×1：125.70 元\n\n两件合计实付 **169.30 元**。\n\n另外提醒一下：绿色收纳包已发货，银色阅读灯目前还未发货。需要我帮您看物流或处理其他问题吗？",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "97468a93-c874-426e-a953-b6601dce645d",
+        "version": 3,
+        "model_request_id": "93c23095-8c64-4a2f-8587-631043dab7c0"
+      },
+      "tools": [
+        {
+          "tool": "find_shared_orders",
+          "result": {
+            "orders": [
+              {
+                "items": [
+                  {
+                    "line": "1",
+                    "color": "绿色",
+                    "product": "绿色收纳包"
+                  },
+                  {
+                    "line": "2",
+                    "color": "银色",
+                    "product": "银色阅读灯"
+                  }
+                ],
+                "order_ref": "E-940120"
+              }
+            ]
+          },
+          "call_id": "call_00_i09whHAnYVBppeQpcbYc3127",
+          "arguments": {
+            "terms": [
+              "阅读灯",
+              "绿色收纳包"
+            ]
+          }
+        },
+        {
+          "tool": "get_order",
+          "result": {
+            "items": [
+              {
+                "sku": "hold-01",
+                "line": "1",
+                "color": "绿色",
+                "label": "绿色收纳包",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [
+                  {
+                    "package": "P-940120",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "E-940120",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 4360,
+                "unit_cents": [
+                  4360
+                ],
+                "fulfillment": "shipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              },
+              {
+                "sku": "hold-02",
+                "line": "2",
+                "color": "银色",
+                "label": "银色阅读灯",
+                "region": null,
+                "version": 1,
+                "activity": null,
+                "currency": "CNY",
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "E-940120",
+                "placed_at": "2026-11-29 00:00:00",
+                "paid_cents": 12570,
+                "unit_cents": [
+                  12570
+                ],
+                "fulfillment": "unshipped",
+                "submitted_at": null,
+                "order_paid_cents": 16930,
+                "purchased_attributes": {}
+              }
+            ],
+            "order_ref": "E-940120"
+          },
+          "call_id": "call_00_yGe5ikG9bNQV7MD2vMH03147",
+          "arguments": {
+            "order_ref": "E-940120"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7272,
+            "prompt_tokens": 7218,
+            "completion_tokens": 54,
+            "prompt_tokens_details": {
+              "cached_tokens": 6400
+            },
+            "prompt_cache_hit_tokens": 6400,
+            "prompt_cache_miss_tokens": 818
+          },
+          "request_id": "e1796bdd-fc48-4421-9766-25ef47face6c"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7371,
+            "prompt_tokens": 7330,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 7168
+            },
+            "prompt_cache_hit_tokens": 7168,
+            "prompt_cache_miss_tokens": 162
+          },
+          "request_id": "2e0aebbe-f282-4588-8ad1-78788fa39def"
+        },
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7738,
+            "prompt_tokens": 7635,
+            "completion_tokens": 103,
+            "prompt_tokens_details": {
+              "cached_tokens": 7296
+            },
+            "prompt_cache_hit_tokens": 7296,
+            "prompt_cache_miss_tokens": 339
+          },
+          "request_id": "93c23095-8c64-4a2f-8587-631043dab7c0"
+        }
+      ],
+      "seconds": 4.87
+    },
+    {
+      "buyer": "好的，两件合计 169.30 元，我明白了。不用看物流，也不退款，谢谢。",
+      "reply": {
+        "kind": "advice",
+        "role": "agent",
+        "text": "好的，两件合计实付 169.30 元，您已确认。物流和退款都不用处理，那就不打扰您了。后续有任何问题随时找我，祝您使用愉快！",
+        "model": "deepseek-flash",
+        "author": "customer_llm",
+        "case_id": "97468a93-c874-426e-a953-b6601dce645d",
+        "version": 5,
+        "model_request_id": "979d2a32-e617-4dba-a772-c8020baa6b44"
+      },
+      "tools": [],
+      "model_calls": [
+        {
+          "model": "deepseek-flash",
+          "usage": {
+            "total_tokens": 7561,
+            "prompt_tokens": 7520,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 6912
+            },
+            "prompt_cache_hit_tokens": 6912,
+            "prompt_cache_miss_tokens": 608
+          },
+          "request_id": "979d2a32-e617-4dba-a772-c8020baa6b44"
+        }
+      ],
+      "seconds": 1.33
+    }
+  ],
+  "buyer_calls": [
+    {
+      "text": "你好，我想问一下我那一单里阅读灯和绿色收纳包两件合计实付是多少？",
+      "receipt": {
+        "request_id": "c6e9230b-2c9c-4eaa-9ea4-d5c29d51146e",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 129,
+          "completion_tokens": 22,
+          "total_tokens": 151,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 129
+        }
+      }
+    },
+    {
+      "text": "好的，两件合计 169.30 元，我明白了。不用看物流，也不退款，谢谢。",
+      "receipt": {
+        "request_id": "e3e539eb-d755-408e-b70c-c76622059997",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 270,
+          "completion_tokens": 24,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 142
+        }
+      }
+    },
+    {
+      "text": "DONE",
+      "receipt": {
+        "request_id": "4879c6b2-19d6-4810-944a-a1b31da00a27",
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 344,
+          "completion_tokens": 2,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 216
+        }
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    },
+    {
+      "operations": [],
+      "previews": [],
+      "tickets": [],
+      "refund_cases": [],
+      "funds": [],
+      "memory": []
+    }
+  ],
+  "stop": "buyer_done",
+  "orders": [
+    "E-940120",
+    "E-940121",
+    "E-940122"
+  ],
+  "cid": "2fa2c584-83d2-4d05-8b02-8410c8fadc97",
+  "final": {
+    "operations": [],
+    "previews": [],
+    "tickets": [],
+    "refund_cases": [],
+    "funds": [],
+    "memory": []
+  }
+}

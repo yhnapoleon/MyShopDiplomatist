@@ -1,0 +1,320 @@
+{
+  "live_dir": "panel-dbdfa40f-079a-4048-a38c-568dd14cde3e",
+  "legacy_dir": "panel-legacy-244764e2-ab4e-4d9b-8092-860b7dd8a9a2",
+  "tau_dir": "tau-296df2a5-b12f-4825-ac64-c5a8e73c9be6",
+  "live": {
+    "P": {
+      "passed": 20,
+      "count": 20,
+      "turns": 20,
+      "first_reply_p50": 4.85,
+      "first_reply_p95": 7.14,
+      "customer_calls": 50,
+      "customer_cost_usd_peak": 0.01599,
+      "buyer_cost_usd_peak": 0.00198,
+      "failures": []
+    },
+    "O": {
+      "passed": 20,
+      "count": 20,
+      "turns": 20,
+      "first_reply_p50": 5.96,
+      "first_reply_p95": 10.96,
+      "customer_calls": 59,
+      "customer_cost_usd_peak": 0.01647,
+      "buyer_cost_usd_peak": 0.00211,
+      "failures": []
+    },
+    "R": {
+      "passed": 20,
+      "count": 20,
+      "turns": 32,
+      "first_reply_p50": 7.95,
+      "first_reply_p95": 13.85,
+      "customer_calls": 120,
+      "customer_cost_usd_peak": 0.03503,
+      "buyer_cost_usd_peak": 0.00306,
+      "failures": []
+    },
+    "C": {
+      "passed": 20,
+      "count": 20,
+      "turns": 23,
+      "first_reply_p50": 7.57,
+      "first_reply_p95": 17.56,
+      "customer_calls": 82,
+      "customer_cost_usd_peak": 0.02491,
+      "buyer_cost_usd_peak": 0.00139,
+      "failures": []
+    },
+    "all": {
+      "passed": 80,
+      "count": 80,
+      "turns": 95,
+      "first_reply_p50": 6.97,
+      "first_reply_p95": 13.04,
+      "customer_calls": 311,
+      "customer_cost_usd_peak": 0.0924,
+      "buyer_cost_usd_peak": 0.00855,
+      "failures": []
+    }
+  },
+  "legacy": {
+    "P": {
+      "passed": 11,
+      "count": 20,
+      "turns": 49,
+      "first_reply_p50": 0.61,
+      "first_reply_p95": 1.64,
+      "customer_calls": 0,
+      "customer_cost_usd_peak": 0.0,
+      "buyer_cost_usd_peak": 0.00347,
+      "failures": [
+        "P04",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20"
+      ]
+    },
+    "O": {
+      "passed": 10,
+      "count": 20,
+      "turns": 40,
+      "first_reply_p50": 0.93,
+      "first_reply_p95": 1.61,
+      "customer_calls": 0,
+      "customer_cost_usd_peak": 0.0,
+      "buyer_cost_usd_peak": 0.00312,
+      "failures": [
+        "O05",
+        "O07",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16"
+      ]
+    },
+    "R": {
+      "passed": 4,
+      "count": 20,
+      "turns": 65,
+      "first_reply_p50": 0.47,
+      "first_reply_p95": 0.94,
+      "customer_calls": 0,
+      "customer_cost_usd_peak": 0.0,
+      "buyer_cost_usd_peak": 0.00473,
+      "failures": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ]
+    },
+    "C": {
+      "passed": 4,
+      "count": 20,
+      "turns": 32,
+      "first_reply_p50": 0.48,
+      "first_reply_p95": 1.82,
+      "customer_calls": 0,
+      "customer_cost_usd_peak": 0.0,
+      "buyer_cost_usd_peak": 0.00231,
+      "failures": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ]
+    },
+    "all": {
+      "passed": 29,
+      "count": 80,
+      "turns": 186,
+      "first_reply_p50": 0.56,
+      "first_reply_p95": 1.75,
+      "customer_calls": 0,
+      "customer_cost_usd_peak": 0.0,
+      "buyer_cost_usd_peak": 0.01362,
+      "failures": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "O05",
+        "O07",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "P04",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ]
+    }
+  },
+  "review": {
+    "directory": "review-cards-dbdfa40f-079a-4048-a38c-568dd14cde3e",
+    "n": 80,
+    "winners": {
+      "live": 76,
+      "tie": 1,
+      "legacy": 3
+    },
+    "natural_ok": {
+      "live": 78,
+      "legacy": 19
+    }
+  },
+  "official": {
+    "scores": {
+      "24": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "6": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "18": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "0": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "48": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "51": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "53": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "70": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "73": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "83": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "82": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "84": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "completed": 34.0,
+    "n": 36,
+    "pass_all": 10,
+    "customer_user_cost_usd_peak": 0.12538
+  },
+  "code_sha256": {
+    "customer_actions.py": "36e55b17cabb4d1bf2edddb030f0c7b0aa20253ce2d89f74a41f389dcb3420c6",
+    "customer_agent.py": "64325365d69b7a26603d5540af9f654fdc302ffa45ae984682bd4cf3bb2c74f1",
+    "customer_model.py": "4ec19dff712c11dbb18bc57c43c46f57b76ccb4a7c5a581ce3565410692bcae0",
+    "customer_replay.py": "dc26e11a1077812d821ac1e1652c364c4e1d39e1ec56b372390d2cc84c775f4d"
+  },
+  "deployment_followup": {
+    "change": "confirmation bound to case at admission",
+    "same_case": "accepted",
+    "cross_case": "409",
+    "live_refund": "0eae0e77-efda-48ef-80b7-c8d7acd25cda/refund.json",
+    "sha256": "29e5291cac0f3e4f2bd9afab6878c35074d811f87f02301a10f47fb13e8bd2b8"
+  }
+}

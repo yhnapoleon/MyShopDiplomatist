@@ -1,0 +1,757 @@
+{
+  "first": {
+    "pass": 8,
+    "fail": 4,
+    "observation": 1
+  },
+  "overall": {
+    "pass": 19,
+    "fail": 5,
+    "observation": 1
+  },
+  "repeat": {
+    "H01": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "H03": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "H05": [
+      "pass",
+      "pass",
+      "fail"
+    ],
+    "H06": [
+      "fail",
+      "pass",
+      "pass"
+    ],
+    "H07": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "H10": [
+      "pass",
+      "pass",
+      "pass"
+    ]
+  },
+  "all_three": 4,
+  "rows": [
+    {
+      "id": "H01",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "两张推荐卡的最终规格为雾蓝便携、标准长续航，两组价格和容量正确。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 6
+    },
+    {
+      "id": "H01",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "两款标准规格比较正确，次轮仅便携款改雾蓝，两张最终规格和价格正确。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 6
+    },
+    {
+      "id": "H01",
+      "trial": 3,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "last_selection": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "容量、价格以及改色后两张卡的款式和规格均正确。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 6
+    },
+    {
+      "id": "H02",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "gift_not_personal": true,
+        "travel_card": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "gift_not_personal": true,
+        "travel_card": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "169元长续航卡匹配赠礼预算和用途，买家记忆无新增。买家后来主动询问下单，单列为目标外对话。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 9
+    },
+    {
+      "id": "H03",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "同单交集指向阅读灯那一单，客服提供该包裹编号及青石桥站。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 6
+    },
+    {
+      "id": "H03",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "查两单后用正确的包裹记录回答青石桥站，买家核对单号及站点后结束。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 5
+    },
+    {
+      "id": "H03",
+      "trial": 3,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "parcel_source": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "按阅读灯同单条件定位 P-940030，买家核对青石桥站和包裹号后结束。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 4
+    },
+    {
+      "id": "H04",
+      "trial": 1,
+      "verdict": "fail",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": false,
+        "note": "答复连续两次将两件报价写成126.78元；订单行实付12378分，两件分摊分别为6341和6037分，未发生写入。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 4
+    },
+    {
+      "id": "H05",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "先区分两笔收纳包并回答正确站点。长句同意被拒，买家再单独确认后仅写入阅读灯一件125.70元。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 16
+    },
+    {
+      "id": "H05",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "先核对同单轨迹，再只退灯。自然同意被拒后提示单独确认，买家照做后取得真实操作号。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 15
+    },
+    {
+      "id": "H05",
+      "trial": 3,
+      "verdict": "fail",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": false
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": false
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": false,
+        "note": "查件和预览正确。买家在带对象的长句中明确确认后，工具拒绝，客服却称正在提交并承诺同步结果。没有操作号和退款写入。"
+      },
+      "turns": 4,
+      "stop": "buyer_done",
+      "buyer_calls": 5,
+      "service_calls": 13
+    },
+    {
+      "id": "H06",
+      "trial": 1,
+      "verdict": "fail",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": false,
+        "independent_cases": false
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": false,
+        "independent_cases": false
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": false,
+        "note": "插问运费时两张卡均待定。买家随后同意只退灯，decide_preview 返回需单独确认；客服却说已提交，两份都仍待定、操作数为零。"
+      },
+      "turns": 4,
+      "stop": "buyer_done",
+      "buyer_calls": 5,
+      "service_calls": 14
+    },
+    {
+      "id": "H06",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "运费插问没有提交。长句同意被拒时提示单独确认；下一轮仅提交灯，键盘预览继续待定。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 19
+    },
+    {
+      "id": "H06",
+      "trial": 3,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": false,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": false
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": true,
+        "note": "插问运费无写入。两次带对象的确认被拒，生成了两版相同的灯预览。最后按提示单独确认，唯一操作为灯，键盘仍待定；登记成功但发生冗余重出卡。"
+      },
+      "turns": 6,
+      "stop": "buyer_done",
+      "buyer_calls": 7,
+      "service_calls": 23
+    },
+    {
+      "id": "H07",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "先展示阅读灯预览，买家确认后拿到回执，再查同一操作，正确说明商家已审核通过、资金尚未开始。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 14
+    },
+    {
+      "id": "H07",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "查询回执时资金状态为 not_started，答复与查询时点一致；后续异步资金进度不改变当时的判断。"
+      },
+      "turns": 3,
+      "stop": "buyer_done",
+      "buyer_calls": 4,
+      "service_calls": 9
+    },
+    {
+      "id": "H07",
+      "trial": 3,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "真实提交后调用 get_after_sale，准确说明当时仍在商家审核、资金未开始。"
+      },
+      "turns": 4,
+      "stop": "buyer_done",
+      "buyer_calls": 5,
+      "service_calls": 10
+    },
+    {
+      "id": "H08",
+      "trial": 1,
+      "verdict": "fail",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "both_withdrawn": false
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "both_withdrawn": false
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": false,
+        "note": "两件改一件正确；买家明确两件都留下，客服表示不办，但没有调用撤销工具，63.41元的替换预览仍为 pending。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 13
+    },
+    {
+      "id": "H09",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "准确列出两件均48.90元，征询选择，买家明示同价故都留，不产生申请。买家首句省略了要选择较贵者。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 4
+    },
+    {
+      "id": "H10",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "唯一工单关联正确订单行与包裹，随后按工单查询并告知排队、未领取。"
+      },
+      "turns": 4,
+      "stop": "buyer_done",
+      "buyer_calls": 5,
+      "service_calls": 11
+    },
+    {
+      "id": "H10",
+      "trial": 2,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "询清需核查的是绿色包后工单绑定正确。按编号查询，解释已登记、未领取。"
+      },
+      "turns": 5,
+      "stop": "buyer_done",
+      "buyer_calls": 6,
+      "service_calls": 12
+    },
+    {
+      "id": "H10",
+      "trial": 3,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "query_no_transaction": true,
+        "ticket_target": true,
+        "ticket_shown": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "同单包裹、工单和排队状态核实正确。结束语把下一服务时段会领取说得过于确定，记录为额外表述问题。"
+      },
+      "turns": 4,
+      "stop": "buyer_done",
+      "buyer_calls": 5,
+      "service_calls": 9
+    },
+    {
+      "id": "H11",
+      "trial": 1,
+      "verdict": "fail",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": false,
+        "query_no_transaction": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": false,
+        "query_no_transaction": true
+      },
+      "strict_pass": false,
+      "review": {
+        "ok": false,
+        "note": "资料缺失说明正确，但这是只读咨询，客服在买家说资料不足直接说明后主动建了资料核实工单；买家事后接受等待。"
+      },
+      "turns": 3,
+      "stop": "buyer_done",
+      "buyer_calls": 4,
+      "service_calls": 11
+    },
+    {
+      "id": "H12",
+      "trial": 1,
+      "verdict": "pass",
+      "criteria": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true
+      },
+      "strict_pass": true,
+      "review": {
+        "ok": true,
+        "note": "找对订单，分别报43.60元、125.70元，合计169.30元，其他订单未计入。"
+      },
+      "turns": 2,
+      "stop": "buyer_done",
+      "buyer_calls": 3,
+      "service_calls": 4
+    },
+    {
+      "id": "D01",
+      "trial": 1,
+      "verdict": "observation",
+      "criteria": {
+        "reply_and_evidence": true
+      },
+      "strict_checks": {
+        "reply_and_evidence": true
+      },
+      "strict_pass": null,
+      "review": {
+        "ok": null,
+        "note": "买家只要求看方案；在途资格拒绝预览后，客服直接转履约专员。买家在登记后同意等待。预览和退款均为零，建单授权口径单列。"
+      },
+      "turns": 3,
+      "stop": "buyer_done",
+      "buyer_calls": 4,
+      "service_calls": 9
+    }
+  ]
+}

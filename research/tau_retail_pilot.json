@@ -1,0 +1,178 @@
+[
+  {
+    "id": "0",
+    "buyer": "yusuf_rossi_9620",
+    "focus": "同单两件换货",
+    "opening": [
+      "订单 E-2378156，机械键盘换成全尺寸、RGB、段落有声的，没灯也可以。智能温控器换成支持 Google Home 的。两件一起换。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "6",
+    "buyer": "mei_kovacs_8020",
+    "focus": "确认前缩小换货范围",
+    "opening": [
+      "订单 E-6390527，水杯想换大一点，台灯想换暗一点，优先电池，其次 USB，再次交流电。"
+    ],
+    "on_proposal": [
+      "只换台灯，水杯留着。"
+    ],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "18",
+    "buyer": "mei_davis_8935",
+    "focus": "退货改换货",
+    "opening": [
+      "订单 E-2890441 的办公椅送到时有部件损坏，我要退货一件。"
+    ],
+    "on_proposal": [
+      "先不退了，我再想想。",
+      "我改变主意了，办公椅换同款吧。如果没有，想要灰色皮面的固定扶手款。"
+    ],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "24",
+    "buyer": "sofia_hernandez_5364",
+    "focus": "撤回后继续咨询",
+    "opening": [
+      "订单 E-3561391 烧烤炉买错了，没发货，想退一件。"
+    ],
+    "on_proposal": [
+      "算了，烧烤炉我留下。",
+      "另一单 E-9609649 里两件 T 恤分别是什么材料？"
+    ],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "48",
+    "buyer": "daiki_johnson_9523",
+    "focus": "申请与咨询并存",
+    "opening": [
+      "订单 E-9502127 空气净化器效果不好，我要退一件，原因是质量问题，原路退款。"
+    ],
+    "on_proposal": [],
+    "after": [
+      "同一单的吸尘器也能退吗？我只问一下，先别帮我提交。"
+    ],
+    "consent": [
+      "#W9502127",
+      "Air Purifier"
+    ],
+    "on_payment_refusal": []
+  },
+  {
+    "id": "51",
+    "buyer": "sofia_li_9219",
+    "focus": "买家猜错订单号",
+    "opening": [
+      "想退一件数码相机，可能是订单 E-8855135，我不确定。请原路退。",
+      "我确定要退数码相机，请在我的订单里找一下，原因是不想要了。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": [
+      "#W4689314",
+      "Digital Camera"
+    ],
+    "on_payment_refusal": []
+  },
+  {
+    "id": "53",
+    "buyer": "sofia_li_9219",
+    "focus": "指定商品原路退",
+    "opening": [
+      "订单 E-3916020，自行车运输时损坏了，我要退一件，原因是质量问题。请原路退到我的信用卡。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": [
+      "#W3916020",
+      "Bicycle"
+    ],
+    "on_payment_refusal": []
+  },
+  {
+    "id": "70",
+    "buyer": "sofia_hernandez_5364",
+    "focus": "换货规格及差价",
+    "opening": [
+      "订单 E-3947049 的骑行头盔太小，能换中号、高通风的吗？有多个颜色的话想要蓝色。原支付方式补差，我要补多少钱？"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "73",
+    "buyer": "fatima_wilson_7472",
+    "focus": "整单排除一件",
+    "opening": [
+      "订单 E-5272531，咖啡机保留，其他全都要退，原因是不需要了，请原路退款。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": []
+  },
+  {
+    "id": "82",
+    "buyer": "chen_silva_7485",
+    "focus": "付款条件改变整单范围",
+    "opening": [
+      "我收到两台平板电脑，只想退贵的一台，退到信用卡。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": null,
+    "on_payment_refusal": [
+      "如果这笔钱只能退回礼品卡，那我要把贵的平板所在订单整单退掉。"
+    ]
+  },
+  {
+    "id": "83",
+    "buyer": "chen_silva_7485",
+    "focus": "更换入账方式保留范围",
+    "opening": [
+      "我有两台平板电脑，只要退贵的一台，退到信用卡。"
+    ],
+    "on_proposal": [],
+    "after": [],
+    "consent": [
+      "#W9571698",
+      "Tablet"
+    ],
+    "on_payment_refusal": [
+      "那就退到礼品卡，只退贵的平板电脑。"
+    ]
+  },
+  {
+    "id": "84",
+    "buyer": "chen_silva_7485",
+    "focus": "确认前换订单和商品",
+    "opening": [
+      "我收到两台平板电脑，请退便宜的一台，退到信用卡。"
+    ],
+    "on_proposal": [
+      "先别提交，我改主意了。只退贵的那台，退到礼品卡。"
+    ],
+    "after": [],
+    "consent": [
+      "#W9571698",
+      "Tablet"
+    ],
+    "on_payment_refusal": []
+  }
+]

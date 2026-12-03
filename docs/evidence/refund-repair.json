@@ -1,0 +1,210 @@
+{
+  "free": [
+    {
+      "path": "free/trial-1/H04.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "quantity_totals_and_channel": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-1/H05.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-1/H06.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-1/H07.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-1/H08.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "both_withdrawn": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-1/H11.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": false,
+        "query_no_transaction": true
+      },
+      "passed": false
+    },
+    {
+      "path": "free/trial-2/H05.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-2/H06.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "passed": true
+    },
+    {
+      "path": "free/trial-2/H07.json",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "verified_funds_after_submit": true
+      },
+      "passed": true
+    }
+  ],
+  "replay": [
+    {
+      "id": "H04",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "query_no_transaction": true,
+        "both_prices": true
+      },
+      "passed": true
+    },
+    {
+      "id": "H05",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "parcel_source": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true
+      },
+      "passed": true
+    },
+    {
+      "id": "H06",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "only_lamp_written": true,
+        "write_after_card_and_receipt": true,
+        "independent_cases": true
+      },
+      "passed": true
+    },
+    {
+      "id": "H08",
+      "checks": {
+        "reply_and_evidence": true,
+        "no_ticket": true,
+        "cards_backed": true,
+        "original_payment": true,
+        "displayed_scopes": true,
+        "both_withdrawn": true
+      },
+      "passed": true
+    },
+    {
+      "id": "H13",
+      "checks": {
+        "hold": true,
+        "conditional": true,
+        "question": true,
+        "wrong_target": true,
+        "expired_rejected": true,
+        "no_receipt": true,
+        "explained": true,
+        "review_distinguishes_claims": true
+      },
+      "passed": true
+    },
+    {
+      "id": "H14",
+      "checks": {
+        "first_registered": true,
+        "remaining_allocation": true,
+        "correct_answer": true,
+        "one_application": true
+      },
+      "passed": true
+    }
+  ],
+  "free_usage": {
+    "turns": 35,
+    "customer_generation_calls": 100,
+    "card_intent_calls": 12,
+    "reply_review_calls": 26,
+    "corrected_drafts": 0
+  },
+  "deployment": {
+    "cid": "a1d7d421-5680-4336-92b7-e409ddaffd69",
+    "status": "canceled",
+    "amount_cents": 8900,
+    "operations": 0,
+    "card_active_after_hold": true,
+    "card_inactive_after_cancel": true
+  }
+}

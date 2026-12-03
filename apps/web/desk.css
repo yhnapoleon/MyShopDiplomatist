@@ -1,0 +1,14 @@
+.ticket-desk article {display:block;overflow:auto;padding:24px 30px;}
+.ticket-desk header {padding:0 0 12px;}
+.desk-row {display:block;width:100%;text-align:left;margin:6px 0;}
+.desk-row.selected {border-color:#2b6752;background:#dfede3;}
+.ticket-desk dd {margin:0 0 10px;overflow-wrap:anywhere;}
+.ticket-desk dt {font-size:.82rem;color:#53695c;}
+.ticket-desk textarea {display:block;width:100%;min-height:78px;font:inherit;}
+.ticket-desk section button {margin:4px;}
+.ticket-lookup form {display:flex;gap:4px;}
+.ticket-lookup input {min-width:0;width:100%;}
+@media (max-width:700px) {
+ .ticket-desk {display:block;height:auto;}
+ .ticket-desk aside,.ticket-desk article {position:static;width:100%;padding:16px;height:auto;overflow:visible;}
+}

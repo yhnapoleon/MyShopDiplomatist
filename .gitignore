@@ -1,0 +1,9 @@
+.local/
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+.ruff_cache/
+test-results/
