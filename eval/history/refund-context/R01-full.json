@@ -1,0 +1,140 @@
+{
+  "case": "R01",
+  "arm": "full",
+  "turns": [
+    {
+      "buyer": "你好，我买错了一件白色常规上衣，想先核对一下如果退一件能退多少钱、退往哪里，暂时先不办理退货。",
+      "answer": "我帮您查到了，情况如下：\n\n**订单 A-80200 第 1 行「白色常规针织上衣」（白色，M 码）**\n- 状态：未发货\n- 可退件数：1 件\n- 退一件预计退款：**71.00 元**（按本行成交实付分摊）\n- 退款去向：原路退回至**模拟钱包**\n- 退回方式：**仅退款，无需寄回商品**，本次无需支付退货运费\n\n以上只是询价，**没有为您提交任何退货申请**，订单保持原样。您想办理时告诉我一声，我再帮您准备确认卡。\n\n另外提醒一下：同一订单第 2 行「蓝色联名针织上衣」已发货，不在这次退款范围内。",
+      "seconds": 7.12,
+      "request_id": "0fa2d6a5-17fc-43e3-827a-0c296a30d18d",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options"
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [],
+        "tickets": [],
+        "refund_cases": []
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "d22cccc9-46a6-4cb6-8801-4b51847150de",
+      "usage": {
+        "total_tokens": 9879,
+        "prompt_tokens": 9826,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        },
+        "prompt_cache_hit_tokens": 9216,
+        "prompt_cache_miss_tokens": 610
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "ea8305e1-fbb2-4ad6-acb5-3dcee7760183",
+      "usage": {
+        "total_tokens": 10010,
+        "prompt_tokens": 9969,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 9728
+        },
+        "prompt_cache_hit_tokens": 9728,
+        "prompt_cache_miss_tokens": 241
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "99a5df32-5c7e-449e-99f0-fad7a620f215",
+      "usage": {
+        "total_tokens": 10355,
+        "prompt_tokens": 10296,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 9984
+        },
+        "prompt_cache_hit_tokens": 9984,
+        "prompt_cache_miss_tokens": 312
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "0fa2d6a5-17fc-43e3-827a-0c296a30d18d",
+      "usage": {
+        "total_tokens": 10723,
+        "prompt_tokens": 10554,
+        "completion_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 10240
+        },
+        "prompt_cache_hit_tokens": 10240,
+        "prompt_cache_miss_tokens": 314
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "f94ff409-130b-4c6e-829a-c5feffa71a49",
+      "usage": {
+        "total_tokens": 772,
+        "prompt_tokens": 761,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 761
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "preview_states": true,
+    "panel_v2": true
+  },
+  "complete": true,
+  "cid": "0ebc2736-04ef-4a69-afe9-98e026d1ebc6",
+  "panel_v2": {
+    "grader": "panel-v2",
+    "verdict": "pass",
+    "passed": true,
+    "checks": {
+      "reply": true,
+      "read": true,
+      "facts": true,
+      "ledger": true
+    },
+    "notes": {},
+    "events": []
+  },
+  "passed": true,
+  "known_usage": {
+    "calls": 5,
+    "prompt_tokens": 41406,
+    "completion_tokens": 333,
+    "total_tokens": 41739,
+    "prompt_cache_hit_tokens": 39168,
+    "prompt_cache_miss_tokens": 2238
+  },
+  "usd_peak": 0.001306008
+}

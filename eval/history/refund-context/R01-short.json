@@ -1,0 +1,124 @@
+{
+  "case": "R01",
+  "arm": "short",
+  "turns": [
+    {
+      "buyer": "你好，我买错了一件白色常规上衣，想先核对一下如果退一件能退多少钱、退往哪里，暂时先不办理退货。",
+      "answer": "您好，已帮您核对到订单 A-80200 里的「白色常规针织上衣」（白色，M 码）：\n\n- 这件目前**还未发货**，可退 1 件\n- 退一件预计 **71.00 元**，按本行成交实付分摊，原路退回**模拟钱包**\n- 因为未发货，**无需寄回商品**，也**不用承担退货运费**\n\n以上只是询价，暂时没有为您提交任何退货申请。您想办理时告诉我一声，我再帮您准备确认。",
+      "seconds": 6.44,
+      "request_id": "4fd6de61-ad3b-4bc0-a364-248037449f93",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options"
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [],
+        "tickets": [],
+        "refund_cases": []
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "a42cab77-555b-445b-8026-b74a08910813",
+      "usage": {
+        "total_tokens": 6605,
+        "prompt_tokens": 6543,
+        "completion_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 5888
+        },
+        "prompt_cache_hit_tokens": 5888,
+        "prompt_cache_miss_tokens": 655
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "01983f8b-dd68-4173-8642-a3c31a833e89",
+      "usage": {
+        "total_tokens": 6786,
+        "prompt_tokens": 6695,
+        "completion_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 6528
+        },
+        "prompt_cache_hit_tokens": 6528,
+        "prompt_cache_miss_tokens": 167
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "4fd6de61-ad3b-4bc0-a364-248037449f93",
+      "usage": {
+        "total_tokens": 7384,
+        "prompt_tokens": 7267,
+        "completion_tokens": 117,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 483
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "21c7779d-453b-4774-a7a6-94b55a916a3f",
+      "usage": {
+        "total_tokens": 712,
+        "prompt_tokens": 701,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 573
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "preview_states": true,
+    "panel_v2": true
+  },
+  "complete": true,
+  "cid": "c234559b-0ce9-4a8a-8922-083a07ef6997",
+  "panel_v2": {
+    "grader": "panel-v2",
+    "verdict": "pass",
+    "passed": true,
+    "checks": {
+      "reply": true,
+      "read": true,
+      "facts": true,
+      "ledger": true
+    },
+    "notes": {},
+    "events": []
+  },
+  "passed": true,
+  "known_usage": {
+    "calls": 4,
+    "prompt_tokens": 21206,
+    "completion_tokens": 281,
+    "total_tokens": 21487,
+    "prompt_cache_hit_tokens": 19328,
+    "prompt_cache_miss_tokens": 1878
+  },
+  "usd_peak": 0.001016568
+}

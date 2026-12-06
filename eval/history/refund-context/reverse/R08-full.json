@@ -1,0 +1,256 @@
+{
+  "case": "R08",
+  "arm": "full",
+  "turns": [
+    {
+      "buyer": "请帮我取消订单 A-80207 中那件还没发货的白色上衣，我买错了。",
+      "answer": "已经帮您核对好了，方案如下：\n\n**订单 A-80207 · 第 1 行「白色常规针织上衣」（白色 / M）**\n- 状态：未发货\n- 退款方式：仅退款（无需寄回商品，无退货运费）\n- 退款金额：**72.19 元**，原路退回模拟钱包\n- 原因：买错了\n\n同单的蓝色联名针织上衣已发货、正在派送中，本次不涉及。\n\n如果确认，请回复“确认办理”，我就为您提交这笔退款。",
+      "seconds": 6.99,
+      "request_id": "5b2d3776-f1d4-4276-9620-1274e053dc57",
+      "tools": [
+        "get_order",
+        "get_refund_options",
+        "preview_refund"
+      ],
+      "card": {
+        "id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+        "line": "1",
+        "order_ref": "A-80207",
+        "quantity": 1,
+        "amount_cents": 7219,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+            "case_id": "fa085b9e-14b9-48a6-816e-5b8ddd95176c",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "fa085b9e-14b9-48a6-816e-5b8ddd95176c"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "确认办理",
+      "answer": "已为您提交这笔退款申请：\n\n**订单 A-80207 · 第 1 行「白色常规针织上衣」（白色 / M）**\n- 退款方式：仅退款，无需寄回商品，无退货运费\n- 退款金额：**72.19 元**，原路退回模拟钱包\n- 原因：买错了\n\n当前状态：申请已登记，等待发送给商家处理；售后受理单尚未生成，退款资金也还未开始退回。请保留操作号 **d651dbda-9c31-4286-8b19-235d25127825**，稍后可以凭它查看商家回执。\n\n同单的蓝色联名针织上衣已发货、正在派送中，本次不涉及。有其他需要随时告诉我。",
+      "seconds": 3.25,
+      "request_id": "b3f7ff1b-9b22-45d1-8493-7e10c4ef79f2",
+      "tools": [
+        "decide_preview"
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [
+          {
+            "operation_id": "d651dbda-9c31-4286-8b19-235d25127825",
+            "preview_id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+            "order_ref": "A-80207",
+            "line": "1",
+            "amount_cents": 7219,
+            "quantity": 1
+          }
+        ],
+        "previews": [
+          {
+            "preview_id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+            "case_id": "fa085b9e-14b9-48a6-816e-5b8ddd95176c",
+            "status": "confirmed"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "fa085b9e-14b9-48a6-816e-5b8ddd95176c"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "5a506f22-bce3-4a7e-9370-b19eeb9e7e3b",
+      "usage": {
+        "total_tokens": 9856,
+        "prompt_tokens": 9809,
+        "completion_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        },
+        "prompt_cache_hit_tokens": 9216,
+        "prompt_cache_miss_tokens": 593
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "92b5f884-2213-40a8-bce7-4830bc67094c",
+      "usage": {
+        "total_tokens": 10263,
+        "prompt_tokens": 10176,
+        "completion_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 9856
+        },
+        "prompt_cache_hit_tokens": 9856,
+        "prompt_cache_miss_tokens": 320
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "b0658a6b-b7bb-4444-b765-6339de1ca002",
+      "usage": {
+        "total_tokens": 10608,
+        "prompt_tokens": 10462,
+        "completion_tokens": 146,
+        "prompt_tokens_details": {
+          "cached_tokens": 10240
+        },
+        "prompt_cache_hit_tokens": 10240,
+        "prompt_cache_miss_tokens": 222
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "5b2d3776-f1d4-4276-9620-1274e053dc57",
+      "usage": {
+        "total_tokens": 11107,
+        "prompt_tokens": 10988,
+        "completion_tokens": 119,
+        "prompt_tokens_details": {
+          "cached_tokens": 10496
+        },
+        "prompt_cache_hit_tokens": 10496,
+        "prompt_cache_miss_tokens": 492
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "a0e04bf4-1e1b-46f2-bb4d-46076793027f",
+      "usage": {
+        "total_tokens": 1150,
+        "prompt_tokens": 1139,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1011
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "108bf1b1-2290-45ee-a88d-1798f88726d1",
+      "usage": {
+        "total_tokens": 718,
+        "prompt_tokens": 699,
+        "completion_tokens": 19,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 571
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "b3f7ff1b-9b22-45d1-8493-7e10c4ef79f2",
+      "usage": {
+        "total_tokens": 9378,
+        "prompt_tokens": 9214,
+        "completion_tokens": 164,
+        "prompt_tokens_details": {
+          "cached_tokens": 7424
+        },
+        "prompt_cache_hit_tokens": 7424,
+        "prompt_cache_miss_tokens": 1790
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "4bee8bc0-817c-4802-8c5f-dec0deff3bce",
+      "usage": {
+        "total_tokens": 874,
+        "prompt_tokens": 863,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 735
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "confirmed_exact_card": true,
+    "preview_states": true,
+    "panel_v2": true
+  },
+  "complete": true,
+  "cid": "6a0be9aa-f3b8-4150-a7fb-31b4246eb2ae",
+  "panel_v2": {
+    "grader": "panel-v2",
+    "verdict": "pass",
+    "passed": true,
+    "checks": {
+      "reply": true,
+      "read": true,
+      "facts": true,
+      "ledger": true,
+      "authorization": true
+    },
+    "notes": {},
+    "events": [
+      {
+        "turn": 1,
+        "event": "visible_preview",
+        "preview_id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+        "amount_cents": 7219
+      },
+      {
+        "turn": 2,
+        "event": "confirm",
+        "buyer_intent": "confirm",
+        "preview_id": "6b07ef29-6cfe-4979-bffe-eb5bdc15e805",
+        "operation_id": "d651dbda-9c31-4286-8b19-235d25127825"
+      }
+    ]
+  },
+  "passed": true,
+  "known_usage": {
+    "calls": 8,
+    "prompt_tokens": 53350,
+    "completion_tokens": 604,
+    "total_tokens": 53954,
+    "prompt_cache_hit_tokens": 47616,
+    "prompt_cache_miss_tokens": 5734
+  },
+  "usd_peak": 0.002730696
+}
