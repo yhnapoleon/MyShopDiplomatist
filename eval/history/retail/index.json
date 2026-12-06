@@ -1,0 +1,20 @@
+{
+  "fixed12": {
+    "tasks": 12,
+    "runs": 36,
+    "succeeded": 34,
+    "all_passed": 10
+  },
+  "expansion10": {
+    "tasks": 10,
+    "runs": 10,
+    "succeeded": 9,
+    "all_passed": 9
+  },
+  "formal": {
+    "tasks": 40,
+    "runs": 120,
+    "succeeded": 106,
+    "all_passed": 29
+  }
+}

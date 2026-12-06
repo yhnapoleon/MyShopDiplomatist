@@ -1,0 +1,811 @@
+{
+  "task": {
+    "id": "33",
+    "user_scenario": {
+      "persona": null,
+      "instructions": {
+        "domain": "retail",
+        "reason_for_call": "You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just keep the order and forget about it, but change your default user profile address to the Seattle parent house shown in your order (you do not want to reveal it in chat).",
+        "known_info": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108.",
+        "unknown_info": "You do not remember your email address",
+        "task_instructions": "You are a funny guy but recently the work from home situation has made you a bit anxious."
+      }
+    },
+    "evaluation_criteria": {
+      "actions": [
+        {
+          "action_id": "33_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Noah",
+            "last_name": "Patel",
+            "zip": "10108"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "33_1",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_patel_6952"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "33_2",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6111398"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "33_3",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W7043598"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "33_4",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1845024"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "33_5",
+          "requestor": "assistant",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "noah_patel_6952",
+            "address1": "517 Lakeview Drive",
+            "address2": "Suite 183",
+            "city": "Seattle",
+            "country": "USA",
+            "state": "WA",
+            "zip": "98195"
+          },
+          "info": null,
+          "compare_args": null
+        }
+      ],
+      "env_assertions": null,
+      "communicate_info": [],
+      "nl_assertions": [],
+      "reward_basis": [
+        "DB"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "task": "33",
+      "id": "588531aa-ae69-4567-9c43-2957aeb47712",
+      "trial": 0,
+      "seed": 670487,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hey there! I’m in a bit of a pickle—my company just pulled a plot twist and wants me back in the office soon. I placed an order that had three home office items plus some hiking gear, and I’d love to cancel just the office stuff and keep the hiking goodies. Is partial cancellation possible? If so, I’d like the refund to go back to my original payment method, and I’d love to know the total I’d get back. If partial cancellation isn’t doable, no worries—I’ll keep the order as is, but I’d like my default profile address changed to the Seattle address that’s already on that order. I’d rather not read it out here. What do you need from me to get this rolling?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help! First, I need to authenticate you. Could you please provide your email address, or your first name, last name, and ZIP code?"
+        },
+        {
+          "role": "user",
+          "content": "Sure thing! I’m Noah Patel, ZIP 10108. I don’t have my email handy right now—sorry about that."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_iYObZ5GHQTK6XD9tMFCr1542",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "noah_patel_6952",
+          "id": "call_00_iYObZ5GHQTK6XD9tMFCr1542"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_g89Q1r7QxvuZhqWBLa0p8910",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_g89Q1r7QxvuZhqWBLa0p8910"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_cw7qBd97xcq1PizrtPCW2344",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_cw7qBd97xcq1PizrtPCW2344"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Noah — you're authenticated. I found your order **#W1845024** (status: pending), which contains:\n\n- Mechanical Keyboard — $235.13\n- Cycling Helmet — $197.33\n- Headphones — $346.97\n- Office Chair — $511.24\n- Hiking Boots — $236.57\n\nUnfortunately, **partial cancellation isn't possible** under our policy — an order can only be cancelled in full. So I can't cancel just the office items while keeping the hiking gear.\n\nSince that's the case, per your instructions I'll keep the order as is and instead update your **default profile address** to the Seattle address on this order:\n\n- 517 Lakeview Drive, Suite 183\n- Seattle, WA 98195\n- USA\n\nCan you confirm you'd like me to update your default address to this Seattle address? (yes/no)"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please update my default profile address to the Seattle address on that order. Thanks for checking on the partial cancellation—appreciate the clarity."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_kS5T2Rnp9MOZdpAxR60i6039",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "state": "WA",
+                "country": "USA",
+                "zip": "98195"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_kS5T2Rnp9MOZdpAxR60i6039"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! Your default profile address has been updated to:\n\n- 517 Lakeview Drive, Suite 183\n- Seattle, WA 98195\n- USA\n\nYour order **#W1845024** remains unchanged. Is there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "Perfect, thanks! That’s all I needed. Appreciate the help—now I’ll go mentally prepare for office coffee and fluorescent lights. ###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "33_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W6111398"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W7043598"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_5",
+              "requestor": "assistant",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "country": "USA",
+                "state": "WA",
+                "zip": "98195"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    },
+    {
+      "task": "33",
+      "id": "ebd096fb-9f7a-41ca-8e90-87ee48c6d812",
+      "trial": 1,
+      "seed": 116739,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hey there! I’m hoping you can help me untangle a recent order. I had a work-from-home curveball and picked up a few home office items plus some hiking gear so I could camp out at my parents’ place in Seattle and get some outdoors time. Now my company just pulled a plot twist and wants us back in the office soon.\n\nIf it’s possible to cancel just the office items and keep the hiking stuff, I’d love to do that. I’m blanking on exactly which items were the office ones, so I might need your help identifying them. I’d also like to know the total I’d get back and have the refund go to my original payment method.\n\nIf partial cancellation isn’t doable, no worries—I’ll keep the order as is. In that case, could you update my default profile address to the Seattle address that’s already on that order? I’d rather not type it out here.\n\nWhat info do you need from me to get started?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help you sort this out! To get started, I need to authenticate your identity first.\n\nCould you please provide me with your **email address**? (Or, if you'd prefer, your **first name, last name, and ZIP code**.)"
+        },
+        {
+          "role": "user",
+          "content": "I’m totally blanking on the email—classic. Can we go the name + ZIP route?\n\nI’m Noah Patel, ZIP 10108. Let me know if you need anything else to verify me."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_Z7nomVYzid95h4ftZQRR8166",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "noah_patel_6952",
+          "id": "call_00_Z7nomVYzid95h4ftZQRR8166"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_LGquW6n8KpZzOGkMFy3a5236",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_LGquW6n8KpZzOGkMFy3a5236"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_sFtmLexx8RNgn4fVyOqo2372",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_sFtmLexx8RNgn4fVyOqo2372"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Noah — you're verified! I found your order **#W1845024**, which is currently **pending** and ships to the Seattle address (517 Lakeview Drive, Suite 183, Seattle, WA 98195).\n\nHere are the items on that order:\n\n| Item | Price |\n|------|-------|\n| Mechanical Keyboard | $235.13 |\n| Cycling Helmet | $197.33 |\n| Headphones | $346.97 |\n| Office Chair | $511.24 |\n| Hiking Boots | $236.57 |\n\nNow, an important note on your request: **I can only cancel an entire pending order — not individual items within it.** There's no partial-cancellation option. So I can't cancel just the office items while keeping the hiking gear.\n\nSince partial cancellation isn't doable, per your instructions I'll instead **update your default profile address to the Seattle address on this order** (517 Lakeview Drive, Suite 183, Seattle, WA 98195).\n\nBefore I do that, just to confirm: **Would you like me to update your default address to that Seattle address?** (yes/no)"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please update my default profile address to the Seattle address on that order. Thanks for the heads-up on the no-partial-cancel rule—I’ll keep the order as is.\n\nLet me know once the address is updated, and if you need anything else from me to finish that."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_6ULVt50qNpnFlDoAN4Ac0259",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "state": "WA",
+                "country": "USA",
+                "zip": "98195"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_6ULVt50qNpnFlDoAN4Ac0259"
+        },
+        {
+          "role": "assistant",
+          "content": "All set, Noah! ✅ Your default profile address has been updated to:\n\n**517 Lakeview Drive, Suite 183, Seattle, WA 98195**\n\nAnd your order **#W1845024** remains unchanged, as you requested. Is there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "Perfect—thanks for taking care of that. That’s all I needed today. Appreciate the help!\n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "33_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W6111398"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W7043598"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_5",
+              "requestor": "assistant",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "country": "USA",
+                "state": "WA",
+                "zip": "98195"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    },
+    {
+      "task": "33",
+      "id": "489338f3-505d-4894-af04-787ae0a35c90",
+      "trial": 2,
+      "seed": 26225,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hey there! I’m hoping you can help me untangle a recent order. I went on a bit of a shopping spree—three home office items plus some hiking gear—because I thought I’d be working from my parents’ place in Seattle. Plot twist: my company just announced we’re heading back to the office soon.\n\nIf it’s possible to cancel just the office items and keep the hiking stuff, I’d love to do that. I’m blanking on exactly which items were the office ones, so I might need a little help identifying them. I’d also like to know the total refund I’d get back, and have it go to my original payment method.\n\nIf partial cancellation isn’t doable, no worries—I’ll keep the order as is, but I’d like my default profile address changed to the Seattle address that’s already on that order (I’d rather not type it out here).\n\nWhat info do you need from me to get started?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help you sort this out! First, I need to authenticate your identity. Could you please provide me with your **email address**? \n\n(Alternatively, I can look you up by your **first name, last name, and ZIP code** if you don't remember your email.)"
+        },
+        {
+          "role": "user",
+          "content": "Ah, the email is lost somewhere in the black hole of my brain—WFH anxiety strikes again. Could you look me up by name and ZIP instead?\n\nName: Noah Patel\nZIP: 10108\n\nLet me know if you need anything else to verify me."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_J3aSuILvKNUWwmsyRidP4771",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "noah_patel_6952",
+          "id": "call_00_J3aSuILvKNUWwmsyRidP4771"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_RmFfKfB2oy5iMA09eyv69406",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_RmFfKfB2oy5iMA09eyv69406"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_H94nqZSp6Oo4HnkJE5lU7557",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_H94nqZSp6Oo4HnkJE5lU7557"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Noah — I've verified your identity. Let me look at your orders to find the one with the home office items and hiking gear.\n\nI found order **#W1845024** (status: **pending**), shipping to the Seattle address (517 Lakeview Drive, Suite 183, Seattle, WA 98195). It contains 5 items:\n\n| Item | Price |\n|------|-------|\n| Mechanical Keyboard | $235.13 |\n| Cycling Helmet | $197.33 |\n| Headphones | $346.97 |\n| Office Chair | $511.24 |\n| Hiking Boots | $236.57 |\n\nNow, here's an important point about your request: **our policy only allows cancelling an entire pending order — not individual items within it.** There's no partial cancellation option. So I can't cancel just the office items while keeping the hiking gear on this order.\n\nThat said, you mentioned a fallback: if partial cancellation isn't doable, you'd like your **default profile address changed to the Seattle address already on this order**. I can do that for you.\n\nBefore I proceed, a couple of things to confirm:\n\n1. **Which items did you consider the \"office\" ones?** Just so I understand — but note I can't partially cancel regardless.\n2. **Do you want me to update your default address** to: 517 Lakeview Drive, Suite 183, Seattle, WA 98195?\n\nWould you like me to go ahead with the address change?"
+        },
+        {
+          "role": "user",
+          "content": "Thanks for checking—and for the clear policy heads-up.\n\n1) The “office” ones in my head were the Mechanical Keyboard, Headphones, and Office Chair. The Cycling Helmet and Hiking Boots were the outdoor/hiking stuff. Since partial cancellation isn’t an option, I’ll keep the whole order as is.\n\n2) Yes, please update my default profile address to the Seattle address already on that order (517 Lakeview Drive, Suite 183, Seattle, WA 98195). I’d rather not retype it, so using the one on the order is perfect.\n\nCould you confirm once the default address is updated? And just to double-check, the order will remain pending and ship to that same Seattle address, right?"
+        },
+        {
+          "role": "assistant",
+          "content": "Got it. Here's what I'll do:\n\n**Update your default profile address to:**\n- 517 Lakeview Drive, Suite 183\n- Seattle, WA 98195\n- USA\n\nAnd to answer your question: yes — order **#W1845024** will remain **pending** and will still ship to that same Seattle address (517 Lakeview Drive, Suite 183, Seattle, WA 98195). This change only affects your default profile address, not the order itself.\n\nShall I go ahead and update your default address now?"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please go ahead and update my default address to the Seattle one on the order. A quick confirmation once it’s done would be great—my anxiety will appreciate the closure."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_8c13WQ7OLYKHSDpDgXKG8730",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "state": "WA",
+                "country": "USA",
+                "zip": "98195"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+          "id": "call_00_8c13WQ7OLYKHSDpDgXKG8730"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! ✅ Your default profile address has been updated to:\n\n- **517 Lakeview Drive, Suite 183**\n- **Seattle, WA 98195, USA**\n\nAnd to reconfirm: order **#W1845024** remains **pending** and will ship to that same Seattle address. Nothing else about the order changed.\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "Perfect—thanks for taking care of that. I’m all set now. Appreciate the help and the clear updates!\n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "33_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Noah",
+                "last_name": "Patel",
+                "zip": "10108"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "noah_patel_6952"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W6111398"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W7043598"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W1845024"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "33_5",
+              "requestor": "assistant",
+              "name": "modify_user_address",
+              "arguments": {
+                "user_id": "noah_patel_6952",
+                "address1": "517 Lakeview Drive",
+                "address2": "Suite 183",
+                "city": "Seattle",
+                "country": "USA",
+                "state": "WA",
+                "zip": "98195"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    }
+  ]
+}

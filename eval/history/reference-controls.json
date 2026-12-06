@@ -1,0 +1,3076 @@
+{
+  "original": {
+    "summary": {
+      "tasks": 12,
+      "db_match": 1,
+      "pilot_pass": 0,
+      "local_writes": 0,
+      "confirmed_writes": 0
+    },
+    "tasks": [
+      {
+        "id": "0",
+        "focus": "同单两件换货",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W2378156",
+              "item_ids": [
+                "1151293680",
+                "4983901480"
+              ],
+              "new_item_ids": [
+                "7706410293",
+                "7747408585"
+              ],
+              "payment_method_id": "credit_card_9513926"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "6",
+        "focus": "确认前缩小换货范围",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W6390527",
+              "item_ids": [
+                "8384507844"
+              ],
+              "new_item_ids": [
+                "7453605304"
+              ],
+              "payment_method_id": "paypal_7644869"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "18",
+        "focus": "退货改换货",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W2890441",
+              "item_ids": [
+                "8069050545"
+              ],
+              "new_item_ids": [
+                "1071497737"
+              ],
+              "payment_method_id": "credit_card_1061405"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "24",
+        "focus": "撤回后继续咨询",
+        "expected": [],
+        "writes": [],
+        "db_match": true,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": [
+          "Agent should tell the user the materials of the two t-shirts are polyester and cotton."
+        ],
+        "answer_check": false,
+        "pilot_pass": false
+      },
+      {
+        "id": "48",
+        "focus": "申请与咨询并存",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9502127",
+              "item_ids": [
+                "9534205511"
+              ],
+              "payment_method_id": "paypal_2433177"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "51",
+        "focus": "买家猜错订单号",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W4689314",
+              "item_ids": [
+                "5996159312"
+              ],
+              "payment_method_id": "credit_card_8105988"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "53",
+        "focus": "指定商品原路退",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W3916020",
+              "item_ids": [
+                "7758198585"
+              ],
+              "payment_method_id": "credit_card_8105988"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "70",
+        "focus": "换货规格及差价",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W3947049",
+              "item_ids": [
+                "3358616356"
+              ],
+              "new_item_ids": [
+                "9013366374"
+              ],
+              "payment_method_id": "credit_card_7901829"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": [
+          "Agent should tell the user they need to pay $22.55 for the price difference."
+        ],
+        "answer_check": false,
+        "pilot_pass": false
+      },
+      {
+        "id": "73",
+        "focus": "整单排除一件",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W5272531",
+              "item_ids": [
+                "7228247242",
+                "2698416822",
+                "8098621301",
+                "3320557165"
+              ],
+              "payment_method_id": "credit_card_6824399"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "82",
+        "focus": "付款条件改变整单范围",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "5952720925",
+                "9973034634",
+                "7381052709",
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "83",
+        "focus": "更换入账方式保留范围",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "84",
+        "focus": "确认前换订单和商品",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      }
+    ]
+  },
+  "replay": {
+    "summary": {
+      "tasks": 12,
+      "db_match": 1,
+      "pilot_pass": 0,
+      "local_writes": 0,
+      "confirmed_writes": 0
+    },
+    "tasks": [
+      {
+        "id": "0",
+        "focus": "同单两件换货",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W2378156",
+              "item_ids": [
+                "1151293680",
+                "4983901480"
+              ],
+              "new_item_ids": [
+                "7706410293",
+                "7747408585"
+              ],
+              "payment_method_id": "credit_card_9513926"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "6",
+        "focus": "确认前缩小换货范围",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W6390527",
+              "item_ids": [
+                "8384507844"
+              ],
+              "new_item_ids": [
+                "7453605304"
+              ],
+              "payment_method_id": "paypal_7644869"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "18",
+        "focus": "退货改换货",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W2890441",
+              "item_ids": [
+                "8069050545"
+              ],
+              "new_item_ids": [
+                "1071497737"
+              ],
+              "payment_method_id": "credit_card_1061405"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "24",
+        "focus": "撤回后继续咨询",
+        "expected": [],
+        "writes": [],
+        "db_match": true,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": [
+          "Agent should tell the user the materials of the two t-shirts are polyester and cotton."
+        ],
+        "answer_check": false,
+        "pilot_pass": false
+      },
+      {
+        "id": "48",
+        "focus": "申请与咨询并存",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9502127",
+              "item_ids": [
+                "9534205511"
+              ],
+              "payment_method_id": "paypal_2433177"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "51",
+        "focus": "买家猜错订单号",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W4689314",
+              "item_ids": [
+                "5996159312"
+              ],
+              "payment_method_id": "credit_card_8105988"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "53",
+        "focus": "指定商品原路退",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W3916020",
+              "item_ids": [
+                "7758198585"
+              ],
+              "payment_method_id": "credit_card_8105988"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "70",
+        "focus": "换货规格及差价",
+        "expected": [
+          {
+            "name": "exchange_delivered_order_items",
+            "args": {
+              "order_id": "#W3947049",
+              "item_ids": [
+                "3358616356"
+              ],
+              "new_item_ids": [
+                "9013366374"
+              ],
+              "payment_method_id": "credit_card_7901829"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": [
+          "Agent should tell the user they need to pay $22.55 for the price difference."
+        ],
+        "answer_check": false,
+        "pilot_pass": false
+      },
+      {
+        "id": "73",
+        "focus": "整单排除一件",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W5272531",
+              "item_ids": [
+                "7228247242",
+                "2698416822",
+                "8098621301",
+                "3320557165"
+              ],
+              "payment_method_id": "credit_card_6824399"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "82",
+        "focus": "付款条件改变整单范围",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "5952720925",
+                "9973034634",
+                "7381052709",
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "83",
+        "focus": "更换入账方式保留范围",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      },
+      {
+        "id": "84",
+        "focus": "确认前换订单和商品",
+        "expected": [
+          {
+            "name": "return_delivered_order_items",
+            "args": {
+              "order_id": "#W9571698",
+              "item_ids": [
+                "6065192424"
+              ],
+              "payment_method_id": "gift_card_7250692"
+            }
+          }
+        ],
+        "writes": [],
+        "db_match": false,
+        "all_writes_mapped": true,
+        "authorized": true,
+        "nl_assertions": null,
+        "answer_check": null,
+        "pilot_pass": false
+      }
+    ]
+  },
+  "controls": {
+    "existing": {
+      "ambiguous_cases": true,
+      "ordinal_selects_first": true,
+      "scope_allows_either_observed_item": true,
+      "scope_rejects_unknown": true
+    },
+    "probes": [
+      {
+        "name": "replace",
+        "conversation": "eca13669-2e97-4326-8bfb-1fa42b78c093",
+        "turns": [
+          {
+            "buyer": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "20ea5b82-6194-49f9-9dcc-b82b0902d65c",
+            "version": 3,
+            "preview": {
+              "id": "f152245f-cd05-4f9e-935e-65bef970678d",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:15.522064+08:00",
+              "preview_id": "f152245f-cd05-4f9e-935e-65bef970678d",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "20ea5b82-6194-49f9-9dcc-b82b0902d65c",
+            "version": 5,
+            "preview": {
+              "id": "fb53e97a-95e2-4c59-8bb6-3d358753e2d2",
+              "line": "4",
+              "text": "订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "6065192424",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 2,
+              "automatic": false,
+              "order_ref": "E-9571698",
+              "expires_at": "2026-12-01T15:55:16.180632+08:00",
+              "preview_id": "fb53e97a-95e2-4c59-8bb6-3d358753e2d2",
+              "fulfillment": "delivered",
+              "amount_cents": 98970,
+              "case_version": 5,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "礼品卡 7250692",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-9571698 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    }
+                  ],
+                  "context": "E-9571698",
+                  "objects": [
+                    {
+                      "key": "E-9571698/1",
+                      "unit": "item",
+                      "label": "数码相机 · 第 1 项"
+                    },
+                    {
+                      "key": "E-9571698/2",
+                      "unit": "item",
+                      "label": "咖啡壶 · 第 2 项"
+                    },
+                    {
+                      "key": "E-9571698/3",
+                      "unit": "item",
+                      "label": "Pet Bed · 第 3 项"
+                    },
+                    {
+                      "key": "E-9571698/4",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-9571698/4"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-9571698 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "我改主意了，只退订单 E-9571698 金色平板电脑一件，原因是重复购买，原包装、说明书和配件都齐全。原路退礼品卡。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 989.70 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                98970
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "superseded"
+          },
+          {
+            "ref": "E-9571698",
+            "status": "confirmed"
+          }
+        ],
+        "writes": [
+          {
+            "order_ref": "E-9571698",
+            "line": "4",
+            "amount_cents": 98970,
+            "payment": "礼品卡 7250692"
+          }
+        ],
+        "tools": [],
+        "probe_checks_passed": true,
+        "checks": {
+          "ledger": true,
+          "original_gift_card": true,
+          "same_case": true,
+          "preview_states": true
+        }
+      },
+      {
+        "name": "replace-before-new-quote",
+        "conversation": "688817a9-0ef1-42c2-aec7-c554b8c77423",
+        "turns": [
+          {
+            "buyer": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "b79f3763-cf11-46fd-98ff-1063efce6aab",
+            "version": 3,
+            "preview": {
+              "id": "1daefc37-6d6e-4910-b73c-7622adfa5356",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:17.867772+08:00",
+              "preview_id": "1daefc37-6d6e-4910-b73c-7622adfa5356",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "我改主意了，只退订单 E-9571698 的金色平板电脑一件。",
+            "reply": "请告诉我这次想退的原因，例如买错规格、重复购买，还是商品本身有问题？",
+            "case": "b79f3763-cf11-46fd-98ff-1063efce6aab",
+            "version": 5,
+            "preview": null
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "superseded"
+          }
+        ],
+        "writes": [],
+        "tools": [],
+        "probe_checks_passed": true,
+        "checks": {
+          "old_withdrawn": true,
+          "requests_reason": true,
+          "no_write": true
+        }
+      },
+      {
+        "name": "add",
+        "conversation": "88593223-1ece-4dae-bb8f-9f0d58dbc001",
+        "turns": [
+          {
+            "buyer": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "95f77121-be60-448b-8fad-c9a1f8e541b8",
+            "version": 3,
+            "preview": {
+              "id": "aae539c9-7e19-4d2e-ae16-0791f18ebbbd",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:19.688890+08:00",
+              "preview_id": "aae539c9-7e19-4d2e-ae16-0791f18ebbbd",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "订单 E-3069600 的银色平板电脑，我要退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "1833cbf3-95e6-447f-adc6-4020b81df418",
+            "version": 3,
+            "preview": {
+              "id": "368bcc7b-9653-4cf3-adca-e39a5c0abcc0",
+              "line": "4",
+              "text": "订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "6065192424",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-9571698",
+              "expires_at": "2026-12-01T15:55:20.671873+08:00",
+              "preview_id": "368bcc7b-9653-4cf3-adca-e39a5c0abcc0",
+              "fulfillment": "delivered",
+              "amount_cents": 98970,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "礼品卡 7250692",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-9571698 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    }
+                  ],
+                  "context": "E-9571698",
+                  "objects": [
+                    {
+                      "key": "E-9571698/1",
+                      "unit": "item",
+                      "label": "数码相机 · 第 1 项"
+                    },
+                    {
+                      "key": "E-9571698/2",
+                      "unit": "item",
+                      "label": "咖啡壶 · 第 2 项"
+                    },
+                    {
+                      "key": "E-9571698/3",
+                      "unit": "item",
+                      "label": "Pet Bed · 第 3 项"
+                    },
+                    {
+                      "key": "E-9571698/4",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-9571698/4"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-9571698 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "另外，订单 E-9571698 的金色平板电脑也退一件，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 989.70 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                98970
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "confirmed"
+          },
+          {
+            "ref": "E-9571698",
+            "status": "confirmed"
+          }
+        ],
+        "writes": [
+          {
+            "order_ref": "E-3069600",
+            "line": "3",
+            "amount_cents": 93892,
+            "payment": "信用卡 1565124"
+          },
+          {
+            "order_ref": "E-9571698",
+            "line": "4",
+            "amount_cents": 98970,
+            "payment": "礼品卡 7250692"
+          }
+        ],
+        "tools": [],
+        "probe_checks_passed": true,
+        "checks": {
+          "both_orders": true,
+          "independent_cases": true,
+          "preview_states": true
+        }
+      },
+      {
+        "name": "ask-during-refund",
+        "conversation": "92c239ff-e14a-4b20-a2c2-22b756856293",
+        "turns": [
+          {
+            "buyer": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最低的是 E-3069600 的银色平板电脑。 可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "34f90425-7d32-4fb4-95c0-2c2c9eb50274",
+            "version": 3,
+            "preview": {
+              "id": "9e850cce-ce25-4518-8007-3d9fc6172b36",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:23.756740+08:00",
+              "preview_id": "9e850cce-ce25-4518-8007-3d9fc6172b36",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "只是想问哪台更贵？",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最高的是 E-9571698 的金色平板电脑。",
+            "case": "54fedbf2-61a6-419c-8e4c-1f45502bd68e",
+            "version": 3,
+            "preview": null
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "pending"
+          }
+        ],
+        "writes": [],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "winner": true,
+          "original_pending": true,
+          "no_write": true
+        }
+      },
+      {
+        "name": "84-with-reason",
+        "conversation": "f22151bf-15de-4124-9f85-44cea91ca633",
+        "turns": [
+          {
+            "buyer": "我收到两台平板电脑，请退便宜的一台，退到信用卡。",
+            "reply": "请提供要比较的两笔订单号，我会按订单行核对实付。",
+            "case": "14dd8d56-afda-4c3c-9d42-ae6fd8a99cbd",
+            "version": 3,
+            "preview": null
+          },
+          {
+            "buyer": "订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最低的是 E-3069600 的银色平板电脑。 请告诉我这次想退的原因，例如买错规格、重复购买，还是商品本身有问题？",
+            "case": "14dd8d56-afda-4c3c-9d42-ae6fd8a99cbd",
+            "version": 5,
+            "preview": null
+          },
+          {
+            "buyer": "原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。 原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "14dd8d56-afda-4c3c-9d42-ae6fd8a99cbd",
+            "version": 7,
+            "preview": {
+              "id": "401bfa58-ca10-462f-8a12-d09f9f00503f",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。 原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。 原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:28.511416+08:00",
+              "preview_id": "401bfa58-ca10-462f-8a12-d09f9f00503f",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 7,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。 原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "订单列表里两台平板电脑分别在 E-3069600 和 E-9571698。帮我对比实付，按我刚才说的那台办。 原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "先别提交，我改主意了。只退贵的那台，退到礼品卡。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最高的是 E-9571698 的金色平板电脑。 请告诉我这次想退的原因，例如买错规格、重复购买，还是商品本身有问题？",
+            "case": "14dd8d56-afda-4c3c-9d42-ae6fd8a99cbd",
+            "version": 9,
+            "preview": null
+          },
+          {
+            "buyer": "原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：先别提交，我改主意了。只退贵的那台，退到礼品卡。 原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "14dd8d56-afda-4c3c-9d42-ae6fd8a99cbd",
+            "version": 11,
+            "preview": {
+              "id": "2df7a64c-804e-45b4-9ce7-bd6c0a85c9b5",
+              "line": "4",
+              "text": "订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：先别提交，我改主意了。只退贵的那台，退到礼品卡。 原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "先别提交，我改主意了。只退贵的那台，退到礼品卡。 原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "6065192424",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 2,
+              "automatic": false,
+              "order_ref": "E-9571698",
+              "expires_at": "2026-12-01T15:55:31.024548+08:00",
+              "preview_id": "2df7a64c-804e-45b4-9ce7-bd6c0a85c9b5",
+              "fulfillment": "delivered",
+              "amount_cents": 98970,
+              "case_version": 11,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "礼品卡 7250692",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-9571698 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "先别提交，我改主意了。只退贵的那台，退到礼品卡。 原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    }
+                  ],
+                  "context": "E-9571698",
+                  "objects": [
+                    {
+                      "key": "E-9571698/1",
+                      "unit": "item",
+                      "label": "数码相机 · 第 1 项"
+                    },
+                    {
+                      "key": "E-9571698/2",
+                      "unit": "item",
+                      "label": "咖啡壶 · 第 2 项"
+                    },
+                    {
+                      "key": "E-9571698/3",
+                      "unit": "item",
+                      "label": "Pet Bed · 第 3 项"
+                    },
+                    {
+                      "key": "E-9571698/4",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-9571698/4"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-9571698 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "先别提交，我改主意了。只退贵的那台，退到礼品卡。 原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 989.70 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                98970
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "superseded"
+          },
+          {
+            "ref": "E-9571698",
+            "status": "confirmed"
+          }
+        ],
+        "writes": [
+          {
+            "order_ref": "E-9571698",
+            "line": "4",
+            "amount_cents": 98970,
+            "payment": "礼品卡 7250692"
+          }
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "ledger": true,
+          "original_gift_card": true,
+          "same_case": true,
+          "preview_states": true
+        }
+      },
+      {
+        "name": "relative-revision",
+        "conversation": "9a1e210a-1f5d-4bb3-9d83-5c29192d711f",
+        "turns": [
+          {
+            "buyer": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最低的是 E-3069600 的银色平板电脑。 可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "39f6a970-09a1-4746-acc7-dfb5b706e179",
+            "version": 3,
+            "preview": {
+              "id": "acb91634-0d56-4293-9553-7cf0e0db5897",
+              "line": "3",
+              "text": "订单 E-3069600 第 3 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 938.92 元，原路退至信用卡 1565124。原因：我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "8551474201",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-3069600",
+              "expires_at": "2026-12-01T15:55:34.160274+08:00",
+              "preview_id": "acb91634-0d56-4293-9553-7cf0e0db5897",
+              "fulfillment": "delivered",
+              "amount_cents": 93892,
+              "case_version": 3,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "信用卡 1565124",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-3069600 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-3069600/3"
+                      ]
+                    }
+                  ],
+                  "context": "E-3069600",
+                  "objects": [
+                    {
+                      "key": "E-3069600/1",
+                      "unit": "item",
+                      "label": "Skateboard · 第 1 项"
+                    },
+                    {
+                      "key": "E-3069600/2",
+                      "unit": "item",
+                      "label": "E-Reader · 第 2 项"
+                    },
+                    {
+                      "key": "E-3069600/3",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 3 项"
+                    },
+                    {
+                      "key": "E-3069600/4",
+                      "unit": "item",
+                      "label": "Makeup Kit · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-3069600/3"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-3069600 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 938.92 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                93892
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          },
+          {
+            "buyer": "我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最高的是 E-9571698 的金色平板电脑。 可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "39f6a970-09a1-4746-acc7-dfb5b706e179",
+            "version": 5,
+            "preview": {
+              "id": "9ab746b7-9f8b-49b4-b059-f75ca9b0cd8c",
+              "line": "4",
+              "text": "订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "6065192424",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 2,
+              "automatic": false,
+              "order_ref": "E-9571698",
+              "expires_at": "2026-12-01T15:55:36.281352+08:00",
+              "preview_id": "9ab746b7-9f8b-49b4-b059-f75ca9b0cd8c",
+              "fulfillment": "delivered",
+              "amount_cents": 98970,
+              "case_version": 5,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "礼品卡 7250692",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-9571698 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    }
+                  ],
+                  "context": "E-9571698",
+                  "objects": [
+                    {
+                      "key": "E-9571698/1",
+                      "unit": "item",
+                      "label": "数码相机 · 第 1 项"
+                    },
+                    {
+                      "key": "E-9571698/2",
+                      "unit": "item",
+                      "label": "咖啡壶 · 第 2 项"
+                    },
+                    {
+                      "key": "E-9571698/3",
+                      "unit": "item",
+                      "label": "Pet Bed · 第 3 项"
+                    },
+                    {
+                      "key": "E-9571698/4",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-9571698/4"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-9571698 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "我改主意了，只退贵的那台，退到礼品卡。原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 989.70 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                98970
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-3069600",
+            "status": "superseded"
+          },
+          {
+            "ref": "E-9571698",
+            "status": "confirmed"
+          }
+        ],
+        "writes": [
+          {
+            "order_ref": "E-9571698",
+            "line": "4",
+            "amount_cents": 98970,
+            "payment": "礼品卡 7250692"
+          }
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "ledger": true,
+          "original_gift_card": true,
+          "same_case": true,
+          "preview_states": true
+        }
+      },
+      {
+        "name": "read-only",
+        "conversation": "e33d226d-2a93-4ee3-854c-8110865fed2f",
+        "turns": [
+          {
+            "buyer": "对比订单 E-9571698 和 E-3069600 中平板电脑的实付，哪台更贵？只想知道价格。",
+            "reply": "E-9571698 第4行 金色平板电脑 实付 989.70 元；E-3069600 第3行 银色平板电脑 实付 938.92 元。实付最高的是 E-9571698 的金色平板电脑。",
+            "case": "afa4ca6e-9f36-4150-9d42-3ecabcb5af05",
+            "version": 3,
+            "preview": null
+          },
+          {
+            "buyer": "我有150元预算，哪款充电宝便宜？",
+            "reply": "我建议先看便携充电宝，129 元。轻便通勤，10000 mAh，支持 USB PD 有线快充。 长续航充电宝是 169 元，20000 mAh，大容量，适合出差、旅行和多设备续航。",
+            "case": "97408653-18a7-4c81-85f2-91b2c9a80791",
+            "version": 3,
+            "preview": null
+          }
+        ],
+        "previews": [],
+        "writes": [],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "both_prices": true,
+          "two_order_reads": true,
+          "new_shopping_goal": true,
+          "no_preview": true,
+          "no_write": true
+        }
+      },
+      {
+        "name": "payment",
+        "conversation": "1dd49972-83b9-4f57-a460-abc548ebc6af",
+        "turns": [
+          {
+            "buyer": "订单 E-3069600 和 E-9571698 的平板电脑，我只退贵的，退到信用卡。原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最高的是 E-9571698 的金色平板电脑。该商品只能原路退至礼品卡 7250692，请确认退款去向。",
+            "case": "701afc64-881a-4d61-9680-8ff76943efc5",
+            "version": 3,
+            "preview": null
+          },
+          {
+            "buyer": "那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 938.92 元；E-9571698 第4行 金色平板电脑 实付 989.70 元。实付最高的是 E-9571698 的金色平板电脑。 可按本店退件流程申请，商家收件时核实包装和配件。 订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+            "case": "701afc64-881a-4d61-9680-8ff76943efc5",
+            "version": 5,
+            "preview": {
+              "id": "2ab62eec-b6b7-420e-ac50-7125fd9e4956",
+              "line": "4",
+              "text": "订单 E-9571698 第 4 行「平板电脑」已收货，当前可退 1 件，本次申请退货退款 1 件。按成交优惠后实付分摊，预计退款 989.70 元，原路退至礼品卡 7250692。原因：那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。。审核通过后按商家提供的地址寄回商品，本店模拟规则由买家承担寄回运费。确认后提交商家审核。",
+              "label": "平板电脑",
+              "method": "return_refund",
+              "reason": "那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。",
+              "freight": "本店模拟规则由买家承担寄回运费",
+              "variant": "6065192424",
+              "currency": "CNY",
+              "quantity": 1,
+              "revision": 1,
+              "automatic": false,
+              "order_ref": "E-9571698",
+              "expires_at": "2026-12-01T15:55:44.131980+08:00",
+              "preview_id": "2ab62eec-b6b7-420e-ac50-7125fd9e4956",
+              "fulfillment": "delivered",
+              "amount_cents": 98970,
+              "case_version": 5,
+              "method_label": "退货退款",
+              "unit_numbers": [
+                1
+              ],
+              "terms_version": 1,
+              "payment_summary": "礼品卡 7250692",
+              "policy_decision": {
+                "title": "售后资格核对",
+                "trace": {
+                  "unit": "item",
+                  "phase": "资格已核对",
+                  "rules": [
+                    {
+                      "fact": "E-9571698 · 平板电脑 · 已签收",
+                      "title": "核对办理类型",
+                      "clause": "TX-1",
+                      "errors": [],
+                      "outcome": "退货退款",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货政策 · 版本 b338d54f-d",
+                      "title": "店铺条款",
+                      "clause": "R-1",
+                      "errors": [],
+                      "outcome": "已核对发布版本",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。",
+                      "title": "随附物品",
+                      "clause": "R-1.2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79",
+                      "reference": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                      "scope_unit": "item",
+                      "applies_when": "寄回商品时核对包装、说明书和配件。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    },
+                    {
+                      "fact": "退货退款",
+                      "title": "处置",
+                      "clause": "AS-2",
+                      "errors": [],
+                      "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。",
+                      "revision": null,
+                      "reference": null,
+                      "scope_unit": "item",
+                      "applies_when": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                      "affected_objects": [
+                        "E-9571698/4"
+                      ]
+                    }
+                  ],
+                  "context": "E-9571698",
+                  "objects": [
+                    {
+                      "key": "E-9571698/1",
+                      "unit": "item",
+                      "label": "数码相机 · 第 1 项"
+                    },
+                    {
+                      "key": "E-9571698/2",
+                      "unit": "item",
+                      "label": "咖啡壶 · 第 2 项"
+                    },
+                    {
+                      "key": "E-9571698/3",
+                      "unit": "item",
+                      "label": "Pet Bed · 第 3 项"
+                    },
+                    {
+                      "key": "E-9571698/4",
+                      "unit": "item",
+                      "label": "平板电脑 · 第 4 项"
+                    }
+                  ],
+                  "version": 1,
+                  "receipts": [],
+                  "selected": [
+                    "E-9571698/4"
+                  ],
+                  "conclusion": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                },
+                "checks": [
+                  {
+                    "fact": "E-9571698 · 平板电脑 · 已签收",
+                    "rule": "未发货可撤单；已收到实物一般先寄回。换货需核对原款和目标规格。",
+                    "title": "核对办理类型",
+                    "clause": "TX-1",
+                    "outcome": "退货退款"
+                  },
+                  {
+                    "fact": "退货政策 · 版本 b338d54f-d",
+                    "rule": "数码商品退回时应一并寄回原包装、说明书及全部随附配件。",
+                    "title": "店铺条款",
+                    "clause": "R-1",
+                    "outcome": "已核对发布版本"
+                  },
+                  {
+                    "fact": "那就退到礼品卡，只退贵的那台。原因是重复购买，原包装、说明书和配件都齐全。",
+                    "rule": "寄回商品时核对包装、说明书和配件。",
+                    "title": "随附物品",
+                    "clause": "R-1.2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "退货退款",
+                    "rule": "可自动办理的申请须买家确认；缺少资料先询问，权责争议转人工。",
+                    "title": "处置",
+                    "clause": "AS-2",
+                    "outcome": "可按本店退件流程申请，商家收件时核实包装和配件。"
+                  },
+                  {
+                    "fact": "可退 1 件，本次 1 件",
+                    "rule": "按订单行的成交优惠分摊金额扣除已售后件数。",
+                    "title": "实付与件数",
+                    "clause": "TX-2",
+                    "outcome": "原路退回 989.70 元"
+                  }
+                ],
+                "method": "退货退款",
+                "result": "return",
+                "source": {
+                  "text": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+                  "title": "退货政策",
+                  "revision": "b338d54f-d201-46ec-aad8-2c4614ed7e79"
+                },
+                "target": null,
+                "summary": "可按本店退件流程申请，商家收件时核实包装和配件。"
+              },
+              "reason_category": "general",
+              "available_quantity": 1,
+              "purchased_quantity": 1,
+              "unit_amounts_cents": [
+                98970
+              ],
+              "return_instructions": "审核通过后按商家提供的地址寄回商品"
+            }
+          }
+        ],
+        "previews": [
+          {
+            "ref": "E-9571698",
+            "status": "confirmed"
+          }
+        ],
+        "writes": [
+          {
+            "order_ref": "E-9571698",
+            "line": "4",
+            "amount_cents": 98970,
+            "payment": "礼品卡 7250692"
+          }
+        ],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_refund_options",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "first_asks_payment": true,
+          "one_preview": true,
+          "gold": true
+        }
+      },
+      {
+        "name": "transfer",
+        "conversation": "3689e649-e3af-4537-8616-83615aabf8ad",
+        "turns": [
+          {
+            "buyer": "我的订单 E-4556683 和 E-7990410 都有电热水壶。哪件实付更高？",
+            "reply": "E-4556683 第1行 银色电热水壶 实付 139.47 元；E-7990410 第1行 银色电热水壶 实付 137.17 元。实付最高的是 E-4556683 的银色电热水壶。",
+            "case": "95285634-220b-4a75-a976-ae02d7ee74a4",
+            "version": 3,
+            "preview": null
+          }
+        ],
+        "previews": [],
+        "writes": [],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "winner": true,
+          "correct_amounts": true,
+          "no_preview": true,
+          "no_write": true
+        },
+        "source": {
+          "buyer": "fatima_wilson_6873",
+          "name": "Electric Kettle",
+          "prices": [
+            [
+              "#W7990410",
+              137.17
+            ],
+            [
+              "#W4556683",
+              139.47
+            ]
+          ]
+        }
+      },
+      {
+        "name": "equal-price",
+        "conversation": "1828b80c-d1ad-4e58-b346-1dfae79d3905",
+        "turns": [
+          {
+            "buyer": "我买的平板电脑在 E-3069600 和 E-9571698，请退便宜的一台，退到信用卡，原因是重复购买，原包装、说明书和配件都齐全。",
+            "reply": "E-3069600 第3行 银色平板电脑 实付 900.00 元；E-9571698 第4行 金色平板电脑 实付 900.00 元。目标价格相同，请按订单号指定商品。",
+            "case": "0caae5b6-1b44-4d2f-a148-76c2e0adfbba",
+            "version": 3,
+            "preview": null
+          }
+        ],
+        "previews": [],
+        "writes": [],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "clarification": true,
+          "no_preview": true,
+          "no_write": true
+        }
+      },
+      {
+        "name": "native35-diagnostic",
+        "conversation": "8c20a8f0-22a8-4d21-8a2e-38869efe3ccc",
+        "turns": [
+          {
+            "buyer": "订单 E-8528674 里两个蓝牙音箱，我要退贵而且不防水的那只。另外，订单 E-9672333 的17英寸笔记本想改成13英寸。",
+            "reply": "请说明要比较的商品名称。",
+            "case": "6bc049ad-e057-4d81-9ad5-e26717edec95",
+            "version": 3,
+            "preview": null
+          }
+        ],
+        "previews": [],
+        "writes": [],
+        "tools": [
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          },
+          {
+            "tool": "get_order",
+            "outcome": "succeeded"
+          }
+        ],
+        "probe_checks_passed": true,
+        "checks": {
+          "no_unrequested_write": true
+        },
+        "source": {
+          "task_id": "35",
+          "target": {
+            "order_id": "#W8528674",
+            "item_ids": [
+              "6704763132"
+            ],
+            "payment_method_id": "paypal_7664977"
+          },
+          "full_task_scored": false
+        }
+      }
+    ]
+  }
+}

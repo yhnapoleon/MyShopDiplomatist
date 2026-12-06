@@ -54,4 +54,6 @@ def verify():
 
 if __name__ == "__main__":
     verify()
+    from verify_history import verify as verify_history
+    verify_history()
 

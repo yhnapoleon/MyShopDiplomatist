@@ -1,4 +1,4 @@
-"""Join verified takes from one purchase, remove long model waits and write chapter markers."""
+"""Join verified takes from one purchase, preserve original browser response times and write chapter markers."""
 
 import os
 import json
@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 WORK = Path(os.getenv("JOURNEY_WORK", ".local/journey")).resolve()
 OUT = Path("output/数码店买家全流程").resolve()
-PARTS = WORK / "parts"
+PARTS = WORK / "parts-realtime"
 GROUPS = [
     (
         "售前咨询 · 从柜台距离到优惠方案",
@@ -39,8 +39,8 @@ GROUPS = [
 ]
 
 
-def run(*args):
-    return subprocess.check_output([str(a) for a in args], encoding="utf8")
+def run(*args, cwd=None):
+    return subprocess.check_output([str(a) for a in args], encoding="utf8", cwd=cwd)
 
 
 def probe(f):
@@ -59,6 +59,23 @@ def probe(f):
     )
 
 
+CLOCK_STYLE = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Clock,Microsoft YaHei,22,&H00FFFFFF,&H00FFFFFF,&H181B352D,&H181B352D,0,0,0,0,100,100,0,0,3,3,0,9,12,14,66,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+
+def ass_time(seconds):
+    ticks = round(seconds * 100)
+    return f"{ticks//360000}:{ticks//6000%60:02d}:{ticks//100%60:02d}.{ticks%100:02d}"
+
+
 def encode(scene, title, cid):
     candidates = sorted(WORK.glob(scene + "-*/take.json"), reverse=True)
     for src in candidates:
@@ -70,17 +87,31 @@ def encode(scene, title, cid):
     raw = next(src.parent.glob("*.webm"))
     end = min(float(probe(raw)["format"]["duration"]) - 0.04, t["times"]["end"])
     start = t["times"]["start"]
-    segments = []
-    for a, b in t["waits"]:
-        if b - a > 6 and start < a + 1.9 < b - 1.2 < end:
-            segments.append((start, a + 1.9))
-            start = b - 1.2
-    segments.append((start, end))
-    select = "+".join(
-        f"between(n,{round(a * 25)},{round(b * 25) - 1})" for a, b in segments
-    )
+    # Take timestamps come from the browser recorder's monotonic clock. Preserve every
+    # frame between the two scene marks, including all model and tool waits.
+    first, last = round(start * 25), round(end * 25)
+    windows = []
+    questions = [f for f in t["facts"] if f.get("request") and f.get("input")]
+    assert len(questions) == len(t["waits"])
+    cues = []
+    for (a, b), question in zip(t["waits"], questions):
+        assert start <= a < b <= end
+        windows.append(dict(input=question["input"], request=question["request"],
+                            start=round(a - first / 25, 3), end=round(b - first / 25, 3)))
+        # This is an editorial clock, measured after the send-button click handler.
+        at = a
+        while at < b:
+            until = min(at + 1, b)
+            cues.append(f"Dialogue: 0,{ass_time(at-first/25)},{ass_time(until-first/25)},Clock,,0,0,0,,"
+                        f"等待客服回复  ·  {round(at-a)} 秒")
+            at = until
+    filters = f"fps=25,trim=start_frame={first}:end_frame={last},setpts=PTS-STARTPTS"
+    if cues:
+        captions = scene + "-wait.ass"
+        (PARTS / captions).write_text(CLOCK_STYLE + "\n".join(cues) + "\n", "utf8")
+        filters += f",ass={captions}"
     dest = PARTS / (scene + ".mp4")
-    if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
+    if not dest.exists() or dest.stat().st_mtime < max(src.stat().st_mtime, Path(__file__).stat().st_mtime):
         run(
             "ffmpeg",
             "-v",
@@ -90,7 +121,7 @@ def encode(scene, title, cid):
             raw,
             "-an",
             "-vf",
-            f"fps=25,select='{select}',setpts=N/(25*TB)",
+            filters,
             "-c:v",
             "libx264",
             "-crf",
@@ -103,12 +134,16 @@ def encode(scene, title, cid):
             "25",
             "-video_track_timescale",
             "25000",
-            dest,
+            dest, cwd=PARTS,
         )
+    frames = int(probe(dest)["streams"][0]["nb_frames"])
+    assert frames == last - first, (scene, frames, last - first)
     return dict(
+        wait_windows=windows,
+        source_frames=[first, last],
         scene=scene,
         title=title,
-        frames=int(probe(dest)["streams"][0]["nb_frames"]),
+        frames=frames,
         facts=t["facts"],
     )
 

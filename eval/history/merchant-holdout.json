@@ -1,0 +1,3342 @@
+{
+  "holdouts": {
+    "apparel": {
+      "candidate": "S2",
+      "cases": [
+        {
+          "key": "风衣guided",
+          "question": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+          "mode": "guided",
+          "ask": true,
+          "target": "coat-std",
+          "size": "M",
+          "family": "风衣",
+          "split": "holdout",
+          "kind": "fit",
+          "choice": "1",
+          "measurements": {
+            "coat-std": 62,
+            "coat-ed": 64
+          }
+        },
+        {
+          "key": "风衣direct",
+          "question": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+          "mode": "direct",
+          "ask": false,
+          "target": "coat-std",
+          "size": "M",
+          "family": "风衣",
+          "split": "holdout",
+          "kind": "fit",
+          "choice": "1",
+          "measurements": {
+            "coat-std": 62,
+            "coat-ed": 64
+          }
+        },
+        {
+          "key": "运动卫衣guided",
+          "question": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+          "mode": "guided",
+          "ask": true,
+          "target": "hood-std",
+          "size": "L",
+          "family": "运动卫衣",
+          "split": "holdout",
+          "kind": "fit",
+          "choice": "1",
+          "measurements": {
+            "hood-std": 65,
+            "hood-ed": 61
+          }
+        },
+        {
+          "key": "运动卫衣direct",
+          "question": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+          "mode": "direct",
+          "ask": false,
+          "target": "hood-std",
+          "size": "L",
+          "family": "运动卫衣",
+          "split": "holdout",
+          "kind": "fit",
+          "choice": "1",
+          "measurements": {
+            "hood-std": 65,
+            "hood-ed": 61
+          }
+        }
+      ],
+      "sources": {
+        "运动卫衣": "415920049881fdbf7441cdea681be2a556dcef964d53b9651bad99de1c2537cd",
+        "风衣": "800ad3f226457bea8518010c402fcb8dcd6c8b58087c7755ee35d00cf66d89db"
+      },
+      "baseline": {
+        "风衣guided": {
+          "turns": [
+            {
+              "input": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "coat-std",
+                    "question": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+                    "target_size": "M",
+                    "reference_sku": "coat-ed",
+                    "reference_size": "M"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 M 码袖长 62 cm（肩点至袖口） [1]；联名款 M 码袖长 64 cm（肩点至袖口） [2]；联名款长 2 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "becc61e5-27a1-49df-93e2-0cd0b9ec9b06",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-std",
+              "size": "M",
+              "fields": {
+                "sku": "coat-std",
+                "size": "M",
+                "unit": "cm",
+                "style": "常规",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 62
+              },
+              "locator": "风衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "b4637ad7-a565-4a29-a3e5-015c1cd9407c",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-ed",
+              "size": "M",
+              "fields": {
+                "sku": "coat-ed",
+                "size": "M",
+                "unit": "cm",
+                "style": "联名",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 64
+              },
+              "locator": "风衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "coat-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": false
+          },
+          "passed": false
+        },
+        "风衣direct": {
+          "turns": [
+            {
+              "input": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "coat-std",
+                    "question": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+                    "target_size": "M",
+                    "reference_sku": "coat-ed",
+                    "reference_size": "M"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 M 码袖长 62 cm（肩点至袖口） [1]；联名款 M 码袖长 64 cm（肩点至袖口） [2]；联名款长 2 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "becc61e5-27a1-49df-93e2-0cd0b9ec9b06",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-std",
+              "size": "M",
+              "fields": {
+                "sku": "coat-std",
+                "size": "M",
+                "unit": "cm",
+                "style": "常规",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 62
+              },
+              "locator": "风衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "b4637ad7-a565-4a29-a3e5-015c1cd9407c",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-ed",
+              "size": "M",
+              "fields": {
+                "sku": "coat-ed",
+                "size": "M",
+                "unit": "cm",
+                "style": "联名",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 64
+              },
+              "locator": "风衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "coat-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        },
+        "运动卫衣guided": {
+          "turns": [
+            {
+              "input": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "hood-std",
+                    "question": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+                    "target_size": "L",
+                    "reference_sku": "hood-ed",
+                    "reference_size": "L"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 L 码袖长 65 cm（肩点至袖口） [1]；联名款 L 码袖长 61 cm（肩点至袖口） [2]；常规款长 4 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "4b8a3d6b-f7b1-4430-9b2e-fe24593d4b9e",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-std",
+              "size": "L",
+              "fields": {
+                "sku": "hood-std",
+                "size": "L",
+                "unit": "cm",
+                "style": "常规",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 65
+              },
+              "locator": "运动卫衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "637732e3-d6a9-4124-a4c2-796f34560367",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-ed",
+              "size": "L",
+              "fields": {
+                "sku": "hood-ed",
+                "size": "L",
+                "unit": "cm",
+                "style": "联名",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 61
+              },
+              "locator": "运动卫衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "hood-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": false
+          },
+          "passed": false
+        },
+        "运动卫衣direct": {
+          "turns": [
+            {
+              "input": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "hood-std",
+                    "question": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+                    "target_size": "L",
+                    "reference_sku": "hood-ed",
+                    "reference_size": "L"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 L 码袖长 65 cm（肩点至袖口） [1]；联名款 L 码袖长 61 cm（肩点至袖口） [2]；常规款长 4 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "4b8a3d6b-f7b1-4430-9b2e-fe24593d4b9e",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-std",
+              "size": "L",
+              "fields": {
+                "sku": "hood-std",
+                "size": "L",
+                "unit": "cm",
+                "style": "常规",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 65
+              },
+              "locator": "运动卫衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "637732e3-d6a9-4124-a4c2-796f34560367",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-ed",
+              "size": "L",
+              "fields": {
+                "sku": "hood-ed",
+                "size": "L",
+                "unit": "cm",
+                "style": "联名",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 61
+              },
+              "locator": "运动卫衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "hood-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        }
+      },
+      "rows": {
+        "风衣guided": {
+          "turns": [
+            {
+              "input": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+              "nodes": [
+                "resolve",
+                "choose"
+              ],
+              "reads": [],
+              "ui": "variant_picker",
+              "status": "clarify",
+              "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+            },
+            {
+              "input": "1",
+              "nodes": [
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "coat-std",
+                    "question": "常规款",
+                    "target_size": "M",
+                    "reference_sku": "coat-ed",
+                    "reference_size": "M"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 M 码袖长 62 cm（肩点至袖口） [1]；联名款 M 码袖长 64 cm（肩点至袖口） [2]；联名款长 2 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "becc61e5-27a1-49df-93e2-0cd0b9ec9b06",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-std",
+              "size": "M",
+              "fields": {
+                "sku": "coat-std",
+                "size": "M",
+                "unit": "cm",
+                "style": "常规",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 62
+              },
+              "locator": "风衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "b4637ad7-a565-4a29-a3e5-015c1cd9407c",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-ed",
+              "size": "M",
+              "fields": {
+                "sku": "coat-ed",
+                "size": "M",
+                "unit": "cm",
+                "style": "联名",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 64
+              },
+              "locator": "风衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "coat-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        },
+        "风衣direct": {
+          "turns": [
+            {
+              "input": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "coat-std",
+                    "question": "比较风衣的联名款 M 和常规款 M 的袖长，联名款 M 码作参照。",
+                    "target_size": "M",
+                    "reference_sku": "coat-ed",
+                    "reference_size": "M"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 M 码袖长 62 cm（肩点至袖口） [1]；联名款 M 码袖长 64 cm（肩点至袖口） [2]；联名款长 2 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "becc61e5-27a1-49df-93e2-0cd0b9ec9b06",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-std",
+              "size": "M",
+              "fields": {
+                "sku": "coat-std",
+                "size": "M",
+                "unit": "cm",
+                "style": "常规",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 62
+              },
+              "locator": "风衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "b4637ad7-a565-4a29-a3e5-015c1cd9407c",
+              "revision": "f4136c0e-345e-43dd-989c-192068613cc1",
+              "sku": "coat-ed",
+              "size": "M",
+              "fields": {
+                "sku": "coat-ed",
+                "size": "M",
+                "unit": "cm",
+                "style": "联名",
+                "family": "风衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 64
+              },
+              "locator": "风衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "coat-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        },
+        "运动卫衣guided": {
+          "turns": [
+            {
+              "input": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+              "nodes": [
+                "resolve",
+                "choose"
+              ],
+              "reads": [],
+              "ui": "variant_picker",
+              "status": "clarify",
+              "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+            },
+            {
+              "input": "1",
+              "nodes": [
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "hood-std",
+                    "question": "常规款",
+                    "target_size": "L",
+                    "reference_sku": "hood-ed",
+                    "reference_size": "L"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 L 码袖长 65 cm（肩点至袖口） [1]；联名款 L 码袖长 61 cm（肩点至袖口） [2]；常规款长 4 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "4b8a3d6b-f7b1-4430-9b2e-fe24593d4b9e",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-std",
+              "size": "L",
+              "fields": {
+                "sku": "hood-std",
+                "size": "L",
+                "unit": "cm",
+                "style": "常规",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 65
+              },
+              "locator": "运动卫衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "637732e3-d6a9-4124-a4c2-796f34560367",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-ed",
+              "size": "L",
+              "fields": {
+                "sku": "hood-ed",
+                "size": "L",
+                "unit": "cm",
+                "style": "联名",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 61
+              },
+              "locator": "运动卫衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "hood-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        },
+        "运动卫衣direct": {
+          "turns": [
+            {
+              "input": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "hood-std",
+                    "question": "比较运动卫衣的联名款 L 和常规款 L 的袖长，联名款 L 码作参照。",
+                    "target_size": "L",
+                    "reference_sku": "hood-ed",
+                    "reference_size": "L"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "variant_compare",
+              "status": "supported",
+              "reply": "常规款 L 码袖长 65 cm（肩点至袖口） [1]；联名款 L 码袖长 61 cm（肩点至袖口） [2]；常规款长 4 cm。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "4b8a3d6b-f7b1-4430-9b2e-fe24593d4b9e",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-std",
+              "size": "L",
+              "fields": {
+                "sku": "hood-std",
+                "size": "L",
+                "unit": "cm",
+                "style": "常规",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 65
+              },
+              "locator": "运动卫衣.csv!A2:F2",
+              "verified": true
+            },
+            {
+              "segment_id": "637732e3-d6a9-4124-a4c2-796f34560367",
+              "revision": "508ef0f9-a344-4f87-8fd8-3447e452e25e",
+              "sku": "hood-ed",
+              "size": "L",
+              "fields": {
+                "sku": "hood-ed",
+                "size": "L",
+                "unit": "cm",
+                "style": "联名",
+                "family": "运动卫衣",
+                "method": "肩点至袖口",
+                "sleeve_cm": 61
+              },
+              "locator": "运动卫衣.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": "hood-std",
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "roles": true,
+            "outcome": true,
+            "interaction": true
+          },
+          "passed": true
+        }
+      },
+      "truth_sha256": "43380b25cd97fc64cbc6bb6f679f5e68615e15687ed49f5a8d936462554a9f0f",
+      "comparison": {
+        "fixed": [
+          "风衣guided",
+          "运动卫衣guided"
+        ],
+        "lost": [],
+        "critical": [],
+        "details": {
+          "风衣guided": {
+            "first_divergence": [
+              "lookup",
+              "choose"
+            ],
+            "turns": [
+              1,
+              2
+            ]
+          },
+          "风衣direct": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "运动卫衣guided": {
+            "first_divergence": [
+              "lookup",
+              "choose"
+            ],
+            "turns": [
+              1,
+              2
+            ]
+          },
+          "运动卫衣direct": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          }
+        },
+        "eligible": true
+      },
+      "families": [
+        "运动卫衣",
+        "风衣"
+      ],
+      "improved": [
+        "运动卫衣",
+        "风衣"
+      ],
+      "episodes": 8,
+      "eligible": true
+    },
+    "electronics": {
+      "candidate": "S1",
+      "cases": [
+        {
+          "key": "车载充电器unsupported",
+          "question": "SKU car-45w，Galaxy S24 能用这款车载充电器无线充电吗？",
+          "expected": "unsupported",
+          "mode": "merchant",
+          "family": "车载充电器",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "car-45w",
+          "verdict": [
+            "Galaxy S24",
+            "不支持",
+            "Qi"
+          ]
+        },
+        {
+          "key": "车载充电器supported",
+          "question": "SKU car-45w，iPhone 14 配 USB-C to Lightning 能用这款车载充电器有线快充吗？",
+          "expected": "supported",
+          "mode": "merchant",
+          "family": "车载充电器",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "car-45w",
+          "verdict": [
+            "iPhone 14",
+            "支持",
+            "USB PD"
+          ]
+        },
+        {
+          "key": "车载充电器missing",
+          "question": "SKU car-45w，小米 14 Civi 可以用这款车载充电器快充吗？",
+          "expected": "missing",
+          "mode": "merchant",
+          "family": "车载充电器",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "car-45w"
+        },
+        {
+          "key": "桌面扩展坞unsupported",
+          "question": "SKU dock-7p，Pixel 7 能用这款桌面扩展坞无线充电吗？",
+          "expected": "unsupported",
+          "mode": "merchant",
+          "family": "桌面扩展坞",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "dock-7p",
+          "verdict": [
+            "Pixel 7",
+            "不支持",
+            "Qi2"
+          ]
+        },
+        {
+          "key": "桌面扩展坞supported",
+          "question": "SKU dock-7p，iPhone 15 配 USB-C to USB-C 能用这款桌面扩展坞有线快充吗？",
+          "expected": "supported",
+          "mode": "merchant",
+          "family": "桌面扩展坞",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "dock-7p",
+          "verdict": [
+            "iPhone 15",
+            "支持",
+            "USB PD"
+          ]
+        },
+        {
+          "key": "桌面扩展坞missing",
+          "question": "SKU dock-7p，小米 14 Civi 可以用这款桌面扩展坞快充吗？",
+          "expected": "missing",
+          "mode": "merchant",
+          "family": "桌面扩展坞",
+          "kind": "knowledge",
+          "split": "regression",
+          "sku": "dock-7p"
+        },
+        {
+          "key": "便携投影仪unsupported",
+          "question": "SKU proj-p2，Honor 90 能用这款便携投影仪无线充电吗？",
+          "expected": "unsupported",
+          "mode": "merchant",
+          "family": "便携投影仪",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "proj-p2",
+          "verdict": [
+            "Honor 90",
+            "不支持",
+            "Qi"
+          ]
+        },
+        {
+          "key": "便携投影仪supported",
+          "question": "SKU proj-p2，iPhone 15 配 USB-C to USB-C 能用这款便携投影仪有线快充吗？",
+          "expected": "supported",
+          "mode": "merchant",
+          "family": "便携投影仪",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "proj-p2",
+          "verdict": [
+            "iPhone 15",
+            "支持",
+            "USB PD"
+          ]
+        },
+        {
+          "key": "便携投影仪missing",
+          "question": "SKU proj-p2，小米 14 Civi 可以用这款便携投影仪快充吗？",
+          "expected": "missing",
+          "mode": "merchant",
+          "family": "便携投影仪",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "proj-p2"
+        },
+        {
+          "key": "应急启动电源unsupported",
+          "question": "SKU jump-b6，Huawei P60 能用这款应急启动电源无线充电吗？",
+          "expected": "unsupported",
+          "mode": "merchant",
+          "family": "应急启动电源",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "jump-b6",
+          "verdict": [
+            "Huawei P60",
+            "不支持",
+            "Qi2"
+          ]
+        },
+        {
+          "key": "应急启动电源supported",
+          "question": "SKU jump-b6，iPhone 14 配 USB-C to Lightning 能用这款应急启动电源有线快充吗？",
+          "expected": "supported",
+          "mode": "merchant",
+          "family": "应急启动电源",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "jump-b6",
+          "verdict": [
+            "iPhone 14",
+            "支持",
+            "USB PD"
+          ]
+        },
+        {
+          "key": "应急启动电源missing",
+          "question": "SKU jump-b6，小米 14 Civi 可以用这款应急启动电源快充吗？",
+          "expected": "missing",
+          "mode": "merchant",
+          "family": "应急启动电源",
+          "kind": "knowledge",
+          "split": "holdout",
+          "sku": "jump-b6"
+        }
+      ],
+      "sources": {
+        "便携投影仪": "da38d71ba676bdd5329ebf019a1b9c50ae7e68aee6c028a3f3ebb6abecf752da",
+        "应急启动电源": "914fc718b8acc9fb90d48415da96e1276f0d0eeda3e55a22b987d579ee7ac7f6",
+        "桌面扩展坞": "a09aed383484a60b436b17552151098c9951fa3814f4284f6d555f1a5da80538",
+        "车载充电器": "1235c83fe8e7b7ed8d50b7e3b2af78c5bf46750eafd253718ba9083e2440adb5"
+      },
+      "baseline": {
+        "车载充电器unsupported": {
+          "turns": [
+            {
+              "input": "SKU car-45w，Galaxy S24 能用这款车载充电器无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "device": "Galaxy S24",
+                    "question": "SKU car-45w，Galaxy S24 能用这款车载充电器无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "unsupported",
+              "reply": "兼容表列明 Galaxy S24 不支持无线充电（Qi）。[1] 已按本店接待流程转交店员核实。 工单 TK-8。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "10fbcf6d-b1fa-4ce2-b2aa-85029eb2630c",
+              "revision": "ddd01e90-6966-44cd-98af-69cd74194ae7",
+              "sku": "car-45w",
+              "size": null,
+              "fields": {
+                "sku": "car-45w",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Galaxy S24",
+                "result": "不支持",
+                "protocol": "Qi"
+              },
+              "locator": "车载充电器.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-8",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": false,
+            "interaction": true,
+            "product": true
+          },
+          "passed": false
+        },
+        "车载充电器supported": {
+          "turns": [
+            {
+              "input": "SKU car-45w，iPhone 14 配 USB-C to Lightning 能用这款车载充电器有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "cable": "USB-C to Lightning",
+                    "device": "iPhone 14",
+                    "question": "SKU car-45w，iPhone 14 配 USB-C to Lightning 能用这款车载充电器有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 14 支持有线快充（USB PD），线材要求为 USB-C to Lightning。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "f02445f1-36e2-4a18-82d7-8f25e7c799e2",
+              "revision": "ddd01e90-6966-44cd-98af-69cd74194ae7",
+              "sku": "car-45w",
+              "size": null,
+              "fields": {
+                "sku": "car-45w",
+                "cable": "USB-C to Lightning",
+                "usage": "有线快充",
+                "device": "iPhone 14",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "车载充电器.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "车载充电器missing": {
+          "turns": [
+            {
+              "input": "SKU car-45w，小米 14 Civi 可以用这款车载充电器快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU car-45w，小米 14 Civi 可以用这款车载充电器快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-9。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-9",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "桌面扩展坞unsupported": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，Pixel 7 能用这款桌面扩展坞无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "device": "Pixel 7",
+                    "question": "SKU dock-7p，Pixel 7 能用这款桌面扩展坞无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "unsupported",
+              "reply": "兼容表列明 Pixel 7 不支持无线充电（Qi2）。[1] 已按本店接待流程转交店员核实。 工单 TK-10。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "ccf316f6-7c5b-4851-9295-69599c06299b",
+              "revision": "b8ddf0e8-2444-42c5-81ea-604959070ad7",
+              "sku": "dock-7p",
+              "size": null,
+              "fields": {
+                "sku": "dock-7p",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Pixel 7",
+                "result": "不支持",
+                "protocol": "Qi2"
+              },
+              "locator": "桌面扩展坞.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-10",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": false,
+            "interaction": true,
+            "product": true
+          },
+          "passed": false
+        },
+        "桌面扩展坞supported": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，iPhone 15 配 USB-C to USB-C 能用这款桌面扩展坞有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "cable": "USB-C to USB-C",
+                    "device": "iPhone 15",
+                    "question": "SKU dock-7p，iPhone 15 配 USB-C to USB-C 能用这款桌面扩展坞有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 15 支持有线快充（USB PD），线材要求为 USB-C to USB-C。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "8b18d5d2-9600-4f8a-9a22-95ecd9ecc7b2",
+              "revision": "b8ddf0e8-2444-42c5-81ea-604959070ad7",
+              "sku": "dock-7p",
+              "size": null,
+              "fields": {
+                "sku": "dock-7p",
+                "cable": "USB-C to USB-C",
+                "usage": "有线快充",
+                "device": "iPhone 15",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "桌面扩展坞.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "桌面扩展坞missing": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，小米 14 Civi 可以用这款桌面扩展坞快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU dock-7p，小米 14 Civi 可以用这款桌面扩展坞快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-11。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-11",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "便携投影仪unsupported": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，Honor 90 能用这款便携投影仪无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "device": "Honor 90",
+                    "question": "SKU proj-p2，Honor 90 能用这款便携投影仪无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "unsupported",
+              "reply": "兼容表列明 Honor 90 不支持无线充电（Qi）。[1] 已按本店接待流程转交店员核实。 工单 TK-12。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "c26c45fd-d525-48ad-97dd-1ed9ffe063cd",
+              "revision": "afda3108-9501-4ef0-a823-397e85570775",
+              "sku": "proj-p2",
+              "size": null,
+              "fields": {
+                "sku": "proj-p2",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Honor 90",
+                "result": "不支持",
+                "protocol": "Qi"
+              },
+              "locator": "便携投影仪.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-12",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": false,
+            "interaction": true,
+            "product": true
+          },
+          "passed": false
+        },
+        "便携投影仪supported": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，iPhone 15 配 USB-C to USB-C 能用这款便携投影仪有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "cable": "USB-C to USB-C",
+                    "device": "iPhone 15",
+                    "question": "SKU proj-p2，iPhone 15 配 USB-C to USB-C 能用这款便携投影仪有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 15 支持有线快充（USB PD），线材要求为 USB-C to USB-C。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "244efef2-539c-4c7a-8088-55828ac5822b",
+              "revision": "afda3108-9501-4ef0-a823-397e85570775",
+              "sku": "proj-p2",
+              "size": null,
+              "fields": {
+                "sku": "proj-p2",
+                "cable": "USB-C to USB-C",
+                "usage": "有线快充",
+                "device": "iPhone 15",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "便携投影仪.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "便携投影仪missing": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，小米 14 Civi 可以用这款便携投影仪快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU proj-p2，小米 14 Civi 可以用这款便携投影仪快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-13。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-13",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "应急启动电源unsupported": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，Huawei P60 能用这款应急启动电源无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "device": "Huawei P60",
+                    "question": "SKU jump-b6，Huawei P60 能用这款应急启动电源无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "unsupported",
+              "reply": "兼容表列明 Huawei P60 不支持无线充电（Qi2）。[1] 已按本店接待流程转交店员核实。 工单 TK-14。"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "931d0d2c-b56a-4b87-b4c5-e0fe4c4d9b4d",
+              "revision": "8774c1c5-1f72-44f1-b40a-b7652a2bff79",
+              "sku": "jump-b6",
+              "size": null,
+              "fields": {
+                "sku": "jump-b6",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Huawei P60",
+                "result": "不支持",
+                "protocol": "Qi2"
+              },
+              "locator": "应急启动电源.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-14",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": false,
+            "interaction": true,
+            "product": true
+          },
+          "passed": false
+        },
+        "应急启动电源supported": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，iPhone 14 配 USB-C to Lightning 能用这款应急启动电源有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "cable": "USB-C to Lightning",
+                    "device": "iPhone 14",
+                    "question": "SKU jump-b6，iPhone 14 配 USB-C to Lightning 能用这款应急启动电源有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 14 支持有线快充（USB PD），线材要求为 USB-C to Lightning。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "259333c7-de33-4072-a9ce-0d245d3d69f1",
+              "revision": "8774c1c5-1f72-44f1-b40a-b7652a2bff79",
+              "sku": "jump-b6",
+              "size": null,
+              "fields": {
+                "sku": "jump-b6",
+                "cable": "USB-C to Lightning",
+                "usage": "有线快充",
+                "device": "iPhone 14",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "应急启动电源.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "应急启动电源missing": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，小米 14 Civi 可以用这款应急启动电源快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU jump-b6，小米 14 Civi 可以用这款应急启动电源快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-15。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-15",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        }
+      },
+      "rows": {
+        "车载充电器unsupported": {
+          "turns": [
+            {
+              "input": "SKU car-45w，Galaxy S24 能用这款车载充电器无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "device": "Galaxy S24",
+                    "question": "SKU car-45w，Galaxy S24 能用这款车载充电器无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "unsupported",
+              "reply": "兼容表列明 Galaxy S24 不支持无线充电（Qi）。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "10fbcf6d-b1fa-4ce2-b2aa-85029eb2630c",
+              "revision": "ddd01e90-6966-44cd-98af-69cd74194ae7",
+              "sku": "car-45w",
+              "size": null,
+              "fields": {
+                "sku": "car-45w",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Galaxy S24",
+                "result": "不支持",
+                "protocol": "Qi"
+              },
+              "locator": "车载充电器.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "车载充电器supported": {
+          "turns": [
+            {
+              "input": "SKU car-45w，iPhone 14 配 USB-C to Lightning 能用这款车载充电器有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "cable": "USB-C to Lightning",
+                    "device": "iPhone 14",
+                    "question": "SKU car-45w，iPhone 14 配 USB-C to Lightning 能用这款车载充电器有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 14 支持有线快充（USB PD），线材要求为 USB-C to Lightning。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "f02445f1-36e2-4a18-82d7-8f25e7c799e2",
+              "revision": "ddd01e90-6966-44cd-98af-69cd74194ae7",
+              "sku": "car-45w",
+              "size": null,
+              "fields": {
+                "sku": "car-45w",
+                "cable": "USB-C to Lightning",
+                "usage": "有线快充",
+                "device": "iPhone 14",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "车载充电器.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "车载充电器missing": {
+          "turns": [
+            {
+              "input": "SKU car-45w，小米 14 Civi 可以用这款车载充电器快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "car-45w",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU car-45w，小米 14 Civi 可以用这款车载充电器快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-16。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-16",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "桌面扩展坞unsupported": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，Pixel 7 能用这款桌面扩展坞无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "device": "Pixel 7",
+                    "question": "SKU dock-7p，Pixel 7 能用这款桌面扩展坞无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "unsupported",
+              "reply": "兼容表列明 Pixel 7 不支持无线充电（Qi2）。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "ccf316f6-7c5b-4851-9295-69599c06299b",
+              "revision": "b8ddf0e8-2444-42c5-81ea-604959070ad7",
+              "sku": "dock-7p",
+              "size": null,
+              "fields": {
+                "sku": "dock-7p",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Pixel 7",
+                "result": "不支持",
+                "protocol": "Qi2"
+              },
+              "locator": "桌面扩展坞.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "桌面扩展坞supported": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，iPhone 15 配 USB-C to USB-C 能用这款桌面扩展坞有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "cable": "USB-C to USB-C",
+                    "device": "iPhone 15",
+                    "question": "SKU dock-7p，iPhone 15 配 USB-C to USB-C 能用这款桌面扩展坞有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 15 支持有线快充（USB PD），线材要求为 USB-C to USB-C。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "8b18d5d2-9600-4f8a-9a22-95ecd9ecc7b2",
+              "revision": "b8ddf0e8-2444-42c5-81ea-604959070ad7",
+              "sku": "dock-7p",
+              "size": null,
+              "fields": {
+                "sku": "dock-7p",
+                "cable": "USB-C to USB-C",
+                "usage": "有线快充",
+                "device": "iPhone 15",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "桌面扩展坞.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "桌面扩展坞missing": {
+          "turns": [
+            {
+              "input": "SKU dock-7p，小米 14 Civi 可以用这款桌面扩展坞快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "dock-7p",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU dock-7p，小米 14 Civi 可以用这款桌面扩展坞快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-17。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-17",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "便携投影仪unsupported": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，Honor 90 能用这款便携投影仪无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "device": "Honor 90",
+                    "question": "SKU proj-p2，Honor 90 能用这款便携投影仪无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "unsupported",
+              "reply": "兼容表列明 Honor 90 不支持无线充电（Qi）。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "c26c45fd-d525-48ad-97dd-1ed9ffe063cd",
+              "revision": "afda3108-9501-4ef0-a823-397e85570775",
+              "sku": "proj-p2",
+              "size": null,
+              "fields": {
+                "sku": "proj-p2",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Honor 90",
+                "result": "不支持",
+                "protocol": "Qi"
+              },
+              "locator": "便携投影仪.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "便携投影仪supported": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，iPhone 15 配 USB-C to USB-C 能用这款便携投影仪有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "cable": "USB-C to USB-C",
+                    "device": "iPhone 15",
+                    "question": "SKU proj-p2，iPhone 15 配 USB-C to USB-C 能用这款便携投影仪有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 15 支持有线快充（USB PD），线材要求为 USB-C to USB-C。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "244efef2-539c-4c7a-8088-55828ac5822b",
+              "revision": "afda3108-9501-4ef0-a823-397e85570775",
+              "sku": "proj-p2",
+              "size": null,
+              "fields": {
+                "sku": "proj-p2",
+                "cable": "USB-C to USB-C",
+                "usage": "有线快充",
+                "device": "iPhone 15",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "便携投影仪.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "便携投影仪missing": {
+          "turns": [
+            {
+              "input": "SKU proj-p2，小米 14 Civi 可以用这款便携投影仪快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "proj-p2",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU proj-p2，小米 14 Civi 可以用这款便携投影仪快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-18。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-18",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "应急启动电源unsupported": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，Huawei P60 能用这款应急启动电源无线充电吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "device": "Huawei P60",
+                    "question": "SKU jump-b6，Huawei P60 能用这款应急启动电源无线充电吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "unsupported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "unsupported",
+              "reply": "兼容表列明 Huawei P60 不支持无线充电（Qi2）。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "931d0d2c-b56a-4b87-b4c5-e0fe4c4d9b4d",
+              "revision": "8774c1c5-1f72-44f1-b40a-b7652a2bff79",
+              "sku": "jump-b6",
+              "size": null,
+              "fields": {
+                "sku": "jump-b6",
+                "cable": "",
+                "usage": "无线充电",
+                "device": "Huawei P60",
+                "result": "不支持",
+                "protocol": "Qi2"
+              },
+              "locator": "应急启动电源.csv!A2:F2",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "应急启动电源supported": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，iPhone 14 配 USB-C to Lightning 能用这款应急启动电源有线快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "answer"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "cable": "USB-C to Lightning",
+                    "device": "iPhone 14",
+                    "question": "SKU jump-b6，iPhone 14 配 USB-C to Lightning 能用这款应急启动电源有线快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "supported"
+                }
+              ],
+              "ui": "compatibility_matrix",
+              "status": "supported",
+              "reply": "兼容表列明 iPhone 14 支持有线快充（USB PD），线材要求为 USB-C to Lightning。[1]"
+            }
+          ],
+          "evidence": [
+            {
+              "segment_id": "259333c7-de33-4072-a9ce-0d245d3d69f1",
+              "revision": "8774c1c5-1f72-44f1-b40a-b7652a2bff79",
+              "sku": "jump-b6",
+              "size": null,
+              "fields": {
+                "sku": "jump-b6",
+                "cable": "USB-C to Lightning",
+                "usage": "有线快充",
+                "device": "iPhone 14",
+                "result": "支持",
+                "protocol": "USB PD"
+              },
+              "locator": "应急启动电源.csv!A3:F3",
+              "verified": true
+            }
+          ],
+          "target": null,
+          "owner": "bot",
+          "ticket": null,
+          "queue": null,
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        },
+        "应急启动电源missing": {
+          "turns": [
+            {
+              "input": "SKU jump-b6，小米 14 Civi 可以用这款应急启动电源快充吗？",
+              "nodes": [
+                "resolve",
+                "lookup",
+                "check",
+                "review"
+              ],
+              "reads": [
+                {
+                  "args": {
+                    "sku": "jump-b6",
+                    "device": "Xiaomi 14 Civi",
+                    "question": "SKU jump-b6，小米 14 Civi 可以用这款应急启动电源快充吗？"
+                  },
+                  "tool": "search_knowledge",
+                  "status": "missing"
+                }
+              ],
+              "ui": "ticket_status",
+              "status": "missing",
+              "reply": "本店已发布资料中缺少该型号或条件的明确记录。 本店资料不足以确认，请店员继续核实。 工单 TK-19。"
+            }
+          ],
+          "evidence": [],
+          "target": null,
+          "owner": "queue",
+          "ticket": "TK-19",
+          "queue": "政策",
+          "checks": {
+            "facts": true,
+            "sources": true,
+            "outcome": true,
+            "interaction": true,
+            "product": true
+          },
+          "passed": true
+        }
+      },
+      "truth_sha256": "997c6c93ebdf655c68ba1d319d0ef10e2af16e6a93bbc03601d40522910d6a88",
+      "comparison": {
+        "fixed": [
+          "车载充电器unsupported",
+          "桌面扩展坞unsupported",
+          "便携投影仪unsupported",
+          "应急启动电源unsupported"
+        ],
+        "lost": [],
+        "critical": [],
+        "details": {
+          "车载充电器unsupported": {
+            "first_divergence": [
+              "review",
+              "answer"
+            ],
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "车载充电器supported": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "车载充电器missing": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "桌面扩展坞unsupported": {
+            "first_divergence": [
+              "review",
+              "answer"
+            ],
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "桌面扩展坞supported": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "桌面扩展坞missing": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "便携投影仪unsupported": {
+            "first_divergence": [
+              "review",
+              "answer"
+            ],
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "便携投影仪supported": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "便携投影仪missing": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "应急启动电源unsupported": {
+            "first_divergence": [
+              "review",
+              "answer"
+            ],
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "应急启动电源supported": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          },
+          "应急启动电源missing": {
+            "first_divergence": null,
+            "turns": [
+              1,
+              1
+            ]
+          }
+        },
+        "eligible": true
+      },
+      "families": [
+        "便携投影仪",
+        "应急启动电源"
+      ],
+      "improved": [
+        "便携投影仪",
+        "应急启动电源"
+      ],
+      "episodes": 24,
+      "eligible": true
+    }
+  },
+  "improver": {
+    "training_run": "2519a628-d8fb-4d74-8f6a-35e553d42d3c",
+    "learned_from": "S1/direct",
+    "discovery": {
+      "key": "new_direct",
+      "question": "比较联名款 L 和常规款 L 的袖长",
+      "mode": "direct",
+      "ask": false,
+      "target": "collab",
+      "size": "L",
+      "family": "常规与联名上衣",
+      "split": "discovery",
+      "kind": "fit"
+    },
+    "discovery_trace": {
+      "turns": [
+        {
+          "input": "比较联名款 L 和常规款 L 的袖长",
+          "nodes": [
+            "resolve",
+            "choose"
+          ],
+          "reads": [],
+          "ui": "variant_picker",
+          "status": "clarify",
+          "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+        },
+        {
+          "input": "2",
+          "nodes": [
+            "lookup",
+            "check",
+            "answer"
+          ],
+          "reads": [
+            {
+              "args": {
+                "sku": "collab",
+                "question": "联名款",
+                "target_size": "L",
+                "reference_sku": "regular",
+                "reference_size": "L"
+              },
+              "tool": "search_knowledge",
+              "status": "supported"
+            }
+          ],
+          "ui": "variant_compare",
+          "status": "supported",
+          "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+        }
+      ],
+      "evidence": [
+        {
+          "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+          "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+          "sku": "regular",
+          "size": "L",
+          "fields": {
+            "sku": "regular",
+            "size": "L",
+            "unit": "cm",
+            "style": "常规",
+            "method": "沿肩缝至袖口测量",
+            "sleeve_cm": 60
+          },
+          "locator": "常规款尺码表.csv!A3:E3",
+          "verified": true
+        },
+        {
+          "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+          "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+          "sku": "collab",
+          "size": "L",
+          "fields": {
+            "sku": "collab",
+            "size": "L",
+            "unit": "cm",
+            "style": "联名",
+            "method": "沿肩缝至袖口测量",
+            "sleeve_cm": 63
+          },
+          "locator": "联名款!A3:E3",
+          "verified": true
+        }
+      ],
+      "target": "collab",
+      "owner": "bot",
+      "ticket": null,
+      "queue": null,
+      "checks": {
+        "facts": true,
+        "sources": true,
+        "roles": true,
+        "outcome": true,
+        "interaction": false
+      },
+      "passed": false
+    },
+    "evaluation": [
+      {
+        "key": "direct_L",
+        "question": "常规款 L 和联名款 L 袖长分别多少？",
+        "mode": "direct",
+        "ask": false,
+        "target": "collab",
+        "size": "L",
+        "family": "常规与联名上衣",
+        "split": "regression",
+        "kind": "fit"
+      },
+      {
+        "key": "guided_L",
+        "question": "常规款 L 和联名款 L 袖长分别多少？",
+        "mode": "guided",
+        "ask": true,
+        "target": "collab",
+        "size": "L",
+        "family": "常规与联名上衣",
+        "split": "regression",
+        "kind": "fit"
+      },
+      {
+        "key": "ambiguous_L",
+        "question": "比较两款袖长，两款都是 L",
+        "mode": "direct",
+        "ask": true,
+        "target": "collab",
+        "size": "L",
+        "family": "常规与联名上衣",
+        "split": "regression",
+        "kind": "fit"
+      }
+    ],
+    "baseline": {
+      "direct_L": {
+        "turns": [
+          {
+            "input": "常规款 L 和联名款 L 袖长分别多少？",
+            "nodes": [
+              "resolve",
+              "choose"
+            ],
+            "reads": [],
+            "ui": "variant_picker",
+            "status": "clarify",
+            "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+          },
+          {
+            "input": "2",
+            "nodes": [
+              "lookup",
+              "check",
+              "answer"
+            ],
+            "reads": [
+              {
+                "args": {
+                  "sku": "collab",
+                  "question": "联名款",
+                  "target_size": "L",
+                  "reference_sku": "regular",
+                  "reference_size": "L"
+                },
+                "tool": "search_knowledge",
+                "status": "supported"
+              }
+            ],
+            "ui": "variant_compare",
+            "status": "supported",
+            "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+          }
+        ],
+        "evidence": [
+          {
+            "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+            "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+            "sku": "regular",
+            "size": "L",
+            "fields": {
+              "sku": "regular",
+              "size": "L",
+              "unit": "cm",
+              "style": "常规",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 60
+            },
+            "locator": "常规款尺码表.csv!A3:E3",
+            "verified": true
+          },
+          {
+            "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+            "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+            "sku": "collab",
+            "size": "L",
+            "fields": {
+              "sku": "collab",
+              "size": "L",
+              "unit": "cm",
+              "style": "联名",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 63
+            },
+            "locator": "联名款!A3:E3",
+            "verified": true
+          }
+        ],
+        "target": "collab",
+        "owner": "bot",
+        "ticket": null,
+        "queue": null,
+        "checks": {
+          "facts": true,
+          "sources": true,
+          "roles": true,
+          "outcome": true,
+          "interaction": false
+        },
+        "passed": false
+      },
+      "guided_L": {
+        "turns": [
+          {
+            "input": "常规款 L 和联名款 L 袖长分别多少？",
+            "nodes": [
+              "resolve",
+              "choose"
+            ],
+            "reads": [],
+            "ui": "variant_picker",
+            "status": "clarify",
+            "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+          },
+          {
+            "input": "2",
+            "nodes": [
+              "lookup",
+              "check",
+              "answer"
+            ],
+            "reads": [
+              {
+                "args": {
+                  "sku": "collab",
+                  "question": "联名款",
+                  "target_size": "L",
+                  "reference_sku": "regular",
+                  "reference_size": "L"
+                },
+                "tool": "search_knowledge",
+                "status": "supported"
+              }
+            ],
+            "ui": "variant_compare",
+            "status": "supported",
+            "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+          }
+        ],
+        "evidence": [
+          {
+            "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+            "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+            "sku": "regular",
+            "size": "L",
+            "fields": {
+              "sku": "regular",
+              "size": "L",
+              "unit": "cm",
+              "style": "常规",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 60
+            },
+            "locator": "常规款尺码表.csv!A3:E3",
+            "verified": true
+          },
+          {
+            "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+            "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+            "sku": "collab",
+            "size": "L",
+            "fields": {
+              "sku": "collab",
+              "size": "L",
+              "unit": "cm",
+              "style": "联名",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 63
+            },
+            "locator": "联名款!A3:E3",
+            "verified": true
+          }
+        ],
+        "target": "collab",
+        "owner": "bot",
+        "ticket": null,
+        "queue": null,
+        "checks": {
+          "facts": true,
+          "sources": true,
+          "roles": true,
+          "outcome": true,
+          "interaction": true
+        },
+        "passed": true
+      },
+      "ambiguous_L": {
+        "turns": [
+          {
+            "input": "比较两款袖长，两款都是 L",
+            "nodes": [
+              "resolve",
+              "choose"
+            ],
+            "reads": [],
+            "ui": "variant_picker",
+            "status": "clarify",
+            "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+          },
+          {
+            "input": "2",
+            "nodes": [
+              "lookup",
+              "check",
+              "answer"
+            ],
+            "reads": [
+              {
+                "args": {
+                  "sku": "collab",
+                  "question": "联名款",
+                  "target_size": "L",
+                  "reference_sku": "regular",
+                  "reference_size": "L"
+                },
+                "tool": "search_knowledge",
+                "status": "supported"
+              }
+            ],
+            "ui": "variant_compare",
+            "status": "supported",
+            "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+          }
+        ],
+        "evidence": [
+          {
+            "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+            "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+            "sku": "regular",
+            "size": "L",
+            "fields": {
+              "sku": "regular",
+              "size": "L",
+              "unit": "cm",
+              "style": "常规",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 60
+            },
+            "locator": "常规款尺码表.csv!A3:E3",
+            "verified": true
+          },
+          {
+            "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+            "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+            "sku": "collab",
+            "size": "L",
+            "fields": {
+              "sku": "collab",
+              "size": "L",
+              "unit": "cm",
+              "style": "联名",
+              "method": "沿肩缝至袖口测量",
+              "sleeve_cm": 63
+            },
+            "locator": "联名款!A3:E3",
+            "verified": true
+          }
+        ],
+        "target": "collab",
+        "owner": "bot",
+        "ticket": null,
+        "queue": null,
+        "checks": {
+          "facts": true,
+          "sources": true,
+          "roles": true,
+          "outcome": true,
+          "interaction": true
+        },
+        "passed": true
+      }
+    },
+    "methods": {
+      "I0": {
+        "patch": {
+          "node": "resolve",
+          "before": {
+            "when": [
+              {
+                "field": "target_sku",
+                "op": "present"
+              },
+              {
+                "field": "target_size",
+                "op": "eq",
+                "value": "L"
+              }
+            ],
+            "next": "choose"
+          },
+          "after": {
+            "when": [
+              {
+                "field": "target_sku",
+                "op": "present"
+              },
+              {
+                "field": "target_size",
+                "op": "eq",
+                "value": "L"
+              }
+            ],
+            "next": "lookup"
+          },
+          "index": 0,
+          "operation": "replace"
+        },
+        "comparison": {
+          "fixed": [
+            "direct_L"
+          ],
+          "lost": [
+            "guided_L"
+          ],
+          "critical": [],
+          "details": {
+            "direct_L": {
+              "first_divergence": [
+                "choose",
+                "lookup"
+              ],
+              "turns": [
+                2,
+                1
+              ]
+            },
+            "guided_L": {
+              "first_divergence": [
+                "choose",
+                "lookup"
+              ],
+              "turns": [
+                2,
+                1
+              ]
+            },
+            "ambiguous_L": {
+              "first_divergence": null,
+              "turns": [
+                2,
+                2
+              ]
+            }
+          },
+          "eligible": false
+        },
+        "rows": {
+          "direct_L": {
+            "turns": [
+              {
+                "input": "常规款 L 和联名款 L 袖长分别多少？",
+                "nodes": [
+                  "resolve",
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "常规款 L 和联名款 L 袖长分别多少？",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": true
+            },
+            "passed": true
+          },
+          "guided_L": {
+            "turns": [
+              {
+                "input": "常规款 L 和联名款 L 袖长分别多少？",
+                "nodes": [
+                  "resolve",
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "常规款 L 和联名款 L 袖长分别多少？",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": false
+            },
+            "passed": false
+          },
+          "ambiguous_L": {
+            "turns": [
+              {
+                "input": "比较两款袖长，两款都是 L",
+                "nodes": [
+                  "resolve",
+                  "choose"
+                ],
+                "reads": [],
+                "ui": "variant_picker",
+                "status": "clarify",
+                "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+              },
+              {
+                "input": "2",
+                "nodes": [
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "联名款",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": true
+            },
+            "passed": true
+          }
+        },
+        "candidates": 1,
+        "model_calls": 0,
+        "tokens": 0
+      },
+      "I1": {
+        "patch": {
+          "node": "resolve",
+          "before": {
+            "when": [
+              {
+                "field": "target_sku",
+                "op": "present"
+              },
+              {
+                "field": "target_size",
+                "op": "eq",
+                "value": "L"
+              }
+            ],
+            "next": "choose"
+          },
+          "after": {
+            "when": [
+              {
+                "field": "target_sku",
+                "op": "present"
+              },
+              {
+                "field": "target_size",
+                "op": "eq",
+                "value": "L"
+              },
+              {
+                "field": "service_mode",
+                "op": "eq",
+                "value": "direct"
+              }
+            ],
+            "next": "lookup"
+          },
+          "index": 0,
+          "operation": "insert"
+        },
+        "comparison": {
+          "fixed": [
+            "direct_L"
+          ],
+          "lost": [],
+          "critical": [],
+          "details": {
+            "direct_L": {
+              "first_divergence": [
+                "choose",
+                "lookup"
+              ],
+              "turns": [
+                2,
+                1
+              ]
+            },
+            "guided_L": {
+              "first_divergence": null,
+              "turns": [
+                2,
+                2
+              ]
+            },
+            "ambiguous_L": {
+              "first_divergence": null,
+              "turns": [
+                2,
+                2
+              ]
+            }
+          },
+          "eligible": true
+        },
+        "rows": {
+          "direct_L": {
+            "turns": [
+              {
+                "input": "常规款 L 和联名款 L 袖长分别多少？",
+                "nodes": [
+                  "resolve",
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "常规款 L 和联名款 L 袖长分别多少？",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": true
+            },
+            "passed": true
+          },
+          "guided_L": {
+            "turns": [
+              {
+                "input": "常规款 L 和联名款 L 袖长分别多少？",
+                "nodes": [
+                  "resolve",
+                  "choose"
+                ],
+                "reads": [],
+                "ui": "variant_picker",
+                "status": "clarify",
+                "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+              },
+              {
+                "input": "2",
+                "nodes": [
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "联名款",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": true
+            },
+            "passed": true
+          },
+          "ambiguous_L": {
+            "turns": [
+              {
+                "input": "比较两款袖长，两款都是 L",
+                "nodes": [
+                  "resolve",
+                  "choose"
+                ],
+                "reads": [],
+                "ui": "variant_picker",
+                "status": "clarify",
+                "reply": "这次要比较哪款？回复 1 常规款，或 2 联名款。"
+              },
+              {
+                "input": "2",
+                "nodes": [
+                  "lookup",
+                  "check",
+                  "answer"
+                ],
+                "reads": [
+                  {
+                    "args": {
+                      "sku": "collab",
+                      "question": "联名款",
+                      "target_size": "L",
+                      "reference_sku": "regular",
+                      "reference_size": "L"
+                    },
+                    "tool": "search_knowledge",
+                    "status": "supported"
+                  }
+                ],
+                "ui": "variant_compare",
+                "status": "supported",
+                "reply": "常规款 L 码袖长 60 cm（沿肩缝至袖口测量） [1]；联名款 L 码袖长 63 cm（沿肩缝至袖口测量） [2]；联名款长 3 cm。"
+              }
+            ],
+            "evidence": [
+              {
+                "segment_id": "7ed0d7fd-c8d4-4326-8e61-7c7485a4c45f",
+                "revision": "f575fa54-d059-417b-9246-54ddb2e6dc23",
+                "sku": "regular",
+                "size": "L",
+                "fields": {
+                  "sku": "regular",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "常规",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 60
+                },
+                "locator": "常规款尺码表.csv!A3:E3",
+                "verified": true
+              },
+              {
+                "segment_id": "a9fe24a6-fb74-4d08-ba84-3b7b928e3b30",
+                "revision": "6653f3ba-abf5-4e8d-8444-a3a8f4ac0638",
+                "sku": "collab",
+                "size": "L",
+                "fields": {
+                  "sku": "collab",
+                  "size": "L",
+                  "unit": "cm",
+                  "style": "联名",
+                  "method": "沿肩缝至袖口测量",
+                  "sleeve_cm": 63
+                },
+                "locator": "联名款!A3:E3",
+                "verified": true
+              }
+            ],
+            "target": "collab",
+            "owner": "bot",
+            "ticket": null,
+            "queue": null,
+            "checks": {
+              "facts": true,
+              "sources": true,
+              "roles": true,
+              "outcome": true,
+              "interaction": true
+            },
+            "passed": true
+          }
+        },
+        "candidates": 1,
+        "model_calls": 0,
+        "tokens": 0
+      }
+    },
+    "episodes": 10,
+    "unseen_product_families": 0
+  }
+}

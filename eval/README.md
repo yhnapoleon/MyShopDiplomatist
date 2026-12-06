@@ -1,0 +1,31 @@
+# 织答的测试用例与历轮实验
+
+想看客服为什么进步，可以先打开下表前四行。同一个买家目标有改动前后的对话、工具结果或最终账本，可以找出两版第一次做出不同决定的地方。各组用例有重叠，统计时分别使用各自的分母。
+
+| 从哪例读起 | 怎样对照 | 能看出什么 |
+|---|---|---|
+| [R08：退款卡与匿名质检](history/panel/R.json) | 搜索 `"id": "R08"`，依次看 `live.turns`、`ledger` 和 `blind.scores` | 首轮展示 72.19 元，第二轮才按买家确认登记。盲评认为少了预览，同一文件保留其原判和依据。 |
+| [改单与并行申请](history/tools/paired.json) | 找 `revise` 和 `separate`，比较三个 `arms` 的 `turns`、`snapshots` | “改退贵的”要使旧卡失效；“两份都保留”需要两个独立事项。两个场景都在检验工具合并会不会误合并申请。另有[换订单、换措辞的反序复测](history/tools/transfer.json)。 |
+| [H04 / H06：退两件是多少钱、只办灯有没有写入](history/refund-repair.json) | 对比冻结原话回放和自由买家两类轨迹，查看每轮回复、工具和账本 | 同件数乘第一个单价会多算，确认句被拒后仍可能回复“已提交”。另见 [H11 未授权建单与修复](history/handoff.json)。 |
+| [官方第 74 题](history/retail/formal/74.json) | 看 `task.user_scenario` 和三次 `trials` 的消息、工具实参、断言、数据库终态奖分 | 把退货款去向政策套用到改单差价，会误导买家接受另一个支付方式。另看 [38 题](history/retail/formal/38.json) 的真实授权与固定取消原因冲突、[68 题](history/retail/formal/68.json) 的金额对但订单指错。 |
+| [第 18 题早期三轮](history/retail/fixed12/18.json) | 找出被当作替换目标的 SKU，对照目标商品与原 SKU | 库存有货、工具接受参数，仍可能违反“同产品不同规格”的换货要求。 |
+
+## 按实验查证
+
+**同题复查版本改动。** v2 与 v3 都测过 17 题，分别成功 42/51 和 48/51。79 题从 0/3 到 3/3，18 题从 3/3 到 2/3。每题都有三个独立会话，可按题号找到第一次选错订单或商品的工具调用。[17 题对照表](history/retail/matched-v2-v3.json) · [v1 原始扩大批次](history/retail/formal-v1) · [v2 原始扩大批次](history/retail/formal-v2) · [v3 正式批次](history/retail/formal)
+
+另有 5 类店内操作，每种从新库重复运行三次，15/15 通过；同价澄清、购买属性缺证、并存预览、换货差额和关闭模型分别检查一次，5/5 通过。[店内专项操作及边界回执](history/store-operations.json)
+
+| 数据 | 样本、观察对象与指标 | 入口 |
+|---|---|---|
+| 本店四类固定事项 | 20 个任务模板，各 4 个初态；两个系统各 80 段。每题可读原目标、双方逐轮回复、工具、可见卡片和账本、原始程序分、校准后逐项判据、匿名质检的顺序和理由。 | [售前 P](history/panel/P.json) · [订单 O](history/panel/O.json) · [退款 R](history/panel/R.json) · [投诉 C](history/panel/C.json) |
+| 退款工具对照 | 6 个主比较任务和 2 个反序复测任务，每个用相同买家话术分别测三版，共 24 段。一种任务、一个版本只跑一次。 | [主比较](history/tools/paired.json) · [反序复测](history/tools/transfer.json) |
+| 本店自由买家 | 12 个新目标，预选 6 个各追加两次，另设 D01 观察项。业务 19/24、严格 18/24。专项回放和后续自由复验独立统计。 | [冻结目标和逐项判定](cases.json) · [退款复验](history/refund-repair.json) · [交接复验](history/handoff.json) |
+| 本地中文固定脚本 | 相同 12 题在修复前后完整通过均为 0/12。10 项受控对照检查了对象改口、另开申请、同价消歧等局部行为。 | [两次逐题分与受控轨迹](history/reference-controls.json) |
+| 官方英文零售环境 | 早期固定 12 题 × 3 次，34/36 成功，10/12 题三次全过；扩测 10 题各一次，9/10；正式 test 全部 40 题 × 3 次，106/120，29/40 三次全过。早期按专项选题，与正式题有交集。 | [早期 12 题](history/retail/fixed12) · [扩测 10 题](history/retail/expansion10) · [正式 40 题](history/retail/formal) |
+| 中文知识检索与商户流程 | 检索留出 21 问，含缺证、歧义及适用范围。另用服饰和数码商品族留出，对照商户候选策略的动作、追问和工单终态。 | [检索问题、金标准和分项验收](history/retrieval.json) · [商户候选与现行流程](history/merchant-holdout.json) |
+| 演示实录 | 同一订单购买、签收、单件退货、余件投诉。九段录屏、四个章节。录像内七个文字请求的等待可由每段 `wait_windows` 与源帧范围核对。 | [九段办理用例](cases.json) |
+
+英文题每题单独一个 JSON。文件先列模拟买家可知信息、隐藏目标和参考动作，再列每轮对话、工具实参、工具返回及 reward 分解。正式批次按模拟 ID 与冻结成绩表逐一对齐，第 7、8 批采用已经调和过的原始记录。程序判断、GPT-4.1 与 Codex 复核分别标注，23 段复核的逐断言判断见[第七批](history/retail/judge-7.json)和[第八批](history/retail/judge-8.json)。上游的英文任务及合成账户资料来自固定修订的 τ²-bench。[原始题库](https://github.com/sierra-research/tau2-bench/tree/a2c024725189473d2d7cea3a5cfdbcc67478e41f/data/tau2/domains/retail) · [许可证](history/retail/LICENSE.txt)
+
+源码仓库根目录运行 `python scripts/verify_submission.py` 即可从数据复算。源文件指纹见 [SHA-256 清单](history/source-sha256.json)。

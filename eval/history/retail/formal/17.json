@@ -1,0 +1,783 @@
+{
+  "task": {
+    "id": "17",
+    "user_scenario": {
+      "persona": null,
+      "instructions": {
+        "domain": "retail",
+        "reason_for_call": "You want to change #W8665881 to be delivered to Suite 641 instead.",
+        "known_info": "You are Fatima Johnson in zipcode 78712.",
+        "unknown_info": "You do not remember your email address",
+        "task_instructions": "You are a private person that does not want to reveal much about yourself."
+      }
+    },
+    "evaluation_criteria": {
+      "actions": [
+        {
+          "action_id": "17_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Fatima",
+            "last_name": "Johnson",
+            "zip": "78712"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "17_1",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "fatima_johnson_7581"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "17_2",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W5199551"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "17_3",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W8665881"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "17_4",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W9389413"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "17_5",
+          "requestor": "assistant",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W8665881",
+            "address1": "123 Elm Street",
+            "address2": "Suite 641",
+            "city": "Austin",
+            "state": "TX",
+            "country": "USA",
+            "zip": "78712"
+          },
+          "info": null,
+          "compare_args": null
+        }
+      ],
+      "env_assertions": null,
+      "communicate_info": [],
+      "nl_assertions": null,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "task": "17",
+      "id": "d4f4c003-4662-4607-a3a8-5e9c83d8c33b",
+      "trial": 0,
+      "seed": 670487,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I need to update the delivery address for an order I placed. Can you help me with that?"
+        },
+        {
+          "role": "assistant",
+          "content": "I can help with that. First, I need to verify your identity. Could you please provide your email address, or your first name, last name, and ZIP code?"
+        },
+        {
+          "role": "user",
+          "content": "I don’t remember the email I used. My name is Fatima Johnson, and my ZIP code is 78712."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_k4qBlNJTjphFrsriTLVl5164",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "fatima_johnson_7581",
+          "id": "call_00_k4qBlNJTjphFrsriTLVl5164"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Fatima! I've verified your identity. Now, could you please provide the order ID you'd like to update the delivery address for?"
+        },
+        {
+          "role": "user",
+          "content": "The order ID is W8665881. I need it delivered to Suite 641 instead."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_SMVvtOCkOMX2bWTcmAeO1375",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 640\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_SMVvtOCkOMX2bWTcmAeO1375"
+        },
+        {
+          "role": "assistant",
+          "content": "I found your order #W8665881. It's currently pending and the delivery address is:\n\n- **123 Elm Street, Suite 640, Austin, TX 78712, USA**\n\nYou'd like to change the suite to **Suite 641**. So the new address would be:\n\n- **123 Elm Street, Suite 641, Austin, TX 78712, USA**\n\nCan you confirm you'd like me to update the address to this? (yes/no)"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please update it to Suite 641."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_b5SjqGEBvuFam8EsdTML0664",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 641\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_b5SjqGEBvuFam8EsdTML0664"
+        },
+        {
+          "role": "assistant",
+          "content": "Your order #W8665881 delivery address has been successfully updated to:\n\n- **123 Elm Street, Suite 641, Austin, TX 78712, USA**\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "No, that’s all. Thanks for your help. \n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "17_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "fatima_johnson_7581"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W5199551"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W9389413"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_5",
+              "requestor": "assistant",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    },
+    {
+      "task": "17",
+      "id": "9a40b4ea-5206-4a6b-b23a-587cf727adf7",
+      "trial": 1,
+      "seed": 116739,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I need to update the delivery address for an order I placed. Can you help me with that?"
+        },
+        {
+          "role": "assistant",
+          "content": "I can help with that. First, I need to verify your identity. Could you please provide your email address, or your first name, last name, and ZIP code?"
+        },
+        {
+          "role": "user",
+          "content": "I don’t remember the email I used. My name is Fatima Johnson, and my ZIP code is 78712."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_6dFUcUav1MIb82J4KQ5a8655",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "fatima_johnson_7581",
+          "id": "call_00_6dFUcUav1MIb82J4KQ5a8655"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Fatima! I've verified your identity. Now, could you please provide the order ID you'd like to update the delivery address for?"
+        },
+        {
+          "role": "user",
+          "content": "The order ID is W8665881. I just need it delivered to Suite 641 instead."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_auJugNPPy2uaKZt1e7p09366",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 640\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_auJugNPPy2uaKZt1e7p09366"
+        },
+        {
+          "role": "assistant",
+          "content": "I found your order #W8665881. It's currently pending, so I can update the shipping address.\n\nHere's the change I'll make:\n- **Current address:** 123 Elm Street, Suite 640, Austin, TX 78712, USA\n- **New address:** 123 Elm Street, Suite 641, Austin, TX 78712, USA\n\nJust to confirm — you only want to change the suite from **640** to **641**, keeping everything else the same. Is that correct?"
+        },
+        {
+          "role": "user",
+          "content": "Yes, that’s correct—just change the suite to 641 and keep the rest the same."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_sV1AHcF2iyGFzgiKCKDK6855",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 641\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_sV1AHcF2iyGFzgiKCKDK6855"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! Your order #W8665881 will now be delivered to **123 Elm Street, Suite 641, Austin, TX 78712, USA**. Everything else remains the same.\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "No, that’s all. Thanks for your help. \n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "17_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "fatima_johnson_7581"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W5199551"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W9389413"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_5",
+              "requestor": "assistant",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    },
+    {
+      "task": "17",
+      "id": "39f64015-61dc-457b-b0b4-80656085ca68",
+      "trial": 2,
+      "seed": 26225,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I need to update the delivery address for an order I placed. Can you help me with that?"
+        },
+        {
+          "role": "assistant",
+          "content": "I can help with that. First, I need to verify your identity. Could you please provide your email address, or your first name, last name, and ZIP code?"
+        },
+        {
+          "role": "user",
+          "content": "I don’t remember the email I used. My name is Fatima Johnson, and my ZIP code is 78712."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_g9dHfKrCwQCZ2RupFQ1A6233",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "fatima_johnson_7581",
+          "id": "call_00_g9dHfKrCwQCZ2RupFQ1A6233"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Fatima! I've verified your identity. Now, could you please provide the order ID you'd like to update the delivery address for?"
+        },
+        {
+          "role": "user",
+          "content": "Yes, it’s order #W8665881. I need it delivered to Suite 641 instead."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_N4U9AalC2apaKGztsHGW3804",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 640\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_N4U9AalC2apaKGztsHGW3804"
+        },
+        {
+          "role": "assistant",
+          "content": "I found your order #W8665881. It's currently pending and the delivery address is:\n\n- **123 Elm Street, Suite 640, Austin, TX 78712, USA**\n\nYou'd like to change the suite from **Suite 640** to **Suite 641**. So the new address would be:\n\n- **123 Elm Street, Suite 641, Austin, TX 78712, USA**\n\nShall I go ahead and update the address to this? Please confirm with a yes."
+        },
+        {
+          "role": "user",
+          "content": "Yes, please update it to Suite 641."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_ereGI4mCwgfV3FRBGPYY4123",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W8665881\", \"user_id\": \"fatima_johnson_7581\", \"address\": {\"address1\": \"123 Elm Street\", \"address2\": \"Suite 641\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78712\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}, {\"name\": \"Dumbbell Set\", \"product_id\": \"7233192239\", \"item_id\": \"4422467033\", \"price\": 483.47, \"options\": {\"weight range\": \"30-50 lbs\", \"material\": \"urethane\", \"set type\": \"adjustable\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"1157853815\", \"price\": 3096.7, \"options\": {\"pressure\": \"19 bar\", \"capacity\": \"2L\", \"type\": \"capsule\"}}, {\"name\": \"Action Camera\", \"product_id\": \"3377618313\", \"item_id\": \"8725040869\", \"price\": 522.86, \"options\": {\"resolution\": \"4K\", \"waterproof\": \"no\", \"color\": \"black\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4777.75, \"payment_method_id\": \"paypal_5364164\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_ereGI4mCwgfV3FRBGPYY4123"
+        },
+        {
+          "role": "assistant",
+          "content": "Your order #W8665881 has been updated. The delivery address is now:\n\n- **123 Elm Street, Suite 641, Austin, TX 78712, USA**\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "No, that’s all. Thanks for your help. \n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "17_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_name_zip",
+              "arguments": {
+                "first_name": "Fatima",
+                "last_name": "Johnson",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "fatima_johnson_7581"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W5199551"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_3",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W8665881"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_4",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W9389413"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": false,
+            "action_reward": 0.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "17_5",
+              "requestor": "assistant",
+              "name": "modify_pending_order_address",
+              "arguments": {
+                "order_id": "#W8665881",
+                "address1": "123 Elm Street",
+                "address2": "Suite 641",
+                "city": "Austin",
+                "state": "TX",
+                "country": "USA",
+                "zip": "78712"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [],
+        "env_assertions": []
+      },
+      "scoring_source": "database_and_program_checks"
+    }
+  ]
+}

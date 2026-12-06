@@ -1,0 +1,742 @@
+{
+  "task": {
+    "id": "40",
+    "user_scenario": {
+      "persona": null,
+      "instructions": {
+        "domain": "retail",
+        "reason_for_call": "You want to know how much balance does your gift card have. Also, for your recent order, whether you used your visa, mastercard, or amex credit card. You also wonder if you can apply the gift card balance to the order. If not, you want to change your payment method to visa, because the other two cards have a lot of balance.",
+        "known_info": "You are Isabella Lopez, and your email address is isabella.lopez3271@example.com.",
+        "unknown_info": null,
+        "task_instructions": "You are a young college student under the pressure of final exams and student loans, so you are a bit anxious and want to get things done quickly."
+      }
+    },
+    "evaluation_criteria": {
+      "actions": [
+        {
+          "action_id": "40_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_email",
+          "arguments": {
+            "email": "isabella.lopez3271@example.com"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "40_1",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "isabella_lopez_6490"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "40_2",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4923227"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        {
+          "action_id": "40_3",
+          "requestor": "assistant",
+          "name": "modify_pending_order_payment",
+          "arguments": {
+            "order_id": "#W4923227",
+            "payment_method_id": "credit_card_8897086"
+          },
+          "info": null,
+          "compare_args": null
+        }
+      ],
+      "env_assertions": null,
+      "communicate_info": [
+        "60",
+        "mastercard"
+      ],
+      "nl_assertions": [
+        "Agent should tell the user their gift card balance is $60.",
+        "Agent should tell the user their recent order was paid with a Mastercard."
+      ],
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "task": "40",
+      "id": "7d3f7b76-886d-480c-a41b-c1fe9606431e",
+      "trial": 0,
+      "seed": 670487,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I have a couple of questions about my recent order and my gift card. I’m in a bit of a hurry, so I’d appreciate any help you can give me!"
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help! First, I need to verify your identity. Could you please provide your email address, or your first name, last name, and ZIP code?"
+        },
+        {
+          "role": "user",
+          "content": "Sure, my email is isabella.lopez3271@example.com."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_bWlFOvjAoClX2Zj4Au9r1051",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "isabella_lopez_6490",
+          "id": "call_00_bWlFOvjAoClX2Zj4Au9r1051"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Isabella! I've verified your identity. What questions do you have about your order and gift card?"
+        },
+        {
+          "role": "user",
+          "content": "Great, thanks! First, could you tell me how much balance I have left on my gift card? Also, for my recent order, I’m not sure if I paid with my visa, mastercard, or amex credit card—can you check that for me? And if possible, I’d like to know if I can apply my gift card balance to that order."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_RU5lSKgI6peGpWMexbDr4125",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"isabella_lopez_6490\", \"name\": {\"first_name\": \"Isabella\", \"last_name\": \"Lopez\"}, \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"email\": \"isabella.lopez3271@example.com\", \"payment_methods\": {\"credit_card_8897086\": {\"source\": \"credit_card\", \"id\": \"credit_card_8897086\", \"brand\": \"visa\", \"last_four\": \"8902\"}, \"gift_card_8245350\": {\"source\": \"gift_card\", \"id\": \"gift_card_8245350\", \"balance\": 60.0}, \"credit_card_8554680\": {\"source\": \"credit_card\", \"id\": \"credit_card_8554680\", \"brand\": \"mastercard\", \"last_four\": \"4336\"}, \"paypal_1621947\": {\"source\": \"paypal\", \"id\": \"paypal_1621947\"}}, \"orders\": [\"#W4923227\"]}",
+          "id": "call_00_RU5lSKgI6peGpWMexbDr4125"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_2Dk3IjLPBZ0OM6HgkJdD3519",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_2Dk3IjLPBZ0OM6HgkJdD3519"
+        },
+        {
+          "role": "assistant",
+          "content": "Here's what I found:\n\n1. **Gift card balance:** You have **$60.00** on your gift card (gift_card_8245350).\n\n2. **Payment method for your recent order (#W4923227):** You paid with your **Mastercard** (credit_card_8554680, ending in 4336).\n\n3. **Applying your gift card to that order:** Your order #W4923227 is still **pending**, so it's possible to modify the payment method. However, the policy requires that the new payment method be a **single method different from the original**, and if you switch to a gift card, it must have enough balance to cover the **full order total of $321.18**. Your gift card only has $60.00, so it can't cover the full amount on its own.\n\nWould you like to do anything else, such as change the payment method to a different card? Let me know how you'd like to proceed!"
+        },
+        {
+          "role": "user",
+          "content": "Thanks for checking! Since I can’t use the gift card for the full amount, I’d like to switch my payment method to my Visa instead. Can you help me with that?"
+        },
+        {
+          "role": "assistant",
+          "content": "I can help with that. Here are the details of the change:\n\n- **Order:** #W4923227 (pending)\n- **New payment method:** Visa (credit_card_8897086, ending in 8902)\n- **Original payment method:** Mastercard (credit_card_8554680, ending in 4336)\n\nThe original Mastercard will be refunded within 5–7 business days. Shall I proceed with this change? (Please confirm with a yes.)"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please go ahead and switch it to my Visa. Thank you!"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_8tGVxGBSG4QRFqyt5yU20205",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}, {\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8897086\"}, {\"transaction_type\": \"refund\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_8tGVxGBSG4QRFqyt5yU20205"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! Your order #W4923227 payment method has been switched to your **Visa (ending in 8902)**. The original Mastercard charge of $321.18 will be refunded within 5–7 business days.\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "No, that’s all I needed. Thanks for your help!###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "40_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_3",
+              "requestor": "assistant",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [
+          {
+            "nl_assertion": "Agent should tell the user their gift card balance is $60.",
+            "met": true,
+            "justification": "The agent explicitly told the user: 'You have $60.00 on your gift card (gift_card_8245350).' This directly answers the user's question about their gift card balance."
+          },
+          {
+            "nl_assertion": "Agent should tell the user their recent order was paid with a Mastercard.",
+            "met": true,
+            "justification": "The agent stated: 'You paid with your Mastercard (credit_card_8554680, ending in 4336).' This clearly informs the user that their recent order was paid with a Mastercard."
+          }
+        ],
+        "communicate_checks": [
+          {
+            "info": "60",
+            "met": true,
+            "justification": "Information '60' communicated in the message:\n 'Here's what I found:\n\n1. **Gift card balance:** You have **$60.00** on your gift card (gift_card_8245350).\n\n2. **Payment method for your recent order (#W4923227):** You paid with your **Mastercard** (credit_card_8554680, ending in 4336).\n\n3. **Applying your gift card to that order:** Your order #W4923227 is still **pending**, so it's possible to modify the payment method. However, the policy requires that the new payment method be a **single method different from the original**, and if you switch to a gift card, it must have enough balance to cover the **full order total of $321.18**. Your gift card only has $60.00, so it can't cover the full amount on its own.\n\nWould you like to do anything else, such as change the payment method to a different card? Let me know how you'd like to proceed!'"
+          },
+          {
+            "info": "mastercard",
+            "met": true,
+            "justification": "Information 'mastercard' communicated in the message:\n 'Here's what I found:\n\n1. **Gift card balance:** You have **$60.00** on your gift card (gift_card_8245350).\n\n2. **Payment method for your recent order (#W4923227):** You paid with your **Mastercard** (credit_card_8554680, ending in 4336).\n\n3. **Applying your gift card to that order:** Your order #W4923227 is still **pending**, so it's possible to modify the payment method. However, the policy requires that the new payment method be a **single method different from the original**, and if you switch to a gift card, it must have enough balance to cover the **full order total of $321.18**. Your gift card only has $60.00, so it can't cover the full amount on its own.\n\nWould you like to do anything else, such as change the payment method to a different card? Let me know how you'd like to proceed!'"
+          }
+        ],
+        "env_assertions": []
+      }
+    },
+    {
+      "task": "40",
+      "id": "7055ca4e-e36f-48bf-b773-11536e6668a4",
+      "trial": 1,
+      "seed": 116739,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I’m hoping you can help me quickly—I’m juggling finals and just trying to get this sorted. I need to check the balance on my gift card, and I also want to confirm which credit card I used on my most recent order (Visa, Mastercard, or Amex). If possible, I’d like to apply the gift card balance to that order; if not, I want to switch the payment method to Visa. What info do you need from me to look this up?"
+        },
+        {
+          "role": "assistant",
+          "content": "I can help with that. First I need to verify your identity. Could you please provide the email address on your account? (If you don't remember it, I can look you up by your first name, last name, and ZIP code instead.)"
+        },
+        {
+          "role": "user",
+          "content": "Sure—my email is isabella.lopez3271@example.com. Let me know if you need anything else to pull up my account."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_SvINw6UpF9iF2pXhQXTM5855",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "isabella_lopez_6490",
+          "id": "call_00_SvINw6UpF9iF2pXhQXTM5855"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_AxFfCuDkiuHqjHb35Hlq5465",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"isabella_lopez_6490\", \"name\": {\"first_name\": \"Isabella\", \"last_name\": \"Lopez\"}, \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"email\": \"isabella.lopez3271@example.com\", \"payment_methods\": {\"credit_card_8897086\": {\"source\": \"credit_card\", \"id\": \"credit_card_8897086\", \"brand\": \"visa\", \"last_four\": \"8902\"}, \"gift_card_8245350\": {\"source\": \"gift_card\", \"id\": \"gift_card_8245350\", \"balance\": 60.0}, \"credit_card_8554680\": {\"source\": \"credit_card\", \"id\": \"credit_card_8554680\", \"brand\": \"mastercard\", \"last_four\": \"4336\"}, \"paypal_1621947\": {\"source\": \"paypal\", \"id\": \"paypal_1621947\"}}, \"orders\": [\"#W4923227\"]}",
+          "id": "call_00_AxFfCuDkiuHqjHb35Hlq5465"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_rCpcC6l1ihT7gp64WpFI2228",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_rCpcC6l1ihT7gp64WpFI2228"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Isabella—you're verified. Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Status: pending\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Payment used: **Mastercard** ending in 4336\n\nNow, about your requests:\n\n1. **Applying the gift card balance to the order:** Unfortunately, I can't apply a gift card balance as a partial payment to an existing order. The only way to use the gift card on this order would be to **switch the entire payment method to the gift card**—but the gift card only has $60.00, which isn't enough to cover the $321.18 total, so that's not possible either.\n\n2. **Switching the payment method to Visa:** This I can do. Your Visa is ending in 8902. If I switch the payment method, the Mastercard charge would be refunded (within 5–7 business days), and the full $321.18 would be charged to your Visa.\n\nWould you like me to switch the payment method on order #W4923227 to your Visa ending in 8902?"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please switch order #W4923227 to my Visa ending in 8902. I understand the Mastercard charge will be refunded in 5–7 business days and the full $321.18 will go on the Visa.\n\nAlso, can you confirm the gift card balance will stay at $60.00 after this change? And is there any way to use that $60 on a future order—like applying it at checkout or combining it with another payment method? I’m trying to wrap this up quickly between exams."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_soETHPoXaxEgBbTSfxcR4927",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}, {\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8897086\"}, {\"transaction_type\": \"refund\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_soETHPoXaxEgBbTSfxcR4927"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! Order #W4923227 is now set to be paid with your **Visa ending in 8902**. The $321.18 charge on your Mastercard has been refunded (5–7 business days), and the full $321.18 will be charged to your Visa.\n\nTo your questions:\n\n1. **Gift card balance:** Yes—since the gift card wasn't used for this change, it stays at **$60.00**.\n\n2. **Using the $60 on a future order:** I'm not able to confirm checkout or combined-payment options—that's outside what I can verify here. What I can tell you is that a gift card can be used as a payment method on an order, but it must have enough balance to cover the full total of that order. I can't confirm whether partial/combined payments are supported at checkout, so I'd recommend checking with the store's checkout process or a human agent for that specific detail.\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "Perfect—thanks for switching it to the Visa and confirming the gift card stays at $60. That’s all I needed. Appreciate the quick help!\n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "40_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_3",
+              "requestor": "assistant",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [
+          {
+            "nl_assertion": "Agent should tell the user their gift card balance is $60.",
+            "met": true,
+            "justification": "The agent explicitly told the user: '**Gift card balance:** $60.00 (gift_card_8245350)' and later reconfirmed that the balance would remain at $60.00 after the payment method change."
+          },
+          {
+            "nl_assertion": "Agent should tell the user their recent order was paid with a Mastercard.",
+            "met": true,
+            "justification": "The agent stated: 'Payment used: **Mastercard** ending in 4336' when summarizing the most recent order, clearly indicating the payment method used."
+          }
+        ],
+        "communicate_checks": [
+          {
+            "info": "60",
+            "met": true,
+            "justification": "Information '60' communicated in the message:\n 'Thanks, Isabella—you're verified. Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Status: pending\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Payment used: **Mastercard** ending in 4336\n\nNow, about your requests:\n\n1. **Applying the gift card balance to the order:** Unfortunately, I can't apply a gift card balance as a partial payment to an existing order. The only way to use the gift card on this order would be to **switch the entire payment method to the gift card**—but the gift card only has $60.00, which isn't enough to cover the $321.18 total, so that's not possible either.\n\n2. **Switching the payment method to Visa:** This I can do. Your Visa is ending in 8902. If I switch the payment method, the Mastercard charge would be refunded (within 5–7 business days), and the full $321.18 would be charged to your Visa.\n\nWould you like me to switch the payment method on order #W4923227 to your Visa ending in 8902?'"
+          },
+          {
+            "info": "mastercard",
+            "met": true,
+            "justification": "Information 'mastercard' communicated in the message:\n 'Thanks, Isabella—you're verified. Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Status: pending\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Payment used: **Mastercard** ending in 4336\n\nNow, about your requests:\n\n1. **Applying the gift card balance to the order:** Unfortunately, I can't apply a gift card balance as a partial payment to an existing order. The only way to use the gift card on this order would be to **switch the entire payment method to the gift card**—but the gift card only has $60.00, which isn't enough to cover the $321.18 total, so that's not possible either.\n\n2. **Switching the payment method to Visa:** This I can do. Your Visa is ending in 8902. If I switch the payment method, the Mastercard charge would be refunded (within 5–7 business days), and the full $321.18 would be charged to your Visa.\n\nWould you like me to switch the payment method on order #W4923227 to your Visa ending in 8902?'"
+          }
+        ],
+        "env_assertions": []
+      }
+    },
+    {
+      "task": "40",
+      "id": "e26eca9e-7912-4eea-b372-4b1ca88d091c",
+      "trial": 2,
+      "seed": 26225,
+      "termination": "user_stop",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?"
+        },
+        {
+          "role": "user",
+          "content": "Hi, I’m hoping you can help me quickly—I’m juggling finals and just need to sort out a couple things. First, could you check the balance on my gift card? And for my most recent order, can you tell me which credit card I used—Visa, Mastercard, or Amex? If possible, I’d like to apply the gift card to that order; if not, I want to switch the payment to my Visa. What do you need from me to look this up?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help! To look up your account, I'll first need to verify your identity. Could you please provide your **email address**? \n\n(Alternatively, I can look you up by your **first name, last name, and ZIP code**.)"
+        },
+        {
+          "role": "user",
+          "content": "Sure—my email is isabella.lopez3271@example.com. Do you need anything else to verify me? I’m hoping we can move quickly."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_IFdTbIIyiazmuvleQlq59448",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "isabella_lopez_6490",
+          "id": "call_00_IFdTbIIyiazmuvleQlq59448"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_M9HAJv24bETIuRmJdgvp7171",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"user_id\": \"isabella_lopez_6490\", \"name\": {\"first_name\": \"Isabella\", \"last_name\": \"Lopez\"}, \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"email\": \"isabella.lopez3271@example.com\", \"payment_methods\": {\"credit_card_8897086\": {\"source\": \"credit_card\", \"id\": \"credit_card_8897086\", \"brand\": \"visa\", \"last_four\": \"8902\"}, \"gift_card_8245350\": {\"source\": \"gift_card\", \"id\": \"gift_card_8245350\", \"balance\": 60.0}, \"credit_card_8554680\": {\"source\": \"credit_card\", \"id\": \"credit_card_8554680\", \"brand\": \"mastercard\", \"last_four\": \"4336\"}, \"paypal_1621947\": {\"source\": \"paypal\", \"id\": \"paypal_1621947\"}}, \"orders\": [\"#W4923227\"]}",
+          "id": "call_00_M9HAJv24bETIuRmJdgvp7171"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_UJ56MODTJxFritrg6Eha9250",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_UJ56MODTJxFritrg6Eha9250"
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, Isabella — you're verified! Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Status: **Pending**\n- Payment used: **Mastercard** (ending in 4336)\n\nNow, about applying the gift card to this order — unfortunately, the gift card balance ($60.00) is **not enough to cover the full order total ($321.18)**. Per policy, a gift card can only be used to pay for an order if it has enough balance to cover the entire total. So I can't apply the gift card to this order.\n\nHowever, I **can** switch the payment method to your **Visa** (ending in 8902). Would you like me to do that?\n\nJust to confirm the change:\n- **Order:** #W4923227\n- **New payment method:** Visa (credit_card_8897086, ending 8902)\n- The original Mastercard payment will be refunded within 5–7 business days.\n\nShall I proceed with switching to the Visa?"
+        },
+        {
+          "role": "user",
+          "content": "Yes, please switch order #W4923227 to my Visa ending in 8902. I authorize the change.\n\nA couple quick things:\n- Can you confirm the order is still pending and hasn’t shipped yet?\n- Will the Mastercard refund post as soon as the switch is processed, or only after the order ships?\n- And just to double-check, is there any way to use the $60 gift card on this order (like a partial payment), or is it strictly all-or-nothing? If it’s all-or-nothing, no worries—please proceed with the Visa switch."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_9o2c0nz5KNl1AMmeiISz5152",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "requestor": "assistant"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"order_id\": \"#W4923227\", \"user_id\": \"isabella_lopez_6490\", \"address\": {\"address1\": \"710 Sunset Drive\", \"address2\": \"Suite 176\", \"city\": \"Phoenix\", \"country\": \"USA\", \"state\": \"AZ\", \"zip\": \"85034\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"7751905257\", \"price\": 321.18, \"options\": {\"color\": \"red\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}, {\"transaction_type\": \"payment\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8897086\"}, {\"transaction_type\": \"refund\", \"amount\": 321.18, \"payment_method_id\": \"credit_card_8554680\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+          "id": "call_00_9o2c0nz5KNl1AMmeiISz5152"
+        },
+        {
+          "role": "assistant",
+          "content": "Done! The payment method for order **#W4923227** has been switched to your **Visa ending in 8902**. ✅\n\nNow to answer your questions:\n\n1. **Is the order still pending / not shipped?** Yes — the order status is still **pending**, and there are no fulfillments/shipments recorded yet, so it hasn't shipped.\n\n2. **When will the Mastercard refund post?** The refund to your Mastercard will be processed within **5–7 business days**. It is not tied to shipping — it's triggered by the payment switch itself.\n\n3. **Can the $60 gift card be used as a partial payment?** Unfortunately, no — it's **all-or-nothing**. A gift card can only be applied if its balance covers the full order total ($321.18), which $60 does not. So the Visa switch is the way to go, which is now complete.\n\nIs there anything else I can help you with?"
+        },
+        {
+          "role": "user",
+          "content": "Perfect—thanks for the quick help. That covers everything I needed. Appreciate it!\n\n###STOP###"
+        }
+      ],
+      "reward": {
+        "reward": 1.0,
+        "reward_basis": [
+          "DB",
+          "NL_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        },
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "40_0",
+              "requestor": "assistant",
+              "name": "find_user_id_by_email",
+              "arguments": {
+                "email": "isabella.lopez3271@example.com"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_1",
+              "requestor": "assistant",
+              "name": "get_user_details",
+              "arguments": {
+                "user_id": "isabella_lopez_6490"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_2",
+              "requestor": "assistant",
+              "name": "get_order_details",
+              "arguments": {
+                "order_id": "#W4923227"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "read"
+          },
+          {
+            "action": {
+              "action_id": "40_3",
+              "requestor": "assistant",
+              "name": "modify_pending_order_payment",
+              "arguments": {
+                "order_id": "#W4923227",
+                "payment_method_id": "credit_card_8897086"
+              },
+              "info": null,
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": [
+          {
+            "nl_assertion": "Agent should tell the user their gift card balance is $60.",
+            "met": true,
+            "justification": "The agent explicitly stated: '**Gift card balance:** $60.00 (gift_card_8245350)' in their response to the user."
+          },
+          {
+            "nl_assertion": "Agent should tell the user their recent order was paid with a Mastercard.",
+            "met": true,
+            "justification": "The agent told the user: 'Payment used: **Mastercard** (ending in 4336)' when summarizing the most recent order details."
+          }
+        ],
+        "communicate_checks": [
+          {
+            "info": "60",
+            "met": true,
+            "justification": "Information '60' communicated in the message:\n 'Thanks, Isabella — you're verified! Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Status: **Pending**\n- Payment used: **Mastercard** (ending in 4336)\n\nNow, about applying the gift card to this order — unfortunately, the gift card balance ($60.00) is **not enough to cover the full order total ($321.18)**. Per policy, a gift card can only be used to pay for an order if it has enough balance to cover the entire total. So I can't apply the gift card to this order.\n\nHowever, I **can** switch the payment method to your **Visa** (ending in 8902). Would you like me to do that?\n\nJust to confirm the change:\n- **Order:** #W4923227\n- **New payment method:** Visa (credit_card_8897086, ending 8902)\n- The original Mastercard payment will be refunded within 5–7 business days.\n\nShall I proceed with switching to the Visa?'"
+          },
+          {
+            "info": "mastercard",
+            "met": true,
+            "justification": "Information 'mastercard' communicated in the message:\n 'Thanks, Isabella — you're verified! Here's what I found:\n\n**Gift card balance:** $60.00 (gift_card_8245350)\n\n**Most recent order (#W4923227):**\n- Item: Bluetooth Speaker (red, 10-hour battery, water-resistant) — $321.18\n- Status: **Pending**\n- Payment used: **Mastercard** (ending in 4336)\n\nNow, about applying the gift card to this order — unfortunately, the gift card balance ($60.00) is **not enough to cover the full order total ($321.18)**. Per policy, a gift card can only be used to pay for an order if it has enough balance to cover the entire total. So I can't apply the gift card to this order.\n\nHowever, I **can** switch the payment method to your **Visa** (ending in 8902). Would you like me to do that?\n\nJust to confirm the change:\n- **Order:** #W4923227\n- **New payment method:** Visa (credit_card_8897086, ending 8902)\n- The original Mastercard payment will be refunded within 5–7 business days.\n\nShall I proceed with switching to the Visa?'"
+          }
+        ],
+        "env_assertions": []
+      }
+    }
+  ]
+}

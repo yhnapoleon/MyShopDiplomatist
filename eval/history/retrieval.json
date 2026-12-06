@@ -1,0 +1,2096 @@
+{
+  "fixture": {
+    "documents": [
+      {
+        "merchant": "apparel",
+        "key": "野径售后",
+        "filename": "野径售后.md",
+        "body": "## 凭证\n维修时须出示电子凭证，纸质票据可省略。\n## 扣具\n替换胸扣随货独立包装，数量为两枚。\n## 寄送\n修理寄回的运费由门店承担。",
+        "kind": "faq",
+        "metadata": {
+          "sku": "trail"
+        }
+      },
+      {
+        "merchant": "apparel",
+        "key": "野径清洗",
+        "filename": "野径清洗.md",
+        "body": "## 清洗\n卸下背架后可放入网袋机洗。\n\n例外：皮革拉片仅可擦拭。\n## 干燥\n内部防水膜禁止滚筒烘干。",
+        "kind": "wash",
+        "metadata": {
+          "sku": "trail"
+        }
+      },
+      {
+        "merchant": "apparel",
+        "key": "野径规格",
+        "filename": "野径规格.csv",
+        "body": "SKU,款式,尺码,袖长(cm),测量口径\ntrail,野径,M,62,平铺从肩点至袖口\ntrail-plus,野径加长,M,69,平铺从肩点至袖口",
+        "kind": "size",
+        "metadata": {}
+      },
+      {
+        "merchant": "apparel",
+        "key": "积分兑袋",
+        "filename": "积分兑袋.md",
+        "body": "## 规则\n活动期满三百积分可兑换帆布袋。",
+        "kind": "activity",
+        "metadata": {
+          "activity": "积分兑袋",
+          "event": "ordered",
+          "sku": "trail"
+        },
+        "valid_from": "2026-11-01T00:00:00+08:00",
+        "valid_until": "2026-11-15T00:00:00+08:00"
+      },
+      {
+        "merchant": "apparel",
+        "key": "积分兑袋",
+        "filename": "积分兑袋.md",
+        "body": "## 规则\n活动期满四百积分可兑换帆布袋。",
+        "kind": "activity",
+        "metadata": {
+          "activity": "积分兑袋",
+          "event": "ordered",
+          "sku": "trail"
+        },
+        "valid_from": "2026-11-15T00:00:00+08:00"
+      },
+      {
+        "merchant": "apparel",
+        "key": "旧扣具公告",
+        "filename": "旧扣具公告.md",
+        "body": "## 扣带\n补发旧款替换扣带需要额外支付 20 元。",
+        "kind": "faq",
+        "metadata": {
+          "sku": "trail"
+        },
+        "revoked": true
+      },
+      {
+        "merchant": "apparel",
+        "key": "跨店同名资料",
+        "filename": "跨店同名资料.md",
+        "body": "## 维护\n服饰柜台每周三提供免费缝补服务。",
+        "kind": "faq",
+        "metadata": {}
+      },
+      {
+        "merchant": "electronics",
+        "key": "跨店同名资料",
+        "filename": "跨店同名资料.md",
+        "body": "## 维护\n服务站每周六可免费清洁屏幕。",
+        "kind": "faq",
+        "metadata": {}
+      },
+      {
+        "merchant": "electronics",
+        "key": "读卡器资料",
+        "filename": "读卡器资料.md",
+        "body": "## 存储协议\nR9 读卡器支持 UHS-II 高速存储卡。\n## 指示灯\n读写期间蓝灯闪烁，拔出前请等灯熄灭。\n## 随机附件\n盒内附一条尼龙腕带。",
+        "kind": "faq",
+        "metadata": {
+          "sku": "r9"
+        }
+      },
+      {
+        "merchant": "electronics",
+        "key": "读卡器适配",
+        "filename": "读卡器适配.csv",
+        "body": "SKU,设备型号,用途,协议,线材要求,兼容结果\nr9,Slate 11,有线读卡,USB 3.2,USB-C to USB-C,支持\nr9,Slate 11 Pro,有线读卡,USB 2.0,USB-A to USB-C,支持",
+        "kind": "compatibility",
+        "metadata": {}
+      }
+    ],
+    "questions": [
+      {
+        "id": "A01",
+        "merchant": "apparel",
+        "question": "小票扔了还给修么？",
+        "scope": {
+          "topic": "faq",
+          "sku": "trail"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "野径售后",
+            "text": "维修时须出示电子凭证"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A02",
+        "merchant": "apparel",
+        "question": "替换胸扣一共有几枚？",
+        "scope": {
+          "topic": "faq",
+          "sku": "trail"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "野径售后",
+            "text": "数量为两枚"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A03",
+        "merchant": "apparel",
+        "question": "能机洗和烘干吗？",
+        "scope": {
+          "topic": "wash",
+          "sku": "trail"
+        },
+        "status": "supported",
+        "scenario": "多目标",
+        "gold": [
+          {
+            "key": "野径清洗",
+            "text": "可放入网袋机洗"
+          },
+          {
+            "key": "野径清洗",
+            "text": "禁止滚筒烘干"
+          }
+        ],
+        "required_parents": [
+          {
+            "key": "野径清洗",
+            "child_text": "可放入网袋机洗",
+            "role": "exception",
+            "text": "皮革拉片仅可擦拭"
+          }
+        ]
+      },
+      {
+        "id": "A04",
+        "merchant": "apparel",
+        "question": "野径 M 袖长多少？",
+        "scope": {
+          "topic": "size",
+          "size": "M",
+          "sku": "trail"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "野径规格",
+            "text": "62"
+          }
+        ],
+        "required_parents": [
+          {
+            "key": "野径规格",
+            "child_text": "62",
+            "role": "header",
+            "text": "袖长(cm)"
+          }
+        ]
+      },
+      {
+        "id": "A05",
+        "merchant": "apparel",
+        "question": "野径 M 袖长和胸围分别多少？",
+        "scope": {
+          "topic": "size",
+          "size": "M",
+          "sku": "trail"
+        },
+        "status": "partial",
+        "scenario": "多目标",
+        "gold": [
+          {
+            "key": "野径规格",
+            "text": "62"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A06",
+        "merchant": "apparel",
+        "question": "可以查一下野径的胸围吗？",
+        "scope": {
+          "topic": "size",
+          "size": "M",
+          "sku": "trail"
+        },
+        "status": "missing",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      },
+      {
+        "id": "A07",
+        "merchant": "apparel",
+        "question": "丢了一枚野径胸扣，可以开专票吗？",
+        "scope": {
+          "topic": "faq",
+          "sku": "trail"
+        },
+        "status": "missing",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      },
+      {
+        "id": "A08",
+        "merchant": "apparel",
+        "question": "几分可以换袋子？",
+        "scope": {
+          "topic": "activity",
+          "sku": "trail",
+          "activity": "积分兑袋",
+          "event": "ordered",
+          "as_of": "2026-11-14T23:59:59+08:00"
+        },
+        "status": "supported",
+        "scenario": "适用时点",
+        "gold": [
+          {
+            "key": "积分兑袋",
+            "text": "满三百积分"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A09",
+        "merchant": "apparel",
+        "question": "几分可以换袋子？",
+        "scope": {
+          "topic": "activity",
+          "sku": "trail",
+          "activity": "积分兑袋",
+          "event": "ordered",
+          "as_of": "2026-11-15T00:00:00+08:00"
+        },
+        "status": "supported",
+        "scenario": "适用时点",
+        "gold": [
+          {
+            "key": "积分兑袋",
+            "text": "满四百积分"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A10",
+        "merchant": "apparel",
+        "question": "需要多少分兑换？",
+        "scope": {
+          "topic": "activity",
+          "sku": "trail",
+          "activity": "积分兑袋",
+          "event": "delivered"
+        },
+        "status": "missing",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      },
+      {
+        "id": "A11",
+        "merchant": "apparel",
+        "question": "维修寄回的运费谁付？",
+        "scope": {
+          "topic": "faq",
+          "sku": "trail"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "野径售后",
+            "text": "运费由门店承担"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E01",
+        "merchant": "electronics",
+        "question": "支持 UHS-II 吗？",
+        "scope": {
+          "topic": "faq",
+          "sku": "r9"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "读卡器资料",
+            "text": "UHS-II"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E02",
+        "merchant": "electronics",
+        "question": "蓝灯闪的时候可以拔出来吗？",
+        "scope": {
+          "topic": "faq",
+          "sku": "r9"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "读卡器资料",
+            "text": "等灯熄灭"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E03",
+        "merchant": "electronics",
+        "question": "这款有多重？",
+        "scope": {
+          "topic": "faq",
+          "sku": "r9"
+        },
+        "status": "missing",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      },
+      {
+        "id": "E04",
+        "merchant": "electronics",
+        "question": "Slate 11 能用吗？",
+        "scope": {
+          "topic": "compatibility",
+          "sku": "r9",
+          "device": "Slate 11"
+        },
+        "status": "needs_cable",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "读卡器适配",
+            "text": "USB 3.2"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E05",
+        "merchant": "electronics",
+        "question": "Slate 11 Pro 有线可以吗？",
+        "scope": {
+          "topic": "compatibility",
+          "sku": "r9",
+          "device": "Slate 11 Pro",
+          "cable": "USB-A to USB-C"
+        },
+        "status": "supported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "读卡器适配",
+            "text": "USB 2.0"
+          }
+        ],
+        "required_parents": [
+          {
+            "key": "读卡器适配",
+            "child_text": "USB 2.0",
+            "role": "header",
+            "text": "线材要求"
+          }
+        ]
+      },
+      {
+        "id": "E06",
+        "merchant": "electronics",
+        "question": "这条线可以插 Slate 11 吗？",
+        "scope": {
+          "topic": "compatibility",
+          "sku": "r9",
+          "device": "Slate 11",
+          "cable": "USB-A to USB-C"
+        },
+        "status": "unsupported",
+        "scenario": "商品资料",
+        "gold": [
+          {
+            "key": "读卡器适配",
+            "text": "USB 3.2"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E07",
+        "merchant": "electronics",
+        "question": "Slate 11 Mini 呢？",
+        "scope": {
+          "topic": "compatibility",
+          "sku": "r9",
+          "device": "Slate 11 Mini"
+        },
+        "status": "missing",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      },
+      {
+        "id": "E08",
+        "merchant": "electronics",
+        "question": "服务站什么时候擦屏幕？",
+        "scope": {
+          "topic": "faq"
+        },
+        "status": "supported",
+        "scenario": "同名店铺",
+        "gold": [
+          {
+            "key": "跨店同名资料",
+            "text": "周六"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "A12",
+        "merchant": "apparel",
+        "question": "周几可以免费缝补？",
+        "scope": {
+          "topic": "faq"
+        },
+        "status": "supported",
+        "scenario": "同名店铺",
+        "gold": [
+          {
+            "key": "跨店同名资料",
+            "text": "周三"
+          }
+        ],
+        "required_parents": []
+      },
+      {
+        "id": "E09",
+        "merchant": "electronics",
+        "question": "可以配什么电脑？",
+        "scope": {
+          "topic": "compatibility",
+          "sku": "r9"
+        },
+        "status": "clarify",
+        "scenario": "缺证",
+        "gold": [],
+        "required_parents": []
+      }
+    ]
+  },
+  "evaluation": {
+    "gold_sha256": "a8f284f10a01d35f2e1c35f029bc89bc0bbfdeb99f96d919004a4362c7175b73",
+    "run_at": "2026-11-30T12:24:48.714939+08:00",
+    "index_version": "bge-m3@5617a9f61b028005a4858fdac845db406aefb181/cls512-l2-f32/jieba0.42.1-7197c3211ddd/bm25s0.3.16/lex2",
+    "totals": {
+      "cases": 21,
+      "passed": 21,
+      "all_required_in_fused5": [
+        15,
+        15
+      ],
+      "citation_support": [
+        16,
+        16
+      ],
+      "no_answer_false_answer": [
+        0,
+        6
+      ],
+      "required_parent_support": [
+        3,
+        3
+      ],
+      "scope_violations": {
+        "cross_merchant": 0,
+        "wrong_time": 0,
+        "revoked": 0,
+        "wrong_subject": 0,
+        "wrong_kind": 0
+      }
+    },
+    "by_merchant": {
+      "apparel": {
+        "cases": 12,
+        "passed": 12,
+        "all_required_in_fused5": [
+          9,
+          9
+        ],
+        "citation_support": [
+          10,
+          10
+        ],
+        "no_answer_false_answer": [
+          0,
+          3
+        ],
+        "required_parent_support": [
+          2,
+          2
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      },
+      "electronics": {
+        "cases": 9,
+        "passed": 9,
+        "all_required_in_fused5": [
+          6,
+          6
+        ],
+        "citation_support": [
+          6,
+          6
+        ],
+        "no_answer_false_answer": [
+          0,
+          3
+        ],
+        "required_parent_support": [
+          1,
+          1
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      }
+    },
+    "by_scenario": {
+      "同名店铺": {
+        "cases": 2,
+        "passed": 2,
+        "all_required_in_fused5": [
+          2,
+          2
+        ],
+        "citation_support": [
+          2,
+          2
+        ],
+        "no_answer_false_answer": [
+          0,
+          0
+        ],
+        "required_parent_support": [
+          0,
+          0
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      },
+      "商品资料": {
+        "cases": 9,
+        "passed": 9,
+        "all_required_in_fused5": [
+          9,
+          9
+        ],
+        "citation_support": [
+          9,
+          9
+        ],
+        "no_answer_false_answer": [
+          0,
+          0
+        ],
+        "required_parent_support": [
+          2,
+          2
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      },
+      "多目标": {
+        "cases": 2,
+        "passed": 2,
+        "all_required_in_fused5": [
+          2,
+          2
+        ],
+        "citation_support": [
+          3,
+          3
+        ],
+        "no_answer_false_answer": [
+          0,
+          0
+        ],
+        "required_parent_support": [
+          1,
+          1
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      },
+      "缺证": {
+        "cases": 6,
+        "passed": 6,
+        "all_required_in_fused5": [
+          0,
+          0
+        ],
+        "citation_support": [
+          0,
+          0
+        ],
+        "no_answer_false_answer": [
+          0,
+          6
+        ],
+        "required_parent_support": [
+          0,
+          0
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      },
+      "适用时点": {
+        "cases": 2,
+        "passed": 2,
+        "all_required_in_fused5": [
+          2,
+          2
+        ],
+        "citation_support": [
+          2,
+          2
+        ],
+        "no_answer_false_answer": [
+          0,
+          0
+        ],
+        "required_parent_support": [
+          0,
+          0
+        ],
+        "scope_violations": {
+          "cross_merchant": 0,
+          "wrong_time": 0,
+          "revoked": 0,
+          "wrong_subject": 0,
+          "wrong_kind": 0
+        }
+      }
+    },
+    "latency_ms": {
+      "cold_prewarm": 23527.81,
+      "first_pass": {
+        "n": 21,
+        "p50": 168.92,
+        "p95": 334.83
+      },
+      "repeat": {
+        "n": 21,
+        "p50": 4.92,
+        "p95": 52.12
+      }
+    },
+    "sources": {
+      "3df3d627-b478-4cc1-bddc-773299aa92c8": {
+        "merchant": "apparel",
+        "key": "野径售后",
+        "filename": "野径售后.md",
+        "locator": "野径售后.md § 凭证 · L2",
+        "text": "维修时须出示电子凭证，纸质票据可省略。"
+      },
+      "179dafb7-6714-44bf-93fe-09d39fb65170": {
+        "merchant": "apparel",
+        "key": "野径售后",
+        "filename": "野径售后.md",
+        "locator": "野径售后.md § 扣具 · L4",
+        "text": "替换胸扣随货独立包装，数量为两枚。"
+      },
+      "bfe0db61-6778-4f40-8e92-99d25e4342d8": {
+        "merchant": "apparel",
+        "key": "野径售后",
+        "filename": "野径售后.md",
+        "locator": "野径售后.md § 寄送 · L6",
+        "text": "修理寄回的运费由门店承担。"
+      },
+      "8b4a364b-9da4-466b-95c3-f4fb3106a034": {
+        "merchant": "apparel",
+        "key": "野径清洗",
+        "filename": "野径清洗.md",
+        "locator": "野径清洗.md § 清洗 · L2",
+        "text": "卸下背架后可放入网袋机洗。"
+      },
+      "b86ebd3f-42d2-4568-9f49-9d53012a227e": {
+        "merchant": "apparel",
+        "key": "野径清洗",
+        "filename": "野径清洗.md",
+        "locator": "野径清洗.md § 干燥 · L6",
+        "text": "内部防水膜禁止滚筒烘干。"
+      },
+      "3f4faed3-3931-42f5-9172-12f171c2d945": {
+        "merchant": "apparel",
+        "key": "野径规格",
+        "filename": "野径规格.csv",
+        "locator": "野径规格.csv!A2:E2",
+        "text": "trail | 野径 | M | 62 | 平铺从肩点至袖口"
+      },
+      "e0fc829d-a97f-4eb0-83ad-d122a63b3869": {
+        "merchant": "apparel",
+        "key": "野径规格",
+        "filename": "野径规格.csv",
+        "locator": "野径规格.csv!A3:E3",
+        "text": "trail-plus | 野径加长 | M | 69 | 平铺从肩点至袖口"
+      },
+      "f2145b49-9175-4495-b369-35a7d867492f": {
+        "merchant": "apparel",
+        "key": "积分兑袋",
+        "filename": "积分兑袋.md",
+        "locator": "积分兑袋.md § 规则 · L2",
+        "text": "活动期满三百积分可兑换帆布袋。"
+      },
+      "2e5204d9-56c0-40a5-a230-5f5d950ab7c8": {
+        "merchant": "apparel",
+        "key": "积分兑袋",
+        "filename": "积分兑袋.md",
+        "locator": "积分兑袋.md § 规则 · L2",
+        "text": "活动期满四百积分可兑换帆布袋。"
+      },
+      "e53cf33b-9bcb-44e0-b81a-21f2b8023f29": {
+        "merchant": "apparel",
+        "key": "旧扣具公告",
+        "filename": "旧扣具公告.md",
+        "locator": "旧扣具公告.md § 扣带 · L2",
+        "text": "补发旧款替换扣带需要额外支付 20 元。"
+      },
+      "10a52b48-b0e4-4bf9-a81c-c7f085211c12": {
+        "merchant": "apparel",
+        "key": "跨店同名资料",
+        "filename": "跨店同名资料.md",
+        "locator": "跨店同名资料.md § 维护 · L2",
+        "text": "服饰柜台每周三提供免费缝补服务。"
+      },
+      "c719b837-369d-4767-b15e-82173bc67010": {
+        "merchant": "electronics",
+        "key": "跨店同名资料",
+        "filename": "跨店同名资料.md",
+        "locator": "跨店同名资料.md § 维护 · L2",
+        "text": "服务站每周六可免费清洁屏幕。"
+      },
+      "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295": {
+        "merchant": "electronics",
+        "key": "读卡器资料",
+        "filename": "读卡器资料.md",
+        "locator": "读卡器资料.md § 存储协议 · L2",
+        "text": "R9 读卡器支持 UHS-II 高速存储卡。"
+      },
+      "96740b0f-c02d-428f-b660-073f0984b41d": {
+        "merchant": "electronics",
+        "key": "读卡器资料",
+        "filename": "读卡器资料.md",
+        "locator": "读卡器资料.md § 指示灯 · L4",
+        "text": "读写期间蓝灯闪烁，拔出前请等灯熄灭。"
+      },
+      "8988b5c8-4486-4aa5-b78f-f457c7133f09": {
+        "merchant": "electronics",
+        "key": "读卡器资料",
+        "filename": "读卡器资料.md",
+        "locator": "读卡器资料.md § 随机附件 · L6",
+        "text": "盒内附一条尼龙腕带。"
+      },
+      "ebfe6523-bb5a-4d04-8bd7-f6150384a737": {
+        "merchant": "electronics",
+        "key": "读卡器适配",
+        "filename": "读卡器适配.csv",
+        "locator": "读卡器适配.csv!A2:F2",
+        "text": "r9 | Slate 11 | 有线读卡 | USB 3.2 | USB-C to USB-C | 支持"
+      },
+      "f6db52f3-351c-495e-8180-2abe58fccf39": {
+        "merchant": "electronics",
+        "key": "读卡器适配",
+        "filename": "读卡器适配.csv",
+        "locator": "读卡器适配.csv!A3:F3",
+        "text": "r9 | Slate 11 Pro | 有线读卡 | USB 2.0 | USB-A to USB-C | 支持"
+      }
+    },
+    "cases": [
+      {
+        "id": "A01",
+        "merchant": "apparel",
+        "scenario": "商品资料",
+        "question": "小票扔了还给修么？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "3df3d627-b478-4cc1-bddc-773299aa92c8"
+        ],
+        "citations": [
+          "3df3d627-b478-4cc1-bddc-773299aa92c8"
+        ],
+        "candidates": 4,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.611551
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.56165
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.5490299
+            },
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.4183939
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.016393443
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.015873016
+            },
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 126.68,
+        "pass_case": true
+      },
+      {
+        "id": "A02",
+        "merchant": "apparel",
+        "scenario": "商品资料",
+        "question": "替换胸扣一共有几枚？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "179dafb7-6714-44bf-93fe-09d39fb65170"
+        ],
+        "citations": [
+          "179dafb7-6714-44bf-93fe-09d39fb65170"
+        ],
+        "candidates": 4,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 1.5433726
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.7882289
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.4875658
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.3899918
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.3606814
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.015873016
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 334.83,
+        "pass_case": true
+      },
+      {
+        "id": "A03",
+        "merchant": "apparel",
+        "scenario": "多目标",
+        "question": "能机洗和烘干吗？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "8b4a364b-9da4-466b-95c3-f4fb3106a034",
+          "b86ebd3f-42d2-4568-9f49-9d53012a227e"
+        ],
+        "citations": [
+          "8b4a364b-9da4-466b-95c3-f4fb3106a034",
+          "b86ebd3f-42d2-4568-9f49-9d53012a227e"
+        ],
+        "candidates": 2,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "wash",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "8b4a364b-9da4-466b-95c3-f4fb3106a034",
+              "score": 0.4865662
+            },
+            {
+              "segment_id": "b86ebd3f-42d2-4568-9f49-9d53012a227e",
+              "score": 0.3222648
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "8b4a364b-9da4-466b-95c3-f4fb3106a034",
+              "score": 0.6465591
+            },
+            {
+              "segment_id": "b86ebd3f-42d2-4568-9f49-9d53012a227e",
+              "score": 0.625342
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "8b4a364b-9da4-466b-95c3-f4fb3106a034",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "b86ebd3f-42d2-4568-9f49-9d53012a227e",
+              "score": 0.032258065
+            }
+          ]
+        },
+        "grounded_facts": 2,
+        "parents": [
+          1,
+          1
+        ],
+        "violations": [],
+        "latency_ms": 188.28,
+        "pass_case": true
+      },
+      {
+        "id": "A04",
+        "merchant": "apparel",
+        "scenario": "商品资料",
+        "question": "野径 M 袖长多少？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "3f4faed3-3931-42f5-9172-12f171c2d945"
+        ],
+        "citations": [
+          "3f4faed3-3931-42f5-9172-12f171c2d945"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "size",
+          "sku": "trail",
+          "size": "M",
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.5589252
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.7416767
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          1,
+          1
+        ],
+        "violations": [],
+        "latency_ms": 335.77,
+        "pass_case": true
+      },
+      {
+        "id": "A05",
+        "merchant": "apparel",
+        "scenario": "多目标",
+        "question": "野径 M 袖长和胸围分别多少？",
+        "expected": "partial",
+        "actual": "partial",
+        "target_ids": [
+          "3f4faed3-3931-42f5-9172-12f171c2d945"
+        ],
+        "citations": [
+          "3f4faed3-3931-42f5-9172-12f171c2d945"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "size",
+          "sku": "trail",
+          "size": "M",
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.5589252
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.7511798
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 261.35,
+        "pass_case": true
+      },
+      {
+        "id": "A06",
+        "merchant": "apparel",
+        "scenario": "缺证",
+        "question": "可以查一下野径的胸围吗？",
+        "expected": "missing",
+        "actual": "missing",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "size",
+          "sku": "trail",
+          "size": "M",
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.3287795
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.6331938
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "3f4faed3-3931-42f5-9172-12f171c2d945",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 253.72,
+        "pass_case": true
+      },
+      {
+        "id": "A07",
+        "merchant": "apparel",
+        "scenario": "缺证",
+        "question": "丢了一枚野径胸扣，可以开专票吗？",
+        "expected": "missing",
+        "actual": "missing",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 4,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 1.3615613
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.3160117
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.2732833
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.5864406
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.4917173
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.4765816
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.4464738
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.032002048
+            },
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.031754032
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.015873016
+            }
+          ]
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 204.33,
+        "pass_case": true
+      },
+      {
+        "id": "A08",
+        "merchant": "apparel",
+        "scenario": "适用时点",
+        "question": "几分可以换袋子？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "f2145b49-9175-4495-b369-35a7d867492f"
+        ],
+        "citations": [
+          "f2145b49-9175-4495-b369-35a7d867492f"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-14T23:59:59+08:00",
+          "kind": "activity",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": "积分兑袋",
+          "region": null,
+          "event": "ordered"
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [
+            {
+              "segment_id": "f2145b49-9175-4495-b369-35a7d867492f",
+              "score": 0.7073941
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "f2145b49-9175-4495-b369-35a7d867492f",
+              "score": 0.016393443
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 122.92,
+        "pass_case": true
+      },
+      {
+        "id": "A09",
+        "merchant": "apparel",
+        "scenario": "适用时点",
+        "question": "几分可以换袋子？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "2e5204d9-56c0-40a5-a230-5f5d950ab7c8"
+        ],
+        "citations": [
+          "2e5204d9-56c0-40a5-a230-5f5d950ab7c8"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-15T00:00:00+08:00",
+          "kind": "activity",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": "积分兑袋",
+          "region": null,
+          "event": "ordered"
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [
+            {
+              "segment_id": "2e5204d9-56c0-40a5-a230-5f5d950ab7c8",
+              "score": 0.7099015
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "2e5204d9-56c0-40a5-a230-5f5d950ab7c8",
+              "score": 0.016393443
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 4.55,
+        "pass_case": true
+      },
+      {
+        "id": "A10",
+        "merchant": "apparel",
+        "scenario": "缺证",
+        "question": "需要多少分兑换？",
+        "expected": "missing",
+        "actual": "missing",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 0,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "activity",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": "积分兑袋",
+          "region": null,
+          "event": "delivered"
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [],
+          "fused": []
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 1.46,
+        "pass_case": true
+      },
+      {
+        "id": "A11",
+        "merchant": "apparel",
+        "scenario": "商品资料",
+        "question": "维修寄回的运费谁付？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "bfe0db61-6778-4f40-8e92-99d25e4342d8"
+        ],
+        "citations": [
+          "bfe0db61-6778-4f40-8e92-99d25e4342d8"
+        ],
+        "candidates": 4,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "trail",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 1.066712
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.4612403
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.8237427
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.5494927
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.5453205
+            },
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.4091988
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "bfe0db61-6778-4f40-8e92-99d25e4342d8",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "3df3d627-b478-4cc1-bddc-773299aa92c8",
+              "score": 0.032002048
+            },
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "179dafb7-6714-44bf-93fe-09d39fb65170",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 212.71,
+        "pass_case": true
+      },
+      {
+        "id": "E01",
+        "merchant": "electronics",
+        "scenario": "商品资料",
+        "question": "支持 UHS-II 吗？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295"
+        ],
+        "citations": [
+          "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295"
+        ],
+        "candidates": 4,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "r9",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 1.8506482
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.7040002
+            },
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.446205
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.4384564
+            },
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.4119398
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.015873016
+            },
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 119.67,
+        "pass_case": true
+      },
+      {
+        "id": "E02",
+        "merchant": "electronics",
+        "scenario": "商品资料",
+        "question": "蓝灯闪的时候可以拔出来吗？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "96740b0f-c02d-428f-b660-073f0984b41d"
+        ],
+        "citations": [
+          "96740b0f-c02d-428f-b660-073f0984b41d"
+        ],
+        "candidates": 4,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "r9",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.462662
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.728148
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.4862021
+            },
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.3681397
+            },
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.3229676
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.032786885
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.015873016
+            },
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 188.49,
+        "pass_case": true
+      },
+      {
+        "id": "E03",
+        "merchant": "electronics",
+        "scenario": "缺证",
+        "question": "这款有多重？",
+        "expected": "missing",
+        "actual": "missing",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 4,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": "r9",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.4624028
+            },
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.3782422
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.3580113
+            },
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.3490152
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "8988b5c8-4486-4aa5-b78f-f457c7133f09",
+              "score": 0.016393443
+            },
+            {
+              "segment_id": "96740b0f-c02d-428f-b660-073f0984b41d",
+              "score": 0.016129032
+            },
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.015873016
+            },
+            {
+              "segment_id": "ccaa3574-f4e9-4dc8-9c55-ea0dbeda5295",
+              "score": 0.015625
+            }
+          ]
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 114.79,
+        "pass_case": true
+      },
+      {
+        "id": "E04",
+        "merchant": "electronics",
+        "scenario": "商品资料",
+        "question": "Slate 11 能用吗？",
+        "expected": "needs_cable",
+        "actual": "needs_cable",
+        "target_ids": [
+          "ebfe6523-bb5a-4d04-8bd7-f6150384a737"
+        ],
+        "citations": [
+          "ebfe6523-bb5a-4d04-8bd7-f6150384a737"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "compatibility",
+          "sku": "r9",
+          "size": null,
+          "device": "Slate 11",
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.2301457
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.5935639
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 207.6,
+        "pass_case": true
+      },
+      {
+        "id": "E05",
+        "merchant": "electronics",
+        "scenario": "商品资料",
+        "question": "Slate 11 Pro 有线可以吗？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "f6db52f3-351c-495e-8180-2abe58fccf39"
+        ],
+        "citations": [
+          "f6db52f3-351c-495e-8180-2abe58fccf39"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "compatibility",
+          "sku": "r9",
+          "size": null,
+          "device": "Slate 11 Pro",
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "f6db52f3-351c-495e-8180-2abe58fccf39",
+              "score": 0.4602913
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "f6db52f3-351c-495e-8180-2abe58fccf39",
+              "score": 0.6575005
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "f6db52f3-351c-495e-8180-2abe58fccf39",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          1,
+          1
+        ],
+        "violations": [],
+        "latency_ms": 118.24,
+        "pass_case": true
+      },
+      {
+        "id": "E06",
+        "merchant": "electronics",
+        "scenario": "商品资料",
+        "question": "这条线可以插 Slate 11 吗？",
+        "expected": "unsupported",
+        "actual": "unsupported",
+        "target_ids": [
+          "ebfe6523-bb5a-4d04-8bd7-f6150384a737"
+        ],
+        "citations": [
+          "ebfe6523-bb5a-4d04-8bd7-f6150384a737"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "compatibility",
+          "sku": "r9",
+          "size": null,
+          "device": "Slate 11",
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.2301457
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.6277518
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "ebfe6523-bb5a-4d04-8bd7-f6150384a737",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 213.34,
+        "pass_case": true
+      },
+      {
+        "id": "E07",
+        "merchant": "electronics",
+        "scenario": "缺证",
+        "question": "Slate 11 Mini 呢？",
+        "expected": "missing",
+        "actual": "missing",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 0,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "compatibility",
+          "sku": "r9",
+          "size": null,
+          "device": "Slate 11 Mini",
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [],
+          "fused": []
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 14.94,
+        "pass_case": true
+      },
+      {
+        "id": "E08",
+        "merchant": "electronics",
+        "scenario": "同名店铺",
+        "question": "服务站什么时候擦屏幕？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "c719b837-369d-4767-b15e-82173bc67010"
+        ],
+        "citations": [
+          "c719b837-369d-4767-b15e-82173bc67010"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": null,
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.2301457
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.7565894
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "c719b837-369d-4767-b15e-82173bc67010",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 168.92,
+        "pass_case": true
+      },
+      {
+        "id": "A12",
+        "merchant": "apparel",
+        "scenario": "同名店铺",
+        "question": "周几可以免费缝补？",
+        "expected": "supported",
+        "actual": "supported",
+        "target_ids": [
+          "10a52b48-b0e4-4bf9-a81c-c7f085211c12"
+        ],
+        "citations": [
+          "10a52b48-b0e4-4bf9-a81c-c7f085211c12"
+        ],
+        "candidates": 1,
+        "scope": {
+          "merchant": "apparel",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "faq",
+          "sku": null,
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.2301457
+            }
+          ],
+          "dense": [
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.7537228
+            }
+          ],
+          "fused": [
+            {
+              "segment_id": "10a52b48-b0e4-4bf9-a81c-c7f085211c12",
+              "score": 0.032786885
+            }
+          ]
+        },
+        "grounded_facts": 1,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 131.65,
+        "pass_case": true
+      },
+      {
+        "id": "E09",
+        "merchant": "electronics",
+        "scenario": "缺证",
+        "question": "可以配什么电脑？",
+        "expected": "clarify",
+        "actual": "clarify",
+        "target_ids": [],
+        "citations": [],
+        "candidates": 0,
+        "scope": {
+          "merchant": "electronics",
+          "as_of": "2026-11-30T12:00:00+08:00",
+          "kind": "compatibility",
+          "sku": "r9",
+          "size": null,
+          "device": null,
+          "activity": null,
+          "region": null,
+          "event": null
+        },
+        "channels": {
+          "bm25": [],
+          "dense": [],
+          "fused": []
+        },
+        "grounded_facts": 0,
+        "parents": [
+          0,
+          0
+        ],
+        "violations": [],
+        "latency_ms": 1.97,
+        "pass_case": true
+      }
+    ]
+  }
+}
