@@ -7,6 +7,8 @@ from urllib.request import Request, urlopen
 
 from pydantic import BaseModel
 
+from . import model_stream
+
 
 class ReplyReview(BaseModel):
     supported: bool
@@ -46,13 +48,19 @@ def complete(messages, tools=(), *, temperature=0.1, json_object=False, required
             payload["tool_choice"] = dict(type="function",function=dict(name=required_tool))
     if json_object:
         payload["response_format"] = {"type": "json_object"}
+    observer = model_stream.active.get()
+    if observer:
+        payload.update(stream=True, stream_options={"include_usage": True})
     req = Request(
         "https://api.deepseek.com/chat/completions",
         json.dumps(payload).encode(),
         {"Authorization": "Bearer " + secret, "Content-Type": "application/json"},
     )
-    with urlopen(req, timeout=45) as response:
-        body = json.load(response)
+    if observer:
+        body = model_stream.observed_response(lambda: urlopen(req, timeout=45), payload["model"], observer)
+    else:
+        with urlopen(req, timeout=45) as response:
+            body = json.load(response)
     choice = body["choices"][0]
     if choice["finish_reason"] == "length":
         raise RuntimeError("Incomplete customer-model response")

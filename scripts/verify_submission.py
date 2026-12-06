@@ -56,4 +56,10 @@ if __name__ == "__main__":
     verify()
     from verify_history import verify as verify_history
     verify_history()
+    from business_metrics import ARCHIVE, evaluate, read
+    cohort=evaluate(read(ARCHIVE))["summary"]["all"]
+    usage=cohort["service"]
+    assert cohort["sessions"]==80 and cohort["turns"]==95 and usage["calls"]==311
+    assert usage["total_tokens"]==2369193 and cohort["autonomous_goal_pass_pct"]==73.75
+    print("Customer model receipts match 95 buyer turns. Offline cost and outcome metrics verified.")
 

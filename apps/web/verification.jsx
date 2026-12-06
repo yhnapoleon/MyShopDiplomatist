@@ -43,11 +43,11 @@ export function GuideTrail({ui,evidence}){
 }
 
 
-export function WorkSteps({steps,live=false}){
+export function WorkSteps({steps,live=false,note}){
   if(!live && !steps?.length)return null;
   return <section className="work-steps" aria-label={live?'正在办理':'本轮办理过程'}>
     <strong><GitBranch size={14}/>{live?'客服正在办理':'本轮办理过程'}</strong>
-    {!steps?.length && live && <small>等候客服处理本条消息…</small>}
+    {live && <small>{note || '正在接收您的问题…'}</small>}
     <ol>{steps?.map((s,i)=><li key={i} data-failed={s.failed}><span>{s.label}</span><small>{s.note}</small></li>)}</ol>
   </section>;
 }

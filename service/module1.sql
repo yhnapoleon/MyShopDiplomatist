@@ -23,6 +23,22 @@ ALTER TABLE turn ADD COLUMN IF NOT EXISTS failure text;
 ALTER TABLE turn ADD COLUMN IF NOT EXISTS attempts integer NOT NULL DEFAULT 0;
 ALTER TABLE turn ADD COLUMN IF NOT EXISTS available_at timestamptz NOT NULL DEFAULT now();
 CREATE UNIQUE INDEX IF NOT EXISTS dialogue_turn_id ON turn(id);
+-- Receipts are written independently of the business transaction, including failed attempts.
+CREATE TABLE IF NOT EXISTS turn_model_observation (
+    attempt_id uuid PRIMARY KEY, turn_id uuid NOT NULL, model text NOT NULL,
+    started_at timestamptz NOT NULL DEFAULT clock_timestamp(), first_delta_at timestamptz,
+    finished_at timestamptz, request_id text, usage jsonb, outcome text NOT NULL DEFAULT 'waiting'
+);
+CREATE INDEX IF NOT EXISTS turn_model_by_turn ON turn_model_observation(turn_id,started_at);
+-- Earlier events have no reliable emission time. Leave their timestamps unknown.
+ALTER TABLE conversation_event ADD COLUMN IF NOT EXISTS recorded_at timestamptz;
+ALTER TABLE conversation_event ALTER COLUMN recorded_at SET DEFAULT clock_timestamp();
+CREATE TABLE IF NOT EXISTS reply_feedback (
+    conversation_id uuid NOT NULL, seq integer NOT NULL,
+    choice text NOT NULL CHECK (choice IN ('trust','verify')),
+    updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(conversation_id,seq),
+    FOREIGN KEY(conversation_id,seq) REFERENCES conversation_event(conversation_id,seq)
+);
 CREATE INDEX IF NOT EXISTS dialogue_unfinished ON turn(status,accepted_at) WHERE status IN ('pending','running');
 CREATE TABLE IF NOT EXISTS desk_session (
     token text PRIMARY KEY, merchant text NOT NULL, agent text NOT NULL, expires_at timestamptz NOT NULL

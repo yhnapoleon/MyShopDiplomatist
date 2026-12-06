@@ -54,3 +54,11 @@ $out = "output/llm-service/refund-recheck-$(Get-Date -Format yyyyMMdd-HHmmss)"
 ```
 
 重新录制四章演示还需要 Edge、Playwright 的 FFmpeg 和系统 FFmpeg。安装前两项对应组件后，运行 `npx.cmd playwright-core install ffmpeg` 并确认 `ffmpeg -version`、`ffprobe -version` 可用。录制脚本按场校验业务数据，合片入口导出章节并完整解码成片。[完整场景与命令](../output/数码店买家全流程/演示脚本与场景.md)
+
+### 业务指标与故障复验
+
+在仓库根目录直接运行 `python scripts/business_metrics.py --details per-turn.json`，从保存的供应商回执和固定场景账本重算，不需要模型密钥。
+
+在具有本店数据读取权限的本地运维环境，将 `SERVICE_DATABASE_URL` 指向应用数据库，用 `python scripts/observe_conversation.py 会话UUID [更多会话UUID ...]` 导出同一快照内的逐轮记录及合计。去重后的会话构成所选观察组。报价成交仅计客服发出可购双屏报价后有付款记录的会话；旧数据缺少付款顺序时，该组比例显示为空。未收到反馈的回复保留在覆盖率分母。 加 `--window-hours 24` 可按首次可购报价起算一天，只统计观察窗已经结束的会话，分别报告尚未到期和时间未知的数量。
+
+本机 PostgreSQL 已启动后，在已安装项目依赖的 Python 环境运行 `python scripts/check_business_observation.py`。测试创建并清理独立测试库，使用可控模型流，无需供应商额度；已有数据库可通过 `MODULE2_TEST_ADMIN_DSN` 指向有测试建库权限的连接。已安装 Edge 时先运行 `npm.cmd run build`，再加 `--browser` 检查买家实际看到的进度和评价入口。

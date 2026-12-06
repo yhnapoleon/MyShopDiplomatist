@@ -490,10 +490,13 @@ WHERE v.id=%s AND c.merchant=%s AND (v.owner IN ('queue',%s) OR %s='supervisor')
 
 def event_page(cur, cid, merchant, after):
     cur.execute(
-        "SELECT seq,payload FROM conversation_event WHERE conversation_id=%s AND seq>%s ORDER BY seq LIMIT 100",
+        """SELECT e.seq,e.payload,f.choice FROM conversation_event e
+           LEFT JOIN reply_feedback f USING(conversation_id,seq)
+           WHERE e.conversation_id=%s AND e.seq>%s ORDER BY e.seq LIMIT 100""",
         (str(cid), after),
     )
-    rows = [dict(row["payload"], seq=row["seq"]) for row in cur.fetchall()]
+    rows = [dict(row["payload"], seq=row["seq"], **({"feedback": row["choice"]} if row["choice"] else {}))
+            for row in cur.fetchall()]
     for row in rows:
         if "evidence" in row:
             evidence = row["evidence"]
@@ -551,11 +554,45 @@ def buyer_progress(cid: UUID, request_key: UUID, actor: Actor):
     from .buyer_progress import public_steps
     with transaction() as cur:
         owned(cur, cid, actor)
-        cur.execute("""SELECT status,work->'facts' AS facts FROM turn
-                       WHERE conversation_id=%s AND request_key=%s""", (str(cid), str(request_key)))
+        cur.execute("""SELECT t.status,t.failure,t.attempts,t.work->'facts' AS facts,
+                              m.first_delta_at IS NOT NULL AS generating,m.finished_at
+                       FROM turn t LEFT JOIN LATERAL (
+                          SELECT first_delta_at,finished_at FROM turn_model_observation
+                          WHERE turn_id=t.id ORDER BY started_at DESC LIMIT 1
+                       ) m ON true WHERE t.conversation_id=%s AND t.request_key=%s""", (str(cid), str(request_key)))
         row = cur.fetchone()
-        return {"status":row["status"] if row else "pending",
-                "steps":public_steps(row["facts"] if row else [])}
+        status = row["status"] if row else "receiving"
+        note = "正在接收您的问题…"
+        if row:
+            if status == "pending" and row["failure"]:
+                note = "连接暂时中断，正在恢复这一轮办理…"
+            elif status == "running" and row["generating"] and not row["finished_at"]:
+                note = "客服正在整理答复或查询所需资料…"
+            elif status == "running":
+                note = "正在核对本轮问题和已取得的回执…"
+            else:
+                note = {"pending":"您的问题已收到，正在等候办理。","completed":"本轮已回复。",
+                        "failed":"这次办理暂未完成，可请人工继续。","superseded":"当前事项已更新。"}.get(status, "")
+        return {"status": status, "note": note, "steps": public_steps(row["facts"] if row else [])}
+
+
+class ReplyFeedback(Input):
+    choice: Literal["trust", "verify"]
+
+
+@app.post(BASE + "/{cid}/replies/{seq}/feedback")
+def feedback(cid: UUID, seq: int, body: ReplyFeedback, actor: Actor):
+    with transaction() as cur:
+        owned(cur, cid, actor)
+        cur.execute("""INSERT INTO reply_feedback(conversation_id,seq,choice)
+                       SELECT conversation_id,seq,%s FROM conversation_event
+                       WHERE conversation_id=%s AND seq=%s AND payload->>'role'='agent'
+                       ON CONFLICT(conversation_id,seq) DO UPDATE SET choice=excluded.choice,updated_at=now()
+                       RETURNING choice""", (body.choice, str(cid), seq))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(404, "找不到这条客服答复")
+        return row
 
 
 @app.get(BASE + "/{cid}/messages")

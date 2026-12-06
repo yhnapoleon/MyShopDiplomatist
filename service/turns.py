@@ -10,7 +10,7 @@ from eventsourcing import persistence
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
-from . import tickets
+from . import tickets, model_stream
 from .case_store import ServiceCase, goal_for, instances, load_case
 from .context import assemble_context
 from .db import transaction
@@ -601,13 +601,16 @@ def record_failure(store, job, exc):
         case = load_case(store, cur, row["case_id"])
         if case.revision != row["expected_version"]:
             status = "superseded"
-        elif isinstance(exc, TRANSIENT_ERRORS) and job["attempts"] < 3:
+        elif ((isinstance(exc, TRANSIENT_ERRORS) and job["attempts"] < 3)
+              or (isinstance(exc, model_stream.ModelTemporarilyUnavailable) and job["attempts"] < 2)):
             status = "pending"
         else:
             status = "failed"
             publish(cur, job["conversation_id"], {
                 "role": "notice", "case_id": str(case.id),
-                "text": "这次查询未能完成。请重新发送问题，或将该事项转给人工。"
+                "text": ("客服连接暂时没有恢复。这条消息已保留，您可以查看原事项进度，或请人工接着核对。"
+                         if isinstance(exc, model_stream.ModelTemporarilyUnavailable)
+                         else "这次查询暂未完成。您可以继续询问，或请人工接着核对当前事项。")
             })
         cur.execute(
             """UPDATE turn SET status=%s,failure=%s,lease_id=NULL,lease_until=NULL,
@@ -626,7 +629,11 @@ def process_turn(store, tid):
         try:
             if (job.get("work") or {}).get("engine") == "customer-llm-v1":
                 from . import customer_agent
-                customer_agent.process(store, job)
+                token = model_stream.active.set(model_stream.observe(store, job["id"]))
+                try:
+                    customer_agent.process(store, job)
+                finally:
+                    model_stream.active.reset(token)
             else:
                 commit_turn(store, job, prepare_turn(job))
         except Exception as exc:

@@ -337,7 +337,11 @@ def register(app, identity):
             cur.execute("""INSERT INTO refund_line_terms(merchant,buyer,order_ref,line,purchased_quantity,unit_cents,
                 currency,fulfillment,payment_summary) VALUES (%s,%s,%s,'1',%s,%s,'CNY','unshipped','模拟钱包')""",
                 (*key,body.quantity,[item["cents"]]*body.quantity))
-            cur.execute("UPDATE store_visit SET stock_reserved=true,product=%s,option=%s,quantity=%s,order_ref=%s WHERE conversation_id=%s",
+            cur.execute("""UPDATE store_visit SET stock_reserved=true,product=%s,option=%s,quantity=%s,order_ref=%s,
+                        shopping_brief=COALESCE(shopping_brief,'{}'::jsonb) || jsonb_build_object(
+                           'checkout_seq',(SELECT seq FROM conversation WHERE id=store_visit.conversation_id),
+                           'checkout_at',clock_timestamp())
+                        WHERE conversation_id=%s""",
                         (body.product,body.option,body.quantity,order,str(cid)))
             return read(cur,cid)
 

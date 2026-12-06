@@ -1045,7 +1045,7 @@ def process(store, job):
             messages = work.get("messages") or context(cur, conv, job, case, design)
             specs = tools_for(cur, conv, case, design)
             required_tool=None
-            if step==0 and conv["merchant"]=="electronics" and case.kind not in ("refund","shipment","complaint","exchange"):
+            if step==0 and not work.get("model_calls") and conv["merchant"]=="electronics" and case.kind not in ("refund","shipment","complaint","exchange"):
                 cur.execute("SELECT order_ref FROM store_visit WHERE conversation_id=%s",(conv["id"],))
                 visit=cur.fetchone()
                 request=job["input"]["text"]
@@ -1054,7 +1054,7 @@ def process(store, job):
                 new_fact=prior and re.search(r"米|HDMI|插座|一样的|同一个画面|不同的|1080|4K|视频口",request,re.I) and not re.search(r"[?？]|吗|么|能不能",request)
                 if (not visit or not visit["order_ref"]) and (subject or new_fact):
                     required_tool="plan_display"
-            if step==0 and conv["merchant"]=="electronics" and re.search(r"想退|我要退|退掉|要退货|想投诉|我要投诉|买错了|收到.{0,8}(压弯|压歪|损伤)",job["input"]["text"]):
+            if step==0 and not work.get("model_calls") and conv["merchant"]=="electronics" and re.search(r"想退|我要退|退掉|要退货|想投诉|我要投诉|买错了|收到.{0,8}(压弯|压歪|损伤)",job["input"]["text"]):
                 cur.execute("SELECT shopping_brief FROM store_visit WHERE conversation_id=%s AND order_ref IS NOT NULL",(conv["id"],))
                 purchase=cur.fetchone()
                 if purchase and ((purchase['shopping_brief'] or {}).get('solution') or {}).get('offer'):

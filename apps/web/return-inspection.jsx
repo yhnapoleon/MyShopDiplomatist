@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {CaseFiles} from './case-files';
 
 export function ReturnInspection({row,cid,api,current=true}){
@@ -6,17 +6,41 @@ export function ReturnInspection({row,cid,api,current=true}){
  const [line,choose]=useState(data.selected||''),[intent,usage]=useState(data.intent||'unspecified'),[condition,conditionTo]=useState(data.condition||'unknown'),[note,write]=useState('');
  const [checks,update]=useState([]),[busy,lock]=useState(false),[done,finish]=useState(''),[error,report]=useState('');
  const form={line,intent,condition,note};
+ const checkpoint=useRef(null),[resume,restart]=useState(0),[canRetry,allowRetry]=useState(false);
  useEffect(()=>{
+   const key=JSON.stringify([base,line,intent,condition]);
+   if(checkpoint.current?.key!==key){checkpoint.current={key,next:0};update([]);}
+   report('');allowRetry(false);
    if(!line)return;
-   let active=true;
-   async function run(){update([]);report('');
-     try{for(const step of data.steps){const r=await api(base+'/checks/'+step,form);if(!active)return;update(prev=>[...prev,{...r,received:new Date().toLocaleTimeString("zh-CN",{hour12:false})}])}}
-     catch(e){if(active)report(e.message)}
-   }run();return()=>{active=false};
- },[line,intent,condition,base]);
+   const controller=new AbortController();
+   const transient=e=>e.name==='TypeError'||e.name==='TimeoutError'||[408,502,503,504].includes(e.status);
+   async function run(){
+     for(let i=checkpoint.current.next;i<data.steps.length;i++){
+       const read=()=>api(base+'/checks/'+data.steps[i],form,{},AbortSignal.any([controller.signal,AbortSignal.timeout(8000)]));
+       try{
+         let result;
+         try{result=await read();}
+         catch(e){
+           if(controller.signal.aborted||!transient(e))throw e;
+           report('这一步连接较慢，正在重新查询；前面的核查结果已保留。');
+           result=await read();
+         }
+         if(controller.signal.aborted)return;
+         report('');checkpoint.current.next=i+1;
+         update(prev=>[...prev,{...result,received:new Date().toLocaleTimeString('zh-CN',{hour12:false})}]);
+       }catch(e){
+         if(controller.signal.aborted)return;
+         allowRetry(transient(e));
+         report(transient(e)?'这一步暂时没有取得回执，稍后可从这里继续核查。':e.message);
+         return;
+       }
+     }
+   }
+   run();return()=>controller.abort();
+ },[line,intent,condition,base,resume]);
  async function act(action){lock(true);report('');
    try{const r=await api(base+'/decision',{...form,action});finish(r.ticket_ref?'资料已交接 · '+r.ticket_ref:'退款预览已生成，请在下方核对。')}
-   catch(e){report(e.message)}finally{lock(false)}
+   catch(e){report(!e.status||e.status>=500?'暂时没收到办理回执，请先查看本事项的最新进度，再决定是否继续。':e.message)}finally{lock(false)}
  }
  const complete=checks.length===data.steps.length;
  return <section className="display-plan return-inspection"><small>退货与争议核查 · {data.order}</small><h3>{data.selected?"这次要处理的商品":"想退哪一件？"}</h3>
@@ -27,6 +51,6 @@ export function ReturnInspection({row,cid,api,current=true}){
  {['damage','missing'].includes(condition)&&<div><p>请拍一张能看清接口或缺件位置的近照。若有外箱受压痕迹，可补一张外箱照。图片会交给处理人核实。</p><CaseFiles api={api} line={line} item={{id:row.case_id,kind:'refund',phase:'open'}}/></div>}
  <label>想补充的情况<input aria-label="补充现场情况" value={note} onChange={e=>write(e.target.value)} maxLength={500}/></label>
  {current&&<div className="wiring-choices">{checks.find(c=>c.step==='policy')?.eligible&&checks.at(-1)?.quantity>0&&<button disabled={!complete||busy||!!done} onClick={()=>act('preview')}>核对这件商品的退款申请</button>}<button disabled={!complete||busy||!!done} onClick={()=>act('handoff')}>把这些材料交给专席</button></div>}
- {done&&<p role="status">{done}</p>}</>}{error&&<p role="alert">{error}</p>}</section>
+ {done&&<p role="status">{done}</p>}</>}{error&&<p role="status">{error} {canRetry&&<button type="button" onClick={()=>restart(n=>n+1)}>继续核查</button>}</p>}</section>
 }
 

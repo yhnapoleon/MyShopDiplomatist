@@ -1,0 +1,115 @@
+{
+  "source": "Controlled provider stream and isolated PostgreSQL; simulated buyer actions",
+  "recovery": [
+    {
+      "status": "completed",
+      "attempts": 2,
+      "provider": [
+        "interrupted",
+        "stop"
+      ]
+    },
+    {
+      "status": "failed",
+      "attempts": 2,
+      "provider": [
+        "interrupted",
+        "interrupted"
+      ]
+    }
+  ],
+  "known_usage": {
+    "calls": 1,
+    "prompt_tokens": 10,
+    "completion_tokens": 3,
+    "total_tokens": 13,
+    "prompt_cache_hit_tokens": 6,
+    "prompt_cache_miss_tokens": 4
+  },
+  "missing_usage": 3,
+  "estimated_usd": null,
+  "controlled_cohort": {
+    "conversations": 4,
+    "quoted": 2,
+    "selected_after_quote": 1,
+    "paid_after_quote": 1,
+    "unknown_order_sequence": 0,
+    "quote_to_paid_pct": 50.0,
+    "eligible_replies": 6,
+    "rated": 1,
+    "trust_votes": 0,
+    "feedback_coverage_pct": 16.67,
+    "trust_among_respondents_pct": 0.0
+  },
+  "funnel_examples": [
+    [
+      {
+        "seq": 1,
+        "signals": [
+          "buyer_input"
+        ]
+      },
+      {
+        "seq": 2,
+        "signals": [
+          "agent_reply"
+        ]
+      },
+      {
+        "seq": 3,
+        "signals": [
+          "provide_requirements"
+        ]
+      },
+      {
+        "seq": 4,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered"
+        ]
+      }
+    ],
+    [
+      {
+        "seq": 1,
+        "signals": [
+          "buyer_input"
+        ]
+      },
+      {
+        "seq": 2,
+        "signals": [
+          "agent_reply"
+        ]
+      },
+      {
+        "seq": 3,
+        "signals": [
+          "provide_requirements"
+        ]
+      },
+      {
+        "seq": 4,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered"
+        ]
+      },
+      {
+        "seq": 5,
+        "signals": [
+          "select_offer"
+        ]
+      },
+      {
+        "seq": 6,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered",
+          "order_paid"
+        ]
+      }
+    ]
+  ],
+  "buyer_browser_checked": true
+}

@@ -29,3 +29,5 @@
 英文题每题单独一个 JSON。文件先列模拟买家可知信息、隐藏目标和参考动作，再列每轮对话、工具实参、工具返回及 reward 分解。正式批次按模拟 ID 与冻结成绩表逐一对齐，第 7、8 批采用已经调和过的原始记录。程序判断、GPT-4.1 与 Codex 复核分别标注，23 段复核的逐断言判断见[第七批](history/retail/judge-7.json)和[第八批](history/retail/judge-8.json)。上游的英文任务及合成账户资料来自固定修订的 τ²-bench。[原始题库](https://github.com/sierra-research/tau2-bench/tree/a2c024725189473d2d7cea3a5cfdbcc67478e41f/data/tau2/domains/retail) · [许可证](history/retail/LICENSE.txt)
 
 源码仓库根目录运行 `python scripts/verify_submission.py` 即可从数据复算。源文件指纹见 [SHA-256 清单](history/source-sha256.json)。
+
+每轮客服调用在[业务用量回执](history/business-usage.json)中按会话、答复 ID 和模型请求 ID 对齐，模拟买家用量单列。从源码仓库运行 `python scripts/business_metrics.py --details per-turn.json`，可核对每轮的输入、输出、缓存命中和未命中，以及预览、确认、撤回和工单结果。 [故障与转化链路联测回执](history/business-observation-test.json)单列测试夹具的预期行为。

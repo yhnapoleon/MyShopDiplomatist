@@ -1,7 +1,7 @@
 """Buyer-visible receipts projected from completed tool calls in one customer turn."""
 
 LABELS = {
-    "inspect_return":"定位退货商品与购前证据",
+    "plan_display":"核对双屏接法与库存", "inspect_return":"定位退货商品与购前证据",
     "list_my_orders":"查找订单", "find_shared_orders":"匹配同单商品", "get_order":"核对商品与实付",
     "get_shipment":"查询包裹扫描", "search_knowledge":"查阅本店资料", "browse_catalog":"查询商品和库存",
     "check_body_fit":"核对身高与体重",

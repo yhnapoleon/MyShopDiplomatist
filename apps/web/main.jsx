@@ -29,9 +29,9 @@ const phases = {open: '办理中', waiting_user: '待你补充', resolved: '已�
 const base = '/v1/conversations';
 const initialId = () => new URL(location.href).searchParams.get('c');
 
-async function api(url, body, headers={}) {
-  const response = await fetch(url, body === undefined ? {headers} : {
-    method: 'POST', headers: {'Content-Type': 'application/json', ...headers}, body: JSON.stringify(body)
+async function api(url, body, headers={}, signal) {
+  const response = await fetch(url, body === undefined ? {headers,signal} : {
+    method: 'POST', headers: {'Content-Type': 'application/json', ...headers}, body: JSON.stringify(body),signal
   });
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
@@ -82,6 +82,21 @@ class MessageBoundary extends React.Component {
     if(this.state.failed)return <div data-message-fallback><p>{this.props.text}</p><small>这条消息的互动卡片暂时无法显示，可以继续向客服提问。</small></div>;
     return this.props.children;
   }
+}
+
+function ReplyFeedback({row,cid}){
+  const [choice,setChoice]=useState(row.feedback),[saving,setSaving]=useState(false),[issue,setIssue]=useState('');
+  async function rate(value){
+    setSaving(true);
+    try{const result=await api('/v1/conversations/'+cid+'/replies/'+row.seq+'/feedback',{choice:value});
+      setChoice(result.choice);setIssue('');
+    }catch{setIssue('反馈暂未保存，可以再试一次。');}finally{setSaving(false);}
+  }
+  return <details className="reply-feedback"><summary>评价这条答复</summary>
+    <small>就这条答复，您觉得依据够吗？</small>
+    {[['trust','我信得过'],['verify','还想再核实']].map(([v,label])=><button type="button" key={v} className="option"
+      disabled={saving} aria-pressed={choice===v} onClick={()=>rate(v)}>{choice===v?'✓ ':''}{label}</button>)}
+    {issue&&<small role="alert">{issue}</small>}</details>;
 }
 
 function MessageContent({row, nextReply, layout, corrected, cid, canSend, validChoice, validSurface,
@@ -167,7 +182,7 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
   const pending = useRef(null);
   const inFlight = useRef(false);
   const keyboardStep = useRef(null);
-  const [watchKey,setWatchKey]=useState(null),[steps,setSteps]=useState([]);
+  const [watchKey,setWatchKey]=useState(null),[steps,setSteps]=useState([]),[progressNote,setProgressNote]=useState('');
   const actorShop = actor?.merchant || defaults.merchant;
   const cases = current?.cases || [];
   const linkedCase = new URLSearchParams(location.search).get('case');
@@ -297,7 +312,9 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
     if(!watchKey || !cid)return;
     let alive=true,timer;
     async function poll(){
-      try{const r=await api(base+'/'+cid+'/progress/'+watchKey);if(alive)setSteps(r.steps);}
+      try{const r=await api(base+'/'+cid+'/progress/'+watchKey);if(!alive)return;
+        setSteps(r.steps);setProgressNote(r.note);
+        if(['completed','failed','superseded'].includes(r.status)){setWatchKey(null);return;}}
       catch(e){if(e.status===404)return;}
       if(alive)timer=setTimeout(poll,1100);
     }
@@ -327,7 +344,7 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
       pending.current = {fingerprint, id: crypto.randomUUID()};
     }
     try {
-      if(endpoint==='/messages'){setSteps([]);setWatchKey(pending.current.id);}
+      if(endpoint==='/messages'){setSteps([]);setProgressNote('');setWatchKey(pending.current.id);}
       await api(base + '/' + cid + endpoint,
         {...command, client_event_id: pending.current.id});
       pending.current = null;
@@ -335,8 +352,9 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
       setPanelOpen(false);
     } catch (e) {
       keyboardStep.current=null;
+      setWatchKey(null);
       if (e.status && e.status < 500) pending.current = null;
-      setError(e.message);
+      setError(!e.status || e.status>=500 ? '与客服的连接暂时中断，输入已保留。可以重新发送同一条消息，系统会核对已有办理记录。' : e.message);
       if (e.status === 409) {
         try {
           const snapshot = await api(base + '/' + cid + '/current?view=instances');
@@ -345,7 +363,7 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
       }
     } finally {
       setBusy(false);
-      setWatchKey(null);
+      if(endpoint!=='/messages')setWatchKey(null);
       inFlight.current = false;
     }
   }
@@ -486,10 +504,10 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
             <div className="bubble"><MessageBoundary seq={row.seq} text={typeof row.text==='string'?row.text:''}>
               <MessageContent {...{row,nextReply:events[index+1],layout:prefs.layout,corrected:correctedAnswers.has(row.seq),
                 cid,canSend,validChoice,validSurface,currentCard,item,send,refundDecisions,visit,setError,latest,cases,resume,finderRow,lastPlan,finderContext:finderContexts.get(row.seq),buyerQuestion:events[index-1]?.role==='buyer'?events[index-1].text:'',askProduct}}/>
-            </MessageBoundary></div>
+            </MessageBoundary>{row.role==='agent'&&<ReplyFeedback key={cid+':'+row.seq} row={row} cid={cid}/>}</div>
           </div>;
         })}<div ref={end}/></div></div>
-      <footer>{watchKey&&<div role="status"><WorkSteps steps={steps} live/></div>}<CaseFiles api={api} item={active}/>{(error || authError) && <p role="alert">{authError || error}</p>}
+      <footer>{watchKey&&<div role="status"><WorkSteps steps={steps} live note={progressNote}/></div>}<CaseFiles api={api} item={active}/>{(error || authError) && <p role="alert">{authError || error}</p>}
         {finderRow && latest?.seq!==finderRow.seq && !visit?.order_ref && <button type="button" className="return-shortlist"
           onClick={()=>{const card=document.querySelector('[data-event-seq="'+finderRow.seq+'"] .finder-chat');card?.scrollIntoView({block:'start'});card?.querySelector('button')?.focus({preventScroll:true});}}>
           查看当前选购清单 · {finderRow.finder.purpose}</button>}

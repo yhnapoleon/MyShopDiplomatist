@@ -323,6 +323,7 @@ def register(app, identity):
                 cid,
                 dict(
                     role="buyer",
+                    shopping_action="select_offer" if "offer_choice" in patch else "provide_requirements",
                     text=(
                         "采用同长度优惠方案"
                         if patch.get("offer_choice") == "upgrade"
@@ -416,9 +417,10 @@ def register(app, identity):
                     VALUES(%s,%s,%s,%s,%s,%s,'CNY','unshipped','模拟钱包')""",
                     (*key, item["line"], item["qty"], item["unit_paid"]),
                 )
-            cur.execute("SELECT seq FROM conversation WHERE id=%s", (cid,))
+            cur.execute("SELECT seq,clock_timestamp()::text AS paid_at FROM conversation WHERE id=%s", (cid,))
+            checkout=cur.fetchone()
             brief = dict(
-                checkout_seq=cur.fetchone()["seq"],
+                checkout_seq=checkout["seq"], checkout_at=checkout["paid_at"],
                 product=first["sku"],
                 option=first["option"],
                 purpose=q["title"],
