@@ -18,6 +18,38 @@ class Selection(BaseModel):
     option: str
     quantity: int = Field(ge=1, le=5)
 
+class Checkout(Selection):
+    extras: list[Selection] = Field(default_factory=list, max_length=12)
+    quote_id: str | None = None
+
+
+def checkout_quote(cur, body, actor):
+    from hashlib import sha256
+    import json
+    from .wiring_prices import basket
+
+    choices = [body, *body.extras]
+    if body.extras and actor["merchant"] != "electronics":
+        raise HTTPException(422, "同单选购适用于数码店")
+    counts = {}
+    stock = {}
+    for choice in choices:
+        validate(choice, actor)
+        if choice.product in counts:
+            raise HTTPException(422, "同款商品请调整数量")
+        counts[choice.product] = choice.quantity
+        cur.execute("SELECT available FROM sale_stock WHERE merchant=%s AND sku=%s AND option=%s",
+                    (actor["merchant"], choice.product, choice.option))
+        row = cur.fetchone()
+        stock[choice.product] = row["available"] if row else 0
+    q = basket(counts, stock, body.product, actor["merchant"])
+    for item, choice in zip(q["items"], choices, strict=True):
+        item["option"] = choice.option
+    terms = [(x["sku"], x["option"], x["cents"], x["unit_paid"]) for x in q["items"]]
+    q["quote_id"] = sha256(json.dumps([terms, q["offer"]], sort_keys=True).encode()).hexdigest()
+    return q
+
+
 class ShoppingBrief(BaseModel):
     requirements: list[str] = Field(default_factory=list,max_length=12)
     relation: Literal["complement","alternative"] | None = None
@@ -53,6 +85,8 @@ def validate(selection, actor):
 SUMMARY = """
 SELECT v.*,COALESCE((SELECT sum(t2.purchased_quantity)::int FROM refund_line_terms t2 WHERE (t2.merchant,t2.buyer,t2.order_ref)=(c.merchant,c.buyer,v.order_ref)),v.quantity) AS purchased_units,c.merchant,c.buyer,COALESCE(v.shopping_brief->'solution'->>'title',l.label) AS label,l.package,l.placed_at,p.scanned_at,p.status AS carrier,t.fulfillment,
        COALESCE((v.shopping_brief->'solution'->>'paid')::integer,t.unit_cents[1]) AS unit_cents,
+       COALESCE((v.shopping_brief->'basket'->>'paid')::integer,(v.shopping_brief->'solution'->>'paid')::integer,
+                 t.unit_cents[1]*v.quantity) AS paid_cents,
        COALESCE((SELECT jsonb_agg(jsonb_build_object('status',ss.status,'at',ss.scanned_at) ORDER BY ss.scanned_at)
           FROM shipment_scan ss WHERE ss.merchant=c.merchant AND ss.package=l.package),'[]'::jsonb) AS scans,
        COALESCE((SELECT jsonb_agg(jsonb_build_object('id',o.id,'amount',o.amount_cents,'quantity',o.quantity,
@@ -312,8 +346,16 @@ def register(app, identity):
                 raise HTTPException(404,"未找到对应的模拟任务")
             return read(cur,cid)
 
+    @app.post("/v1/store/visits/{cid}/quote")
+    def quote(cid:UUID,body:Checkout,actor=Depends(identity)):
+        with transaction() as cur:
+            owned(cur,cid,actor)
+            if actor["merchant"] != "electronics":
+                raise HTTPException(422, "此报价适用于数码店")
+            return checkout_quote(cur, body, actor)
+
     @app.post("/v1/store/visits/{cid}/checkout")
-    def checkout(cid:UUID,body:Selection,actor=Depends(identity)):
+    def checkout(cid:UUID,body:Checkout,actor=Depends(identity)):
         item=validate(body,actor)
         with transaction() as cur:
             owned(cur,cid,actor,lock=True)
@@ -321,28 +363,47 @@ def register(app, identity):
             if not visit:
                 raise HTTPException(404,"购物记录不存在")
             if visit["order_ref"]:
-                if any(visit[k]!=getattr(body,k) for k in ("product","option","quantity")):
+                saved = (visit["shopping_brief"] or {}).get("basket")
+                if (any(visit[k]!=getattr(body,k) for k in ("product","option","quantity"))
+                    or (saved and saved["quote_id"] != body.quote_id) or (body.extras and not saved)):
                     raise HTTPException(409,"已按原规格下单，请查看原订单")
+                if saved and [(x.product,x.option,x.quantity) for x in body.extras] != [
+                    (x["sku"],x["option"],x["qty"]) for x in saved["items"][1:]]:
+                    raise HTTPException(409,"本会话已有其他已付款订单")
                 return visit
-            cur.execute("""UPDATE sale_stock SET available=available-%s WHERE merchant=%s AND sku=%s AND option=%s
-                AND available>=%s RETURNING available""",(body.quantity,actor["merchant"],body.product,body.option,body.quantity))
-            if not cur.fetchone():
-                raise HTTPException(409,"当前规格库存不足，请换一个规格。")
+            q = None
+            if body.extras:
+                q = checkout_quote(cur, body, actor)
+                if q["quote_id"] != body.quote_id:
+                    raise HTTPException(409, "请核对最新的商品明细与优惠后再付款")
+            lines = q["items"] if q else [dict(sku=body.product,option=body.option,qty=body.quantity,
+                                                line="1",unit_paid=[item["cents"]]*body.quantity)]
+            for x in sorted(lines, key=lambda x:x["sku"]):
+                cur.execute("""UPDATE sale_stock SET available=available-%s WHERE merchant=%s AND sku=%s AND option=%s
+                    AND available>=%s""",(x["qty"],actor["merchant"],x["sku"],x["option"],x["qty"]))
+                if not cur.rowcount:
+                    raise HTTPException(409,"当前规格库存不足，请换一个规格。")
             cur.execute("SELECT nextval('demo_order_number') AS n")
             order=("A-" if item["shop"]=="apparel" else "E-")+str(cur.fetchone()["n"])
             key=(actor["merchant"],actor["buyer"],order)
-            cur.execute("""INSERT INTO order_line(merchant,buyer,order_ref,line,label,color,placed_at,variant,package,purchased_attributes)
-                VALUES (%s,%s,%s,'1',%s,%s,localtimestamp,%s,NULL,%s)""",
-                (*key,item["title"]+" · "+body.option,item.get("option_colors",{}).get(body.option,item["color"]),body.product+"-"+body.option,Json(purchase_snapshot(item,body.option))))
-            cur.execute("""INSERT INTO refund_line_terms(merchant,buyer,order_ref,line,purchased_quantity,unit_cents,
-                currency,fulfillment,payment_summary) VALUES (%s,%s,%s,'1',%s,%s,'CNY','unshipped','模拟钱包')""",
-                (*key,body.quantity,[item["cents"]]*body.quantity))
+            for x in lines:
+                product = CATALOG[x["sku"]]
+                snapshot = purchase_snapshot(product,x["option"])
+                snapshot["sku"] = x["sku"]
+                if q:
+                    snapshot["line_pricing"] = x
+                cur.execute("""INSERT INTO order_line(merchant,buyer,order_ref,line,label,color,placed_at,variant,package,purchased_attributes)
+                    VALUES (%s,%s,%s,%s,%s,%s,localtimestamp,%s,NULL,%s)""",
+                    (*key,x["line"],product["title"]+" · "+x["option"],snapshot["color"],x["sku"]+"-"+x["option"],Json(snapshot)))
+                cur.execute("""INSERT INTO refund_line_terms(merchant,buyer,order_ref,line,purchased_quantity,unit_cents,
+                    currency,fulfillment,payment_summary) VALUES (%s,%s,%s,%s,%s,%s,'CNY','unshipped','模拟钱包')""",
+                    (*key,x["line"],x["qty"],x["unit_paid"]))
             cur.execute("""UPDATE store_visit SET stock_reserved=true,product=%s,option=%s,quantity=%s,order_ref=%s,
-                        shopping_brief=COALESCE(shopping_brief,'{}'::jsonb) || jsonb_build_object(
+                        shopping_brief=COALESCE(shopping_brief,'{}'::jsonb) || %s::jsonb || jsonb_build_object(
                            'checkout_seq',(SELECT seq FROM conversation WHERE id=store_visit.conversation_id),
                            'checkout_at',clock_timestamp())
                         WHERE conversation_id=%s""",
-                        (body.product,body.option,body.quantity,order,str(cid)))
+                        (body.product,body.option,body.quantity,order,Json({"basket":q} if q else {}),str(cid)))
             return read(cur,cid)
 
     @app.get("/v1/merchant/store/orders")

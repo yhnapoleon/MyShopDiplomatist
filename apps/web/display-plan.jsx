@@ -4,9 +4,9 @@ import './display-plan.css';
 const money=n=>'¥'+(n/100).toFixed(2);
 
 export function WiringReceipt({quote:q}){
-  return <section className="wiring-receipt" aria-label="方案明细">
+  return <section className="wiring-receipt" aria-label={q.connection?"方案明细":"同单商品明细"}>
     <p className="wiring-path">{q.connection}</p>
-    <ul>{q.routes.map(r=><li key={r}>{r}</li>)}</ul>
+    <ul>{q.routes?.map(r=><li key={r}>{r}</li>)}</ul>
     {q.comparisons?.length>0&&<details className="wire-comparison"><summary>查看同类线材比价与库存</summary><table><thead><tr>{['线路 / 商品','长度','店价','库存','选择依据'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{q.comparisons.map(x=><tr key={x.leg+x.sku}><td>{x.leg} · {x.title}</td><td>{x.meters} m</td><td>{money(x.cents)}</td><td>{x.available}</td><td>{x.reason}</td></tr>)}</tbody></table></details>}
     {q.items.map(x=><div className="wiring-product" key={x.sku}><img src={x.image} alt=""/><span>{x.title}<small>{x.option} · {money(x.cents)} × {x.qty}{x.unit_paid && " · 分摊优惠 "+money(x.allocated_discount)+" · 实付 "+money(x.unit_paid.reduce((a,b)=>a+b,0))}</small></span><b>{money(x.cents*x.qty)}</b></div>)}
     <div className="wiring-total"><span>商品合计</span><b>{money(q.subtotal)}</b></div>

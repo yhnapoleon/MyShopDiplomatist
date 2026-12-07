@@ -81,7 +81,7 @@ with (
     )
     assert not policy(f)["eligible"]
     v["shopping_brief"]["equipment"]["mode"] = "extend"
-    advice = policy(f, "consultation")
+    advice = evaluate(cur, conv, case, v, rows[0], Facts(line="1"), "consultation")
     assert "推荐存在冲突" in advice["conclusion"]
     assert promotion({"usbc-msth2": 1, "hdmm3m": 1}, 55800, "electronics")[2] == 5000
     db.rollback()

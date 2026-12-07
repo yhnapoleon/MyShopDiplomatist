@@ -4,8 +4,8 @@ from uuid import UUID
 from typing import Literal
 from fastapi import Depends, HTTPException
 from pydantic import BaseModel, Field
-from . import aftercare, refunds, tickets
-from .wiring_prices import COUNTER_RETURNS
+from . import aftercare, refunds, tickets, return_consultation
+from .advisor_catalog import PRODUCTS, catalog_product_id
 from .turns import owned, publish
 from .case_store import ServiceCase, load_case
 
@@ -30,18 +30,18 @@ class Act(Facts):
 
 def entry(cur, cid):
     cur.execute(
-        "SELECT order_ref,shopping_brief FROM store_visit WHERE conversation_id=%s",
+        "SELECT v.order_ref,v.shopping_brief,c.merchant FROM store_visit v JOIN conversation c ON c.id=v.conversation_id WHERE c.id=%s",
         (cid,),
     )
     v = cur.fetchone()
-    if not v or not (v["shopping_brief"] or {}).get("solution", {}).get("offer"):
-        raise HTTPException(409, "请选择按件结算的布线订单")
+    if not v or v["merchant"] != "electronics" or not v["order_ref"]:
+        raise HTTPException(409, "请打开已付款的数码店订单")
     return v
 
 
 def items(cur, conv, order):
     cur.execute(
-        """SELECT l.line,l.label,l.variant,l.package,l.purchased_attributes,t.fulfillment,t.purchased_quantity
+        """SELECT l.line,l.label,l.variant,l.package,l.purchased_attributes,t.fulfillment,t.purchased_quantity,t.unit_cents
         FROM order_line l JOIN refund_line_terms t USING(merchant,buyer,order_ref,line)
         WHERE (merchant,buyer,order_ref)=(%s,%s,%s) ORDER BY line""",
         (conv["merchant"], conv["buyer"], order),
@@ -54,22 +54,23 @@ def start(cur, conv, case, line, text):
     rows = items(cur, conv, v["order_ref"])
     import re
 
-    if not line:
-        tokens = [
-            (r, k)
-            for r in rows
-            for k in ("分配器", "显示线", "高速线", "适配器")
-            if k in r["label"] and k in text
-        ]
-        hits = {r["line"] for r, k in tokens}
-        if not hits and re.search(r"这根线|那根线|线的插头", text):
-            hits = {
-                r["line"]
-                for r in rows
-                if r["variant"] in ("hdmm3m", "hdmm3mp", "hdmicable", "hdmm5m")
-            }
-        if len(hits) == 1:
-            line = hits.pop()
+    if not (v["shopping_brief"] or {}).get("solution") and not any(r["fulfillment"] == "delivered" for r in rows):
+        raise HTTPException(409, "订单尚未签收，请查询本单退款选项及履约状态")
+    named_orders = re.findall(r"(?<![A-Za-z0-9])[A-Z]-[0-9]+(?![A-Za-z0-9])", text, re.I)
+    if any(ref.upper() != v["order_ref"] for ref in named_orders):
+        raise HTTPException(409, "本页核查针对当前订单，请按买家指定的单号查询。")
+    display_lines = {r["line"] for r in rows if catalog_product_id(conv["merchant"], r["variant"]) == "st122hd4ku"}
+    hits = {r["line"] for r in rows for noun in ("分配器", "显示线", "高速线", "适配器")
+            if noun in r["label"] and noun in text}
+    if not hits and re.search(r"这根线|那根线|线的插头", text):
+        hits = {r["line"] for r in rows
+                if PRODUCTS.get(catalog_product_id(conv["merchant"], r["variant"]), {}).get("signal_cable")}
+    if len(rows) == 1:
+        line = rows[0]["line"]
+    elif hits:
+        line = next(iter(hits)) if len(hits) == 1 else None
+    elif line not in {r["line"] for r in rows}:
+        line = None
     intent = (
         "different"
         if re.search(r"不同内容|价目表.*收银|收银.*价目表", text)
@@ -77,6 +78,7 @@ def start(cur, conv, case, line, text):
     )
     condition = "damage" if re.search(r"压歪|歪的|凹痕|压弯|开裂", text) else "unknown"
     return dict(
+        display_lines=sorted(display_lines),
         intent=intent,
         condition=condition,
         statement=text,
@@ -89,9 +91,8 @@ def start(cur, conv, case, line, text):
 
 def evaluate(cur, conv, case, v, x, f, step):
     order = v["order_ref"]
-    brief = v["shopping_brief"]
-    q = brief["solution"]
-    pricing = x["purchased_attributes"]["line_pricing"]
+    brief = v["shopping_brief"] or {}
+    q = brief.get("basket") or brief.get("solution") or {}
 
     def result(title, conclusion, *details, **extra):
         return dict(
@@ -110,60 +111,11 @@ def evaluate(cur, conv, case, v, x, f, step):
             f"包裹 {x['package'] or '尚未发货'}",
         )
     if step == "consultation":
-        cur.execute(
-            """SELECT seq,payload->>'text' AS text FROM conversation_event WHERE conversation_id=%s AND seq<=%s AND payload->>'role'='buyer' ORDER BY seq""",
-            (conv["id"], brief["checkout_seq"]),
-        )
-        history = cur.fetchall()
-        quotes = [
-            r
-            for r in history
-            if any(
-                k in (r["text"] or "")
-                for k in (
-                    "画面",
-                    "收银",
-                    "价目表",
-                    "镜像",
-                    "扩展",
-                    "不同",
-                    "双屏",
-                    "另一块屏",
-                    "分屏",
-                )
-            )
-        ]
-        supplied = brief["equipment"].get("mode")
-        mirror = any(i["sku"] == "st122hd4ku" for i in q["items"])
-        recorded_conflict = any(
-            any(
-                t in r["text"]
-                for t in (
-                    "分别显示不同",
-                    "两边做不同",
-                    "里面收银",
-                    "里面还要收银",
-                    "各看各的",
-                )
-            )
-            for r in quotes
-        )
-        if mirror and supplied == "extend":
-            conclusion = (
-                "购前记录出现独立显示诉求，镜像分配器无法满足；推荐存在冲突，需要复核。"
-            )
-        elif mirror and recorded_conflict:
-            conclusion = "原话中出现过独立显示需求，后来确认的却是镜像，两份信息有出入。保留先后记录，由专席核实更正经过。"
-        elif f.intent == "different" and mirror:
-            conclusion = "下单时确认了相同画面，推荐与该项相符。买家现说明需要独立画面，两次陈述不同；可继续无理由退货或提交原话复核。"
-        else:
-            conclusion = "购前确认记录与成交方案已匹配。新用途或实物问题另行核对。"
-        return result(
-            "回看当时怎么选的",
-            conclusion,
-            *[f"第 {r['seq']} 条 · 买家：{r['text']}" for r in quotes[-5:]],
-            "成交时的接法：" + q["connection"],
-        )
+        state, message, notes = return_consultation.inspect(
+            cur, conv["id"], brief.get("checkout_seq", 0), x, brief, f.intent)
+        if q.get("connection"):
+            notes.append("成交时的接法：" + q["connection"])
+        return result("回看当时怎么选的", message, *notes, assessment=state)
     if step == "policy":
         pol = aftercare.public_policy(cur, conv["merchant"], case.release)
         cur.execute(
@@ -200,7 +152,7 @@ def evaluate(cur, conv, case, v, x, f, step):
             )
             if pol
             else "未取得已发布店规",
-            q.get("return_terms") or COUNTER_RETURNS,
+            *([q["return_terms"]] if q.get("return_terms") else []),
             "买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。",
             eligible=bool(timed and pol and f.condition == "complete"),
             source=LAW,
@@ -212,27 +164,28 @@ def evaluate(cur, conv, case, v, x, f, step):
         """SELECT t.line,t.purchased_quantity,l.purchased_attributes,(SELECT count(*) FROM refund_unit_claim u WHERE (u.merchant,u.buyer,u.order_ref,u.line)=(t.merchant,t.buyer,t.order_ref,t.line)) AS claimed FROM refund_line_terms t JOIN order_line l USING(merchant,buyer,order_ref,line) WHERE (t.merchant,t.buyer,t.order_ref)=(%s,%s,%s)""",
         (conv["merchant"], conv["buyer"], order),
     )
-    retained = sum(
-        (
-            r["purchased_quantity"]
-            - r["claimed"]
-            - (available if r["line"] == x["line"] else 0)
-        )
-        * r["purchased_attributes"]["line_pricing"]["cents"]
-        for r in cur.fetchall()
-    )
-    return result(
-        "核算退款与满减",
-        f"该商品可退 {available} 件，预计原路退 ¥{cents / 100:.2f}",
-        f"全单 ¥{q['subtotal'] / 100:.2f} − 满减 ¥{q['discount'] / 100:.2f} = 原实付 ¥{q['paid'] / 100:.2f}",
-        f"本行原价 ¥{pricing['cents'] * pricing['qty'] / 100:.2f} − 分摊优惠 ¥{pricing['allocated_discount'] / 100:.2f} = 本行成交 ¥{sum(pricing['unit_paid']) / 100:.2f}",
-        f"本次只退这行，扣除已有退款占用后，留购商品原价合计 ¥{retained / 100:.2f}。"
-        + ("低于" if retained < q["offer"]["threshold"] else "仍达到")
-        + "活动门槛。",
-        q["offer"]["terms"],
-        amount=cents,
-        quantity=available,
-    )
+    rows = cur.fetchall()
+    cur.execute("""SELECT COALESCE(sum(amount_cents),0) AS cents FROM refund_unit_claim
+                   WHERE (merchant,buyer,order_ref)=(%s,%s,%s)""", (conv["merchant"], conv["buyer"], order))
+    claimed = cur.fetchone()["cents"]
+    original_paid = q.get("paid", sum(x["unit_cents"]))
+    retained_paid = original_paid - claimed - cents
+    pricing = (x["purchased_attributes"] or {}).get("line_pricing")
+    offer = q.get("offer")
+    details = [f"订单实付 ¥{original_paid / 100:.2f}，已占用退款 ¥{claimed / 100:.2f}，本次退款后留购实付 ¥{retained_paid / 100:.2f}。"]
+    if pricing:
+        details.append(f"全单 ¥{q['subtotal'] / 100:.2f} − 满减 ¥{q['discount'] / 100:.2f} = 原实付 ¥{q['paid'] / 100:.2f}")
+        details.append(f"本行原价 ¥{pricing['cents'] * pricing['qty'] / 100:.2f} − 分摊优惠 ¥{pricing['allocated_discount'] / 100:.2f} = 本行成交 ¥{sum(pricing['unit_paid']) / 100:.2f}")
+    if offer and q.get("discount"):
+        retained = sum((r["purchased_quantity"] - r["claimed"] - (available if r["line"] == x["line"] else 0))
+                       * r["purchased_attributes"]["line_pricing"]["cents"] for r in rows)
+        details.extend([f"留购商品原价合计 ¥{retained / 100:.2f}，" +
+                        ("低于" if retained < offer["threshold"] else "仍达到") + "活动门槛。", offer["terms"]])
+    else:
+        details.append("本单未使用满减，按订单行实付金额试算。")
+    return result("核算退款与满减", f"该商品可退 {available} 件，预计原路退 ¥{cents / 100:.2f}",
+                  *details, amount=cents, quantity=available, retained_paid=retained_paid)
+
 
 
 def register(app, identity):

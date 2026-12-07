@@ -1,0 +1,503 @@
+{
+  "method": "受控购前对话回放；实际买家接口与真实模型售后；普通订单用 Edge 购买并撤回。",
+  "ordinary": {
+    "order": "E-70001",
+    "quote": [
+      {
+        "sku": "st122hd4ku",
+        "paid": [
+          20669
+        ],
+        "discount": 2231
+      },
+      {
+        "sku": "hdmm3mp",
+        "paid": [
+          7131
+        ],
+        "discount": 769
+      }
+    ],
+    "settlement": "核算退款与满减 \n已核对 · 09:26:35\n\n该商品可退 1 件，预计原路退 ¥71.31\n\n查看核查依据\n\n订单实付 ¥278.00，已占用退款 ¥0.00，本次退款后留购实付 ¥206.69。\n\n全单 ¥308.00 − 满减 ¥30.00 = 原实付 ¥278.00\n\n本行原价 ¥79.00 − 分摊优惠 ¥7.69 = 本行成交 ¥71.31\n\n留购商品原价合计 ¥229.00，低于活动门槛。\n\n分配器或双屏适配器与 HDMI 显示线同购。双屏布线满 300 减 30。同组活动取最高优惠，不叠加。按各件原价比例分摊到分，尾差按最大余数分配。部分退货保留其余商品的成交优惠，退回所退商品实付。",
+    "replies": [
+      {
+        "text": "找到您说的StarTech 3 米 HDMI 认证高速线 · 标准款了。我来核对购买时的需求、签收日期，以及只退这一件能退多少钱。",
+        "id": "fb38c2da-9fd4-43ac-898c-db78392b4941"
+      },
+      {
+        "text": "好的，这份退货申请已经撤掉了，线您留着继续用。订单 E-70001 的两件商品都保持原样，没有产生退款或寄回。\n\n如果之后接线或使用上有问题，随时找我。",
+        "id": "1afc7854-d69a-4a21-83e3-d1b9047f0b0b"
+      }
+    ],
+    "ledger": [
+      {
+        "status": "canceled",
+        "amount_cents": 7131,
+        "line": "2"
+      }
+    ],
+    "registered": 0
+  },
+  "consultation": {
+    "advice_conflict": {
+      "pre_purchase": [
+        "两块屏要显示不同内容，里面收银，外面放价目表。",
+        "这款分配器可以让两个屏显示不同内容。"
+      ],
+      "request": "fbe05ea7-714d-4e22-91e4-067a67f64b74",
+      "order": "E-70002",
+      "buyer_checks": [
+        {
+          "step": "purchase",
+          "title": "定位订单商品",
+          "conclusion": "StarTech HDMI 一分二镜像分配器 · 标准款",
+          "details": [
+            "订单 E-70002 · 第 1 行 · 购买 1 件",
+            "包裹 P-70002"
+          ]
+        },
+        {
+          "step": "consultation",
+          "title": "回看当时怎么选的",
+          "conclusion": "客服对独立显示的说明与成交的镜像分配器有冲突。请专席结合双方原话复核推荐及运费。",
+          "details": [
+            "第 1 条 · 买家：两块屏要显示不同内容，里面收银，外面放价目表。",
+            "第 2 条 · 客服：这款分配器可以让两个屏显示不同内容。"
+          ],
+          "assessment": "advice_conflict"
+        },
+        {
+          "step": "policy",
+          "title": "核验签收、时限与商品状态",
+          "conclusion": "可申请七日无理由，寄回后验收",
+          "details": [
+            "签收 2026-12-07 09:26:48 · 距签收 0 天（次日起计七日）",
+            "店铺条款：退货政策 · 6d3bec94-72dd-49c7-855a-f1584a4714b1：# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。"
+          ],
+          "eligible": true,
+          "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_26ca8fe29e184edd899fa0a7a060d935.html"
+        },
+        {
+          "step": "settlement",
+          "title": "核算退款与满减",
+          "conclusion": "该商品可退 1 件，预计原路退 ¥229.00",
+          "details": [
+            "订单实付 ¥229.00，已占用退款 ¥0.00，本次退款后留购实付 ¥0.00。",
+            "本单未使用满减，按订单行实付金额试算。"
+          ],
+          "amount": 22900,
+          "quantity": 1,
+          "retained_paid": 0
+        }
+      ],
+      "ticket": "TK-1",
+      "desk_checks_match": true
+    },
+    "changed_use": {
+      "pre_purchase": [
+        "两块屏只要显示同一个画面。",
+        "这款分配器只能复制同一个画面。"
+      ],
+      "request": "b9675a3c-2b21-4c5c-ad7d-d4f716147b16",
+      "order": "E-70003",
+      "buyer_checks": [
+        {
+          "step": "purchase",
+          "title": "定位订单商品",
+          "conclusion": "StarTech HDMI 一分二镜像分配器 · 标准款",
+          "details": [
+            "订单 E-70003 · 第 1 行 · 购买 1 件",
+            "包裹 P-70003"
+          ]
+        },
+        {
+          "step": "consultation",
+          "title": "回看当时怎么选的",
+          "conclusion": "购前记录为相同画面，买家现在说明用途有变。可继续核对完好退货，或提交其他购前证据。",
+          "details": [
+            "第 1 条 · 买家：两块屏只要显示同一个画面。",
+            "第 2 条 · 客服：这款分配器只能复制同一个画面。"
+          ],
+          "assessment": "changed_use"
+        },
+        {
+          "step": "policy",
+          "title": "核验签收、时限与商品状态",
+          "conclusion": "可申请七日无理由，寄回后验收",
+          "details": [
+            "签收 2026-12-07 09:26:55 · 距签收 0 天（次日起计七日）",
+            "店铺条款：退货政策 · 6d3bec94-72dd-49c7-855a-f1584a4714b1：# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。"
+          ],
+          "eligible": true,
+          "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_26ca8fe29e184edd899fa0a7a060d935.html"
+        },
+        {
+          "step": "settlement",
+          "title": "核算退款与满减",
+          "conclusion": "该商品可退 1 件，预计原路退 ¥229.00",
+          "details": [
+            "订单实付 ¥229.00，已占用退款 ¥0.00，本次退款后留购实付 ¥0.00。",
+            "本单未使用满减，按订单行实付金额试算。"
+          ],
+          "amount": 22900,
+          "quantity": 1,
+          "retained_paid": 0
+        }
+      ],
+      "ticket": "TK-2",
+      "desk_checks_match": true
+    },
+    "insufficient": {
+      "pre_purchase": [
+        "想接双屏。",
+        "您看的是这款 HDMI 分配器。"
+      ],
+      "request": "bffcc980-020b-42aa-b785-65d6762a6bfb",
+      "order": "E-70004",
+      "buyer_checks": [
+        {
+          "step": "purchase",
+          "title": "定位订单商品",
+          "conclusion": "StarTech HDMI 一分二镜像分配器 · 标准款",
+          "details": [
+            "订单 E-70004 · 第 1 行 · 购买 1 件",
+            "包裹 P-70004"
+          ]
+        },
+        {
+          "step": "consultation",
+          "title": "回看当时怎么选的",
+          "conclusion": "购前材料未明确两屏是否显示相同内容，暂不能归责。买家可补充当时的沟通记录。",
+          "details": [
+            "第 1 条 · 买家：想接双屏。",
+            "第 2 条 · 客服：您看的是这款 HDMI 分配器。"
+          ],
+          "assessment": "insufficient"
+        },
+        {
+          "step": "policy",
+          "title": "核验签收、时限与商品状态",
+          "conclusion": "可申请七日无理由，寄回后验收",
+          "details": [
+            "签收 2026-12-07 09:27:00 · 距签收 0 天（次日起计七日）",
+            "店铺条款：退货政策 · 6d3bec94-72dd-49c7-855a-f1584a4714b1：# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。",
+            "买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。"
+          ],
+          "eligible": true,
+          "source": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_26ca8fe29e184edd899fa0a7a060d935.html"
+        },
+        {
+          "step": "settlement",
+          "title": "核算退款与满减",
+          "conclusion": "该商品可退 1 件，预计原路退 ¥229.00",
+          "details": [
+            "订单实付 ¥229.00，已占用退款 ¥0.00，本次退款后留购实付 ¥0.00。",
+            "本单未使用满减，按订单行实付金额试算。"
+          ],
+          "amount": 22900,
+          "quantity": 1,
+          "retained_paid": 0
+        }
+      ],
+      "ticket": "TK-3",
+      "desk_checks_match": true
+    }
+  },
+  "usage": {
+    "ordinary": {
+      "attempts": [
+        {
+          "input_seq": 1,
+          "request_id": "aa965bce-9bb8-4d78-95c7-8bff1eb66bd0",
+          "usage": {
+            "total_tokens": 3246,
+            "prompt_tokens": 3213,
+            "completion_tokens": 33,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 1165
+          },
+          "model": "deepseek-flash",
+          "outcome": "tool_calls"
+        },
+        {
+          "input_seq": 1,
+          "request_id": "fb38c2da-9fd4-43ac-898c-db78392b4941",
+          "usage": {
+            "total_tokens": 3115,
+            "prompt_tokens": 3020,
+            "completion_tokens": 95,
+            "prompt_tokens_details": {
+              "cached_tokens": 1664
+            },
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 1356
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 5,
+          "request_id": "aa09f109-9556-4a23-bbe1-f7917c6f48c6",
+          "usage": {
+            "total_tokens": 861,
+            "prompt_tokens": 831,
+            "completion_tokens": 30,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 703
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 5,
+          "request_id": "1afc7854-d69a-4a21-83e3-d1b9047f0b0b",
+          "usage": {
+            "total_tokens": 10569,
+            "prompt_tokens": 10522,
+            "completion_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 8320
+            },
+            "prompt_cache_hit_tokens": 8320,
+            "prompt_cache_miss_tokens": 2202
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 5,
+          "request_id": "a0bf822f-bb69-42a9-b9d8-81c24f84584e",
+          "usage": {
+            "total_tokens": 527,
+            "prompt_tokens": 516,
+            "completion_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 388
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        }
+      ],
+      "totals": {
+        "calls": 5,
+        "prompt_tokens": 18102,
+        "completion_tokens": 216,
+        "total_tokens": 18318,
+        "prompt_cache_hit_tokens": 12288,
+        "prompt_cache_miss_tokens": 5814
+      },
+      "usd_peak": 0.002077128
+    },
+    "advice_conflict": {
+      "attempts": [
+        {
+          "input_seq": 3,
+          "request_id": "14fba44b-dc03-464b-946f-6a5bdfbc1dca",
+          "usage": {
+            "total_tokens": 2911,
+            "prompt_tokens": 2894,
+            "completion_tokens": 17,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 846
+          },
+          "model": "deepseek-flash",
+          "outcome": "tool_calls"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "628585ae-ce39-4f35-9aef-4dfa5a68a437",
+          "usage": {
+            "total_tokens": 2703,
+            "prompt_tokens": 2662,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 1664
+            },
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 998
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "fbe05ea7-714d-4e22-91e4-067a67f64b74",
+          "usage": {
+            "total_tokens": 2886,
+            "prompt_tokens": 2769,
+            "completion_tokens": 117,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            },
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 209
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "9ff04081-669b-4160-b343-86e2970babd2",
+          "usage": {
+            "total_tokens": 464,
+            "prompt_tokens": 453,
+            "completion_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 325
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        }
+      ],
+      "totals": {
+        "calls": 4,
+        "prompt_tokens": 8778,
+        "completion_tokens": 186,
+        "total_tokens": 8964,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 2378
+      },
+      "usd_peak": 0.000975
+    },
+    "changed_use": {
+      "attempts": [
+        {
+          "input_seq": 3,
+          "request_id": "0c15e1ff-591f-4362-9e04-4a4fa68008e4",
+          "usage": {
+            "total_tokens": 2903,
+            "prompt_tokens": 2886,
+            "completion_tokens": 17,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 838
+          },
+          "model": "deepseek-flash",
+          "outcome": "tool_calls"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "ad0fba58-5b3a-4221-94d2-8b89d76e5240",
+          "usage": {
+            "total_tokens": 2695,
+            "prompt_tokens": 2654,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 1664
+            },
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 990
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "b9675a3c-2b21-4c5c-ad7d-d4f716147b16",
+          "usage": {
+            "total_tokens": 2837,
+            "prompt_tokens": 2761,
+            "completion_tokens": 76,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            },
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 201
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        }
+      ],
+      "totals": {
+        "calls": 3,
+        "prompt_tokens": 8301,
+        "completion_tokens": 134,
+        "total_tokens": 8435,
+        "prompt_cache_hit_tokens": 6272,
+        "prompt_cache_miss_tokens": 2029
+      },
+      "usd_peak": 0.0008071319999999998
+    },
+    "insufficient": {
+      "attempts": [
+        {
+          "input_seq": 3,
+          "request_id": "6e2f823e-997d-4d78-bed2-4f2964129dd7",
+          "usage": {
+            "total_tokens": 2926,
+            "prompt_tokens": 2889,
+            "completion_tokens": 37,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 841
+          },
+          "model": "deepseek-flash",
+          "outcome": "tool_calls"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "f8d2152c-6e5c-498c-bb2f-25e39685723b",
+          "usage": {
+            "total_tokens": 2718,
+            "prompt_tokens": 2677,
+            "completion_tokens": 41,
+            "prompt_tokens_details": {
+              "cached_tokens": 1664
+            },
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 1013
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        },
+        {
+          "input_seq": 3,
+          "request_id": "bffcc980-020b-42aa-b785-65d6762a6bfb",
+          "usage": {
+            "total_tokens": 2854,
+            "prompt_tokens": 2784,
+            "completion_tokens": 70,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            },
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 224
+          },
+          "model": "deepseek-flash",
+          "outcome": "stop"
+        }
+      ],
+      "totals": {
+        "calls": 3,
+        "prompt_tokens": 8350,
+        "completion_tokens": 148,
+        "total_tokens": 8498,
+        "prompt_cache_hit_tokens": 6272,
+        "prompt_cache_miss_tokens": 2078
+      },
+      "usd_peak": 0.000838632
+    }
+  },
+  "buyer_and_desk_quotes_verified": true
+}

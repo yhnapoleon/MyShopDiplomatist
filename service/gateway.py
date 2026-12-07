@@ -191,8 +191,8 @@ def get_order(cur, conv, case, args):
         raise HTTPException(404, "订单不可用。")
     cur.execute(
         """SELECT l.line,l.purchased_attributes,t.unit_cents,t.currency,c.activity,c.region,
-                  (SELECT v.product FROM store_visit v JOIN conversation owner ON owner.id=v.conversation_id
-                   WHERE v.order_ref=l.order_ref AND l.line='1' AND (owner.merchant,owner.buyer)=(l.merchant,l.buyer)) AS catalog_sku,
+                  COALESCE(l.purchased_attributes->>'sku', (SELECT v.product FROM store_visit v JOIN conversation owner ON owner.id=v.conversation_id
+                   WHERE v.order_ref=l.order_ref AND l.line='1' AND (owner.merchant,owner.buyer)=(l.merchant,l.buyer))) AS catalog_sku,
                   (SELECT sum(cent) FROM unnest(t.unit_cents) cent) AS paid_cents,
                   (SELECT CASE WHEN count(*)=1 THEN min(o.created_at)::text END FROM refund_operation o
                    WHERE (o.merchant,o.buyer,o.order_ref,o.line)=(l.merchant,l.buyer,l.order_ref,l.line)) AS submitted_at

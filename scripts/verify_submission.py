@@ -81,3 +81,25 @@ if __name__ == "__main__":
         assert experiment["expanded_in_turn"] == (case == "mixed")
     print("Per-turn tool routing and order-option lookup verified against both cross-intent buyer goals.")
 
+
+    from business_metrics import calculate, peak_usd
+    review = load("eval/history/store-return-review.json")
+    ordinary = review["ordinary"]
+    assert ordinary["registered"] == 0
+    assert ordinary["ledger"] == [{"status":"canceled","amount_cents":7131,"line":"2"}]
+    assert [sum(x["paid"]) for x in ordinary["quote"]] == [20669,7131]
+    assert sum(x["discount"] for x in ordinary["quote"]) == 3000
+    assert set(review["consultation"]) == {"advice_conflict","changed_use","insufficient"}
+    assert review["buyer_and_desk_quotes_verified"]
+    for label, example in review["consultation"].items():
+        check = example["buyer_checks"][1]
+        assert check["assessment"] == label and example["desk_checks_match"]
+        assert all(any(quote in line for line in check["details"]) for quote in example["pre_purchase"])
+    for label, session in review["usage"].items():
+        totals = calculate(session["attempts"])
+        assert dict(totals) == session["totals"] and peak_usd(totals) == session["usd_peak"]
+        ids = {x["request_id"] for x in session["attempts"]}
+        expected = ([r["id"] for r in ordinary["replies"]] if label == "ordinary"
+                    else [review["consultation"][label]["request"]])
+        assert all(i in ids for i in expected)
+    print("Ordinary basket refund, canceled preview, pre-sale transcripts and per-turn usage verified.")

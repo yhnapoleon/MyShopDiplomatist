@@ -19,6 +19,14 @@ import {WiringReceipt} from './display-plan';
 export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,saving,setSaving}){
   const [product,setProduct]=useState(v.product),[option,setOption]=useState(v.option),[qty,setQty]=useState(v.quantity);
   const [error,setError]=useState('');
+  const [extras,setExtras]=useState([]), [quote,setQuote]=useState(null);
+  const [addSku,pickExtra]=useState(''), [addOption,pickOption]=useState('');
+  function addExtra(){
+    const next=products[addSku];
+    if(!next || !addOption || extras.length>=12)return;
+    setExtras([...extras,{product:addSku,option:addOption,quantity:1}]);
+    setQuote(null);pickExtra('');pickOption('');
+  }
   const routeDialog=useRef(null);
   const [route,setRoute]=useState(null);
   async function routeReview(){try{setRoute(await api('/v1/store/visits/'+v.conversation_id+'/route'));routeDialog.current.showModal()}catch(e){setError(e.message)}}
@@ -27,20 +35,27 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
   const pending=useRef(Promise.resolve());
   function select(nextProduct,nextOption,nextQty){
     nextQty=Math.min(nextQty,Math.max(1,products[nextProduct].stock?.[nextOption]??0));
+    setQuote(null);pickExtra('');pickOption('');setExtras(prev=>prev.filter(x=>x.product!==nextProduct));
     setProduct(nextProduct);setOption(nextOption);setQty(nextQty);setError('');
     pending.current=pending.current.then(()=>api('/v1/store/visits/'+v.conversation_id+'/selection',
       {product:nextProduct,option:nextOption,quantity:nextQty})).catch(e=>setError(e.message));
   }
   async function checkout(){
     setSaving(true);setError('');
-    try{await pending.current;onUpdate(await api('/v1/store/visits/'+v.conversation_id+'/checkout',{product,option,quantity:qty}));}
-    catch(e){setError(e.message);}finally{setSaving(false);}
+    try{
+      await pending.current;
+      const base='/v1/store/visits/'+v.conversation_id, body={product,option,quantity:qty,extras};
+      if(extras.length&&!quote){setQuote(await api(base+'/quote',body));return;}
+      onUpdate(await api(base+'/checkout',{...body,quote_id:quote?.quote_id}));
+    }
+    catch(e){setQuote(null);setError(e.message);}finally{setSaving(false);}
   }
   const ask=text=>send({text});
   return <div className="order-panel"><a className="back-link" href="/"><ChevronLeft size={15}/> 我的店铺</a>
     {item&&<img className="order-product-image" src={item.option_images?.[option]||item.image} alt={item.title}/>}<small>{shopName[v.merchant]}</small><h2>{paid?v.label:item?.title||'原选商品已下架'}</h2>
+    {v.shopping_brief?.basket&&<WiringReceipt quote={v.shopping_brief.basket}/>}
     {v.shopping_brief?.solution&&<WiringReceipt quote={v.shopping_brief.solution}/>}
-    {v.shopping_brief&&!v.shopping_brief.solution&&<details className="purchase-brief"><summary>查看最初选购记录</summary><p>{v.shopping_brief.purpose} · {v.shopping_brief.budget_yuan?v.shopping_brief.budget_yuan+' 元以内':'不限预算'} · {products[v.shopping_brief.product]?.title} {v.shopping_brief.option}</p>{v.shopping_brief.compared?.length>0&&<p>比较过 {v.shopping_brief.compared.map(k=>products[k]?.title).join('、')}</p>}{v.shopping_brief.device_result&&<p>{v.shopping_brief.device_setup?.join(' · ')}。{v.shopping_brief.device_result}</p>}{v.shopping_brief.reference_cm&&<p>参考成衣{v.shopping_brief.reference_dimension} {v.shopping_brief.reference_cm} cm</p>}</details>}
+    {v.shopping_brief?.purpose&&!v.shopping_brief.solution&&<details className="purchase-brief"><summary>查看最初选购记录</summary><p>{v.shopping_brief.purpose} · {v.shopping_brief.budget_yuan?v.shopping_brief.budget_yuan+' 元以内':'不限预算'} · {products[v.shopping_brief.product]?.title} {v.shopping_brief.option}</p>{v.shopping_brief.compared?.length>0&&<p>比较过 {v.shopping_brief.compared.map(k=>products[k]?.title).join('、')}</p>}{v.shopping_brief.device_result&&<p>{v.shopping_brief.device_setup?.join(' · ')}。{v.shopping_brief.device_result}</p>}{v.shopping_brief.reference_cm&&<p>参考成衣{v.shopping_brief.reference_dimension} {v.shopping_brief.reference_cm} cm</p>}</details>}
     {!paid?<><p>向店员咨询后，可以在这里调整购买选择。</p><label>商品<select aria-label="商品" value={product} disabled={saving} onChange={e=>select(e.target.value,products[e.target.value].default_option,qty)}>{!item&&<option value={product} disabled>原选商品已下架</option>}{Object.entries(products).map(([k,p])=><option key={k} value={k}>{p.title}</option>)}</select></label>
     {item?<><fieldset className="order-variants"><legend>{item.measurements?'尺码':'款式'}</legend>
       {item.options.map(o=><button type="button" key={o} aria-pressed={option===o} disabled={saving||!(item.stock?.[o]>0)}
@@ -53,11 +68,20 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     </div></div>
     {suggested && products[suggested.sku]?.options.includes(suggested.size) && (suggested.sku!==product || suggested.size!==option) &&
       <button disabled={saving} onClick={()=>select(suggested.sku,suggested.size,qty)}>采用刚核对的{products[suggested.sku].title} · {suggested.size}</button>}
-    <button className="primary order-pay" disabled={saving||qty>stockLimit} onClick={checkout}><CreditCard size={17}/>{saving?'正在提交…':qty>stockLimit?'库存不足':'确认支付 '+money(qty*item.cents)}</button>
+    {v.merchant==='electronics'&&<fieldset disabled={saving}><legend>同单购买</legend>
+      {extras.map(x=><p key={x.product}>{products[x.product].title} · {x.option} × {x.quantity}
+        <button onClick={()=>{setExtras(extras.filter(i=>i!==x));setQuote(null)}}>移除</button></p>)}
+      <select aria-label="同单商品" disabled={extras.length>=12} value={addSku} onChange={e=>{pickExtra(e.target.value);const p=products[e.target.value];pickOption(p?.options.find(o=>p.stock[o]>0)||'')}}>
+        <option value="">选择另一件商品</option>{Object.entries(products).filter(([k])=>k!==product&&!extras.some(x=>x.product===k)).map(([k,p])=><option key={k} value={k}>{p.title}</option>)}</select>
+      {addSku&&<><select aria-label="同单商品规格" value={addOption} onChange={e=>pickOption(e.target.value)}>{products[addSku].options.map(o=><option key={o} disabled={!products[addSku].stock[o]}>{o}</option>)}</select>
+      <button disabled={!addOption} onClick={addExtra}>加入本单</button></>}
+    </fieldset>}
+    {quote&&<WiringReceipt quote={quote}/>}
+    <button className="primary order-pay" disabled={saving||qty>stockLimit||!!addSku||quote?.available===false} onClick={checkout}><CreditCard size={17}/>{saving?'正在提交…':qty>stockLimit?'库存不足':extras.length&&!quote?'核对同单价格与优惠':'确认支付 '+money(quote?.paid??qty*item.cents)}</button>
     </>:<p>请选择店内其他在售商品，或继续咨询原商品。</p>}
     <button disabled={busy} onClick={()=>ask('我有到货时间要求，这几款哪件能先到？')}>比较到货时间</button>
     {item?.question && <button disabled={busy} onClick={()=>ask(item.question.replaceAll('{option}',option))}>{item.question_label}</button>}</>:<>
-    <div className="order-summary"><strong>{v.fulfillment==='unshipped' && v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0)===(v.purchased_units??v.quantity)?'已撤单':stateName[v.fulfillment]}</strong><small>订单 {v.order_ref}</small><span>{v.purchased_units??v.quantity} 件 · 实付 {money(v.unit_cents*v.quantity)}</span>
+    <div className="order-summary"><strong>{v.fulfillment==='unshipped' && v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0)===(v.purchased_units??v.quantity)?'已撤单':stateName[v.fulfillment]}</strong><small>订单 {v.order_ref}</small><span>{v.purchased_units??v.quantity} 件 · 实付 {money(v.paid_cents??v.unit_cents*v.quantity)}</span>
     <FulfillmentQuantity visit={v}/>
     {v.package && <small>包裹 {v.package} · {v.carrier}</small>}</div>
     {v.package&&<><button onClick={routeReview}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{v.package} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<DecisionCard decision={route}/>}</dialog></>}
@@ -102,7 +126,7 @@ export function OrderOperations({api}){
     <span>{shopName[shop]}</span></div>
     {error && <p role="alert">{error}</p>}<div className="ops-grid"><div className="ops-list"><h2>{task || '订单队列'}</h2>{task&&<a href={linkTo('operations',shop)}>查看全部订单</a>}<button onClick={()=>refresh().catch(e=>setError(e.message))}>刷新订单</button>
     {visible?.map(r=><button aria-pressed={r.order_ref===v?.order_ref} key={r.order_ref} onClick={()=>setSelected(r.order_ref)}><b>{r.order_ref}</b><small>{r.label} · {status(r)}</small></button>)}</div>
-    <div className="ops-detail">{v?<><small>{shopName[shop]} · {v.order_ref}</small><h2>{v.label}</h2>{v.shopping_brief?.solution&&<WiringReceipt quote={v.shopping_brief.solution}/>}<p>{v.purchased_units??v.quantity} 件 · 实付 {money(v.quantity*v.unit_cents)} · {stateName[v.fulfillment]}</p>
+    <div className="ops-detail">{v?<><small>{shopName[shop]} · {v.order_ref}</small><h2>{v.label}</h2>{v.shopping_brief?.solution&&<WiringReceipt quote={v.shopping_brief.solution}/>}<p>{v.purchased_units??v.quantity} 件 · 实付 {money(v.paid_cents??v.quantity*v.unit_cents)} · {stateName[v.fulfillment]}</p>
     <FulfillmentQuantity visit={v}/>
     {v.package&&<p><Truck size={16}/> {v.package} · {v.carrier}</p>}
     {v.fulfillment==='unshipped'&&!v.picking_at&&!v.refunds.length&&<button disabled={busy} onClick={()=>act('fulfillment','pick')}>开始拣货</button>}{v.picking_at&&v.fulfillment==='unshipped'&&<p>仓库正在拣货</p>}

@@ -44,3 +44,5 @@
 python scripts/compare_refund_context.py switch mixed R08 R10 R01 change --candidate adaptive --legacy-catalog --out .local/routing-study
 python scripts/compare_refund_context.py switch mixed --candidate adaptive --out .local/routing-study/catalog
 ```
+
+[普通数码订单与责任核查](history/store-return-review.json)保存同单报价、退线试算、撤回账本、三组受控购前对话和逐请求模型用量。购前原话作为回放输入，售后请求经真实客服模型；核对买家页面与专席工单中的双方原话。安装 Edge 和项目依赖，准备测试数据库与模型配置后运行 `npm.cmd run build`，再运行 `python scripts/check_store_return_review.py --result .local/store-return-review.json`。该命令使用独立数据库和模拟订单。

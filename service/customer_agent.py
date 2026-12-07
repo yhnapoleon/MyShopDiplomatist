@@ -116,7 +116,7 @@ class QuoteDecision(Args):
 
 
 EXTRA = {
-    "inspect_return": (return_inspection.Start,"对当前分项成交的布线订单开始买家可见的退货政策、购前陈述、商品完好与优惠诊断。如仅说要退货，先列出商品。"),
+    "inspect_return": (return_inspection.Start,"对当前数码店订单开始买家可见的退货政策、购前陈述、商品完好与优惠诊断。如仅说要退货，先列出商品。"),
     "plan_display": (display_solution.Equipment,"为两块显示屏配接线方案。可无参数开始；仅补充或修改买家实际确认的条件。返回下一步选择表或可结算清单。"),
     "refine_finder": (shopping_finder.RefineFinder, "在选购向导调整预算、季节、品类或对比清单；普通对话可直接开启购物清单；买已看款的配套品传 anchor 和 relation=complement，找替代品用 alternative。只传改变的字段。family 是购物方向，category 是品类，cut 是版型，字段传 null 可清除。suggest=true 按当前条件推荐；compared 仅用于买家主动比较。"),
     "check_body_fit": (BodyFit, "按此款商品的身高(cm)和体重(kg)联合区间精确选码，返回所有命中尺码及对应成衣尺寸。"),
@@ -1060,9 +1060,9 @@ def process(store, job):
                 if (not visit or not visit["order_ref"]) and (subject or new_fact):
                     required_tool="plan_display"
             if step==0 and not work.get("model_calls") and conv["merchant"]=="electronics" and re.search(r"想退|我要退|退掉|要退货|想投诉|我要投诉|买错了|收到.{0,8}(压弯|压歪|损伤)",job["input"]["text"]):
-                cur.execute("SELECT shopping_brief FROM store_visit WHERE conversation_id=%s AND order_ref IS NOT NULL",(conv["id"],))
+                cur.execute("SELECT v.shopping_brief, EXISTS (SELECT 1 FROM refund_line_terms t WHERE (t.merchant,t.buyer,t.order_ref)=(c.merchant,c.buyer,v.order_ref) AND t.fulfillment='delivered') AS delivered FROM store_visit v JOIN conversation c ON c.id=v.conversation_id WHERE c.id=%s AND v.order_ref IS NOT NULL",(conv["id"],))
                 purchase=cur.fetchone()
-                if purchase and ((purchase['shopping_brief'] or {}).get('solution') or {}).get('offer'):
+                if purchase and (purchase['delivered'] or ((purchase['shopping_brief'] or {}).get('solution') or {}).get('offer')):
                     required_tool="inspect_return"
             if work.get("surface",{}).get("return_inspection"):
                 specs=[]
