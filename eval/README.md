@@ -64,3 +64,5 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 [已签收的补寄回放](history/replacement-delivery.json)覆盖坐席选中原商品、预留库存、仓库重试、新包裹分站扫描、签收和买家重开；其中 `browser` 保留买家在 Edge 看到的待发货、在途、地图、签收文字。构建网页后运行 `python scripts/check_replacement_resolution.py --browser --result .local/replacement-delivery.json`。当前版本对通过坐席入口登记的补寄自动读取工单、原商品与承运扫描；历史文字承诺仍可用人工冻结的目标复核。
 
 [按需工具同题实测](history/replacement-intake-scoped.json)可用 `SERVICE_CUSTOMER_TOOL_SCOPE=adaptive` 配合 `--live-intake` 复现。模型有随机性，已登记工单、查原单和查包裹均成立的运行可与[原完整工具回执](history/replacement-intake-live.json)比较 token 和固定价格下的估算费用。
+
+[买家查询真实超时](history/tool-timeouts.json)记录订单页物流地图和退款卡店规读取在 Edge 的请求序列、实际 HTTP 状态、买家所见提示、恢复后的回执及专席接手的材料。配置 `MODULE2_TEST_ADMIN_DSN` 并构建网页后，在仓库根目录执行 `python scripts/check_tool_timeouts.py --result .local/tool-timeouts.json`。脚本创建独立 PostgreSQL 库，以排他锁阻塞真实站点或条款读取，并核对阻塞会话。模拟模型负责打开退货核查卡；超时、恢复和建单都经过实际业务接口。归档可用 `python scripts/verify_submission.py` 离线复核。

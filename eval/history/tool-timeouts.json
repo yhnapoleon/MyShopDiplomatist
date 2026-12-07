@@ -1,0 +1,159 @@
+{
+  "cid": "68602499-9285-4749-99be-89db90cf9b27",
+  "order": "E-70001",
+  "parcel": "P-70001",
+  "cases": [
+    {
+      "tool": "shipment",
+      "fault": "transient",
+      "requests": [
+        {
+          "path": "/v1/store/visits/68602499-9285-4749-99be-89db90cf9b27/route?package=P-70001",
+          "body": null,
+          "status": 504,
+          "elapsed_ms": 6257,
+          "detail": "包裹站点记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/visits/68602499-9285-4749-99be-89db90cf9b27/route?package=P-70001",
+          "body": null,
+          "status": 200,
+          "elapsed_ms": 6746
+        }
+      ],
+      "path_heading": "P-70001 · 各站时效复核",
+      "last_known": "订单页最近记录：已签收 · 收件人",
+      "retry": "站点记录暂时没有返回，正在重查。",
+      "completed": "P-70001\n\nStarTech HDMI 一分二镜像分配器 · 标准款 × 1\n\n东莞仓\n收件点\n实线为已扫描路段 · 虚线为计划线路\nNatural Earth\n东莞仓 · 仓库揽收\n2026-12-07 12:48 · 已到达\n承运商未提供离站时间\n本站目标 4 小时 · 缺少离站时间，无法判定本站停留\n深圳 · 到达转运中心\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 12 小时\n承运商未提供离站时间\n本站目标 6 小时 · 缺少离站时间，无法判定本站停留\n南山站 · 到站派送\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 8 小时\n承运商未提供离站时间\n本站目标 2 小时 · 缺少离站时间，无法判定本站停留\n收件点 · 签收\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 4 小时"
+    },
+    {
+      "tool": "shipment",
+      "fault": "persistent",
+      "requests": [
+        {
+          "path": "/v1/store/visits/68602499-9285-4749-99be-89db90cf9b27/route?package=P-70001",
+          "body": null,
+          "status": 504,
+          "elapsed_ms": 3483,
+          "detail": "包裹站点记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/visits/68602499-9285-4749-99be-89db90cf9b27/route?package=P-70001",
+          "body": null,
+          "status": 504,
+          "elapsed_ms": 6945,
+          "detail": "包裹站点记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/visits/68602499-9285-4749-99be-89db90cf9b27/route?package=P-70001",
+          "body": null,
+          "status": 200,
+          "elapsed_ms": 7771
+        }
+      ],
+      "path_heading": "P-70001 · 各站时效复核",
+      "last_known": "订单页最近记录：已签收 · 收件人",
+      "retry": "站点记录暂时没有返回，正在重查。",
+      "paused": "暂时查不到新的站点记录，可稍后继续查询这个包裹。",
+      "completed": "P-70001\n\nStarTech HDMI 一分二镜像分配器 · 标准款 × 1\n\n东莞仓\n收件点\n实线为已扫描路段 · 虚线为计划线路\nNatural Earth\n东莞仓 · 仓库揽收\n2026-12-07 12:48 · 已到达\n承运商未提供离站时间\n本站目标 4 小时 · 缺少离站时间，无法判定本站停留\n深圳 · 到达转运中心\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 12 小时\n承运商未提供离站时间\n本站目标 6 小时 · 缺少离站时间，无法判定本站停留\n南山站 · 到站派送\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 8 小时\n承运商未提供离站时间\n本站目标 2 小时 · 缺少离站时间，无法判定本站停留\n收件点 · 签收\n2026-12-07 12:48 · 时效正常 · 已到达\n相邻扫描间隔 0 小时 / 约定 4 小时"
+    },
+    {
+      "tool": "policy",
+      "fault": "transient",
+      "requests": [
+        {
+          "path": "/v1/store/inspections/68602499-9285-4749-99be-89db90cf9b27/110828d1-93e9-474b-a676-d1884574b443/checks/policy",
+          "body": "{\"line\":\"1\",\"intent\":\"unspecified\",\"condition\":\"damage\",\"note\":\"\"}",
+          "status": 504,
+          "elapsed_ms": 3891,
+          "detail": "退货核查记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/inspections/68602499-9285-4749-99be-89db90cf9b27/110828d1-93e9-474b-a676-d1884574b443/checks/policy",
+          "body": "{\"line\":\"1\",\"intent\":\"unspecified\",\"condition\":\"damage\",\"note\":\"\"}",
+          "status": 200,
+          "elapsed_ms": 4419
+        }
+      ],
+      "line": "1",
+      "retry": "签收与退货条款暂时没有返回，正在重查。 ",
+      "completed": "核验签收、时限与商品状态 \n已核对 · 12:49:05\n\n买家报告损伤或缺件，需核对实物与交付材料\n\n查看核查依据\n\n签收 2026-12-07 12:48:38 · 距签收 0 天（次日起计七日）\n\n店铺条款：退货政策 · 55340760-9589-4cfa-806c-adf76496c18d：# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。\n\n买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。\n\n市场监管总局 · 七日无理由退货办法",
+      "step_requests": [
+        "purchase",
+        "consultation",
+        "policy",
+        "policy",
+        "settlement"
+      ]
+    },
+    {
+      "tool": "policy",
+      "fault": "persistent",
+      "requests": [
+        {
+          "path": "/v1/store/inspections/68602499-9285-4749-99be-89db90cf9b27/110828d1-93e9-474b-a676-d1884574b443/checks/policy",
+          "body": "{\"line\":\"1\",\"intent\":\"unspecified\",\"condition\":\"complete\",\"note\":\"\"}",
+          "status": 504,
+          "elapsed_ms": 3589,
+          "detail": "退货核查记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/inspections/68602499-9285-4749-99be-89db90cf9b27/110828d1-93e9-474b-a676-d1884574b443/checks/policy",
+          "body": "{\"line\":\"1\",\"intent\":\"unspecified\",\"condition\":\"complete\",\"note\":\"\"}",
+          "status": 504,
+          "elapsed_ms": 6818,
+          "detail": "退货核查记录查询超时，可继续核查。"
+        },
+        {
+          "path": "/v1/store/inspections/68602499-9285-4749-99be-89db90cf9b27/110828d1-93e9-474b-a676-d1884574b443/checks/policy",
+          "body": "{\"line\":\"1\",\"intent\":\"unspecified\",\"condition\":\"complete\",\"note\":\"\"}",
+          "status": 200,
+          "elapsed_ms": 7408
+        }
+      ],
+      "line": "1",
+      "retry": "签收与退货条款暂时没有返回，正在重查。 ",
+      "paused": "签收与退货条款暂时没有取得回执，稍后可从这里继续核查。 继续核查请店员接着核对条款",
+      "retained": [
+        "定位订单商品",
+        "回看当时怎么选的"
+      ],
+      "completed": "核验签收、时限与商品状态 \n已核对 · 12:49:14\n\n可申请七日无理由，寄回后验收\n\n查看核查依据\n\n签收 2026-12-07 12:48:38 · 距签收 0 天（次日起计七日）\n\n店铺条款：退货政策 · 55340760-9589-4cfa-806c-adf76496c18d：# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。\n\n买家原因的无理由退货按店规承担寄回运费。运输损伤、错误推荐等责任争议另核。\n\n市场监管总局 · 七日无理由退货办法",
+      "step_requests": [
+        "purchase",
+        "consultation",
+        "policy",
+        "policy",
+        "policy",
+        "settlement"
+      ]
+    }
+  ],
+  "handoff": {
+    "ref": "TK-1",
+    "replayed_ref": "TK-1",
+    "order": "E-70001",
+    "line": "1",
+    "verified_steps": [
+      "purchase",
+      "consultation"
+    ],
+    "pending": "请核对签收时间与适用退货条款，再核算可退金额。"
+  },
+  "blocked_relations": [
+    "parcel_journey",
+    "parcel_journey",
+    "knowledge_original",
+    "knowledge_original",
+    "knowledge_original"
+  ],
+  "additional_model_calls_per_fault": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "refund_operations": 0,
+  "refund_previews": 0
+}

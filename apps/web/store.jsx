@@ -1,4 +1,5 @@
 import {DecisionCard} from './advisor';
+import {canRetryRead,readWithRetry} from './buyer-read';
 import React,{useEffect,useRef,useState} from 'react';
 import {ChevronLeft,CreditCard,Minus,Package,Plus,Truck} from 'lucide-react';
 import {currency as money, fulfillment as stateName, shopNames as shopName, refundStatus as refundLabel, OrderEvents, merchantTask, linkTo, visitStatus as status} from './portal';
@@ -57,8 +58,26 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     setQuote(null);pickExtra('');pickOption('');
   }
   const routeDialog=useRef(null);
+  const routeRequest=useRef(null);
   const [route,setRoute]=useState(null);
-  async function routeReview(parcel){try{const decision=await api('/v1/store/visits/'+v.conversation_id+'/route?package='+encodeURIComponent(parcel));setRoute({parcel,decision});routeDialog.current.showModal()}catch(e){setError(e.message)}}
+  useEffect(()=>()=>routeRequest.current?.abort(),[v.conversation_id]);
+  async function routeReview(parcel){
+    routeRequest.current?.abort();
+    const request=new AbortController();
+    routeRequest.current=request;
+    const status=parcel===v.package?v.carrier:v.replacements?.find(r=>r.package===parcel)?.status;
+    const update=fields=>{if(!request.signal.aborted)setRoute({parcel,status,...fields});};
+    update({notice:'正在查询包裹各站扫描…'});
+    if(!routeDialog.current.open)routeDialog.current.showModal();
+    try {
+      const url='/v1/store/visits/'+v.conversation_id+'/route?package='+encodeURIComponent(parcel);
+      const decision=await readWithRetry(signal=>api(url,undefined,{},signal),request.signal,
+        ()=>update({notice:'站点记录暂时没有返回，正在重查。'}));
+      update({decision});
+    } catch(e) {
+      update({notice:canRetryRead(e)?'暂时查不到新的站点记录，可稍后继续查询这个包裹。':e.message,retry:canRetryRead(e)});
+    }
+  }
   const item=products?.[product], paid=!!v.order_ref;
   const stockLimit=Math.min(5,item?.stock?.[option]??0);
   const pending=useRef(Promise.resolve());
@@ -118,7 +137,13 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     <FulfillmentQuantity visit={v}/>
     {v.package && <small>包裹 {v.package} · {v.carrier}</small>}</div>
     {feedback('payment',v.order_ref,'这份付款明细')}
-    {v.package&&<><button onClick={()=>routeReview(v.package)}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{route?.parcel} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<><DecisionCard decision={route.decision}/>{feedback('shipment',route.parcel,'这份物流判断')}</>}</dialog></>}
+    {v.package&&<><button onClick={()=>routeReview(v.package)}>查看各站停留与时效</button>
+      <dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效" onClose={()=>{if(!routeDialog.current?.open)routeRequest.current?.abort();}}>
+        <header><b>{route?.parcel} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>
+        {route?.decision?<><DecisionCard decision={route.decision}/>{feedback('shipment',route.parcel,'这份物流判断')}</>:
+          <>{route?.status&&<p>订单页最近记录：{route.status}</p>}<p role="status">{route?.notice}</p>
+          {route?.retry&&<button onClick={()=>routeReview(route.parcel)}>继续查询这个包裹</button>}</>}
+      </dialog></>}
     {v.replacements?.map(r=><div className="order-receipt" key={r.ref}><b>售后补寄 · {r.status}</b><small>{r.label} × 1 · 工单 {r.ref}</small>{r.package&&<button onClick={()=>routeReview(r.package)}>追踪补寄包裹 {r.package}</button>}</div>)}
     <button disabled={busy} onClick={()=>ask('查订单 '+v.order_ref+' 的物流')}>查这笔订单的物流</button>
     <button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 我想退货，应该怎么办？')}>核对退换条件</button>

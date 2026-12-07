@@ -8,6 +8,7 @@ from . import aftercare, refunds, tickets, return_consultation
 from .advisor_catalog import PRODUCTS, catalog_product_id
 from .turns import owned, publish
 from .case_store import ServiceCase, load_case
+from .buyer_reads import buyer_read
 
 LAW = "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_26ca8fe29e184edd899fa0a7a060d935.html"
 STEPS = ["purchase", "consultation", "policy", "settlement"]
@@ -25,7 +26,7 @@ class Facts(BaseModel):
 
 
 class Act(Facts):
-    action: Literal["preview", "handoff"]
+    action: Literal["preview", "handoff", "handoff_policy"]
 
 
 def entry(cur, cid):
@@ -211,7 +212,7 @@ def register(app, identity):
     def check(cid: UUID, case_id: UUID, step: str, f: Facts, actor=Depends(identity)):
         if step not in STEPS:
             raise HTTPException(404, "无此核查项")
-        with app.state.store.write() as cur:
+        with app.state.store.write() as cur, buyer_read(cur,"退货核查记录"):
             conv, case, v, x = scope(cur, cid, case_id, actor, f)
             return evaluate(cur, conv, case, v, x, f, step)
 
@@ -221,26 +222,24 @@ def register(app, identity):
 
         with app.state.store.write() as cur:
             conv, case, v, x = scope(cur, cid, case_id, actor, f, True)
-            key = f"{f.action}/{f.line}"
+            pending_policy = f.action == "handoff_policy"
+            key = f"{'handoff' if pending_policy else f.action}/{f.line}"
             if case.state.get("inspection_actions", {}).get(key):
                 return case.state["inspection_actions"][key]
             if case.owner != "bot" or case.phase == "resolved":
                 raise HTTPException(409, "事项状态已更新，请打开最近记录")
-            checks = {s: evaluate(cur, conv, case, v, x, f, s) for s in STEPS}
+            steps = ("purchase","consultation") if pending_policy else STEPS
+            checks = {s: evaluate(cur, conv, case, v, x, f, s) for s in steps}
+            pending = "请核对签收时间与适用退货条款，再核算可退金额。"
+            request_text = {"handoff_policy":"请店员继续核对退货条款。","handoff":"请复核这件商品的争议。",
+                            "preview":"请给我看这件商品的退货申请。"}[f.action]
             seq = publish(
                 cur,
                 cid,
                 dict(
                     role="buyer",
                     case_id=str(case.id),
-                    text=(
-                        "请复核这件商品的争议。 "
-                        if f.action == "handoff"
-                        else "请给我看这件商品的退货申请。 "
-                    )
-                    + x["label"]
-                    + " · "
-                    + f.note,
+                    text=f"{request_text} {x['label']} · {f.note}",
                 ),
                 infer_preferences=False,
             )
@@ -281,7 +280,7 @@ def register(app, identity):
                     (case.id, x["line"]),
                 )
                 photos = cur.fetchall()
-                reason = f.note.strip() or "请核对商品状况及责任归属"
+                reason = f.note.strip() or ("请人工接续退货条款核查" if pending_policy else "请核对商品状况及责任归属")
                 ticket = ServiceCase(
                     str(cid), "complaint", reason, case.release, {}, seq, 0
                 )
@@ -300,6 +299,7 @@ def register(app, identity):
                     extra=dict(
                         buyer_statement=reason,
                         return_checks=list(checks.values()),
+                        **({"handoff":{"pending":pending},"reported_condition":f.condition} if pending_policy else {}),
                         attachments=photos,
                     ),
                 )
@@ -317,7 +317,8 @@ def register(app, identity):
                         case_id=str(ticket.id),
                         version=ticket.revision,
                         ticket_ref=ref,
-                        text=f"已交争议专席，工单 {ref}。购前原话、签收回执、退货试算和 {len(photos)} 份附件已随单交接，损伤原因和运费由专席复核。",
+                        text=(f"工单 {ref} 已登记。商品和购前记录已随单交接，签收时间、适用条款和可退金额待专席核实。"
+                              if pending_policy else f"已交争议专席，工单 {ref}。购前原话、签收回执、退货试算和 {len(photos)} 份附件已随单交接，损伤原因和运费由专席复核。"),
                     ),
                 )
                 card = None

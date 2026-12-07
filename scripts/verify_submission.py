@@ -219,3 +219,6 @@ if __name__ == "__main__":
     assert round(100*(1-scoped["total_tokens"]/baseline["total_tokens"]),2) == 11.45
     assert round(100*(peak_usd(scoped)/peak_usd(baseline)-1),2) == 18.17
     print("Complaint replacement, buyer tracking and comparable intake token receipts verified.")
+    from check_tool_timeouts import verify as verify_timeouts
+    verify_timeouts(load("eval/history/tool-timeouts.json"))
+    print("Buyer order tracking and refund policy reads recovered from database timeouts; partial handoff verified.")

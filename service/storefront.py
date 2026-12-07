@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from .db import transaction
+from .buyer_reads import buyer_read
 from .knowledge_api import Operator
 from .refund_worker import provider_event
 from .turns import owned
@@ -309,7 +310,7 @@ def register(app, identity):
     @app.get("/v1/store/visits/{cid}/route")
     def route_review(cid:UUID,actor=Depends(identity),package:str | None=None):
         from .parcel_advisor import diagnose
-        with transaction() as cur:
+        with transaction() as cur, buyer_read(cur,"包裹站点记录"):
             conv=owned(cur,cid,actor)
             visit=read(cur,cid)
             if not visit or not visit['order_ref']:raise HTTPException(404,"尚无订单")

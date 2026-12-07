@@ -45,9 +45,11 @@ def controlled():
         class Stream(io.BytesIO):
             def __iter__(self):
                 rid = str(uuid4())
-                if probe and not any(m["role"]=="tool" for m in payload["messages"]):
+                required = (payload.get("tool_choice") or {})
+                inspection = isinstance(required,dict) and required.get("function",{}).get("name")=="inspect_return"
+                if inspection or (probe and not any(m["role"]=="tool" for m in payload["messages"])):
                     args = dict(order_ref="E-1001",line="9" if probe=="查另一行包裹" else "1")
-                    call = dict(index=0,id=rid,function=dict(name="get_shipment",arguments=json.dumps(args)))
+                    call = dict(index=0,id=rid,function=dict(name="inspect_return" if inspection else "get_shipment",arguments="{}" if inspection else json.dumps(args)))
                     yield frame(rid,{"tool_calls":[call]},"tool_calls")
                     yield frame(rid,usage=dict(prompt_tokens=10,completion_tokens=5,total_tokens=15,
                                               prompt_cache_hit_tokens=0,prompt_cache_miss_tokens=10))
