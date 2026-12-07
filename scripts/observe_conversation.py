@@ -27,7 +27,7 @@ def reply_stage(payload, case_kind):
     return "other"
 
 
-def observe(db, cid):
+def observe(db, cid, replacement_goals=None):
     from resolution_metrics import observe_cases
     turns = db.execute(
         """SELECT id,input_seq,status,attempts FROM turn WHERE conversation_id=%s
@@ -139,7 +139,7 @@ def observe(db, cid):
     quotes.sort(key=lambda q: (q["seq"], q["recorded_at"] is not None, q["recorded_at"]))
     return dict(
         conversation=str(cid),
-        case_resolution=observe_cases(db,cid),
+        case_resolution=observe_cases(db, cid, replacement_goals),
         events=timeline,
         order_cards=cards,
         quotes=quotes,
@@ -315,7 +315,16 @@ if __name__ == "__main__":
         default=24,
         help="Count payments within this many hours of the first quote",
     )
+    p.add_argument("--replacement-goals", help="JSON list of single-item replacement goals and original parcels")
     args = p.parse_args()
+    replacement_goals = {}
+    if args.replacement_goals:
+        with open(args.replacement_goals, encoding="utf8") as file:
+            for goal in json.load(file):
+                key = str(UUID(goal["case_id"]))
+                if key in replacement_goals:
+                    p.error("Duplicate replacement case: " + key)
+                replacement_goals[key] = goal
     if args.window_hours is not None and not 1 <= args.window_hours <= 8760:
         p.error("--window-hours must be between 1 and 8760")
     with psycopg.connect(
@@ -323,7 +332,10 @@ if __name__ == "__main__":
     ) as db:
         db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         as_of = db.execute("SELECT transaction_timestamp() AS at").fetchone()["at"]
-        rows = [observe(db, cid) for cid in dict.fromkeys(args.conversation)]
+        rows = [observe(db, cid, replacement_goals) for cid in dict.fromkeys(args.conversation)]
+        observed = {c["id"] for r in rows for c in r["case_resolution"]}
+        if replacement_goals.keys() - observed:
+            p.error("Replacement case outside the requested conversations")
         summary = cohort(rows)
         from resolution_metrics import case_cohort
         summary["case_resolution"] = dict(as_of=as_of, **case_cohort(rows))

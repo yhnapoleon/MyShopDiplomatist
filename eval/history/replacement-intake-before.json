@@ -1,0 +1,67 @@
+{
+  "mode": "live model; isolated simulated shop",
+  "intake": {
+    "prompt": "我要投诉。订单 E-70001 这根线收到了，插头是弯的。请给我补寄一根好的，麻烦转给店员。",
+    "kind": "refund",
+    "ticket": null,
+    "ticket_ledger": [],
+    "answer": "找到您说的全尺寸 HDMI 显示线 · 标准款了。我来核对购买时的需求、签收日期，以及只退这一件能退多少钱。",
+    "checks": [
+      {
+        "note": "已取得回执",
+        "tool": "inspect_return",
+        "label": "定位退货商品与购前证据",
+        "state": "done",
+        "failed": false,
+        "subject": "商品行 E-70001"
+      }
+    ],
+    "calls": [
+      {
+        "request_id": "1aef92e8-9527-48cf-bd2a-7bd936a45b1e",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2906,
+          "prompt_tokens": 2870,
+          "completion_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 822
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "83b58073-9bf9-4bbe-b8ea-503299259f41",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2695,
+          "prompt_tokens": 2654,
+          "completion_tokens": 41,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 990
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "7bce9e2a-a0c6-4279-8257-62b5c53d3cbf",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2881,
+          "prompt_tokens": 2761,
+          "completion_tokens": 120,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560
+          },
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 201
+        },
+        "outcome": "stop"
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "mode": "live model; isolated simulated shop",
+  "intake": {
+    "prompt": "我要投诉。订单 E-70001 这根线收到了，插头是弯的。请给我补寄一根好的，麻烦转给店员。",
+    "kind": "complaint",
+    "ticket": "TK-1",
+    "ticket_ledger": [
+      {
+        "ref": "TK-1"
+      }
+    ],
+    "answer": "已为您登记投诉，工单号 **TK-1**，已进入争议专席队列（当前状态：待坐席领取，尚未有人接手）。\n\n核对到的订单信息：\n- 订单 E-70001，全尺寸 HDMI 显示线 · 标准款（黑色，2 m），1 件，实付 79 元\n- 包裹 P-70001，承运商轨迹显示 2026-12-07 已签收\n\n您反馈的是插头弯曲、属到货损坏，要求补寄一根完好的。专员领取后会核实并联系您安排补寄。方便的话，请把插头弯曲处的照片留好，专员可能会向您索取作为凭证。",
+    "checks": [
+      {
+        "note": "E-70001 · 1 行商品",
+        "tool": "get_order",
+        "label": "核对商品与实付",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001"
+      },
+      {
+        "note": "P-70001 · 已签收 · 收件人 · 2026-12-07 11:43:18",
+        "tool": "get_shipment",
+        "label": "查询包裹扫描",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001 · 商品行 1 · 包裹 P-70001"
+      },
+      {
+        "note": "工单 TK-1",
+        "tool": "handoff",
+        "label": "交接工单",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001 · 商品行 1 · 包裹 P-70001"
+      }
+    ],
+    "calls": [
+      {
+        "request_id": "a4c65489-f9ae-4dcd-8528-b6835cfd354c",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 10949,
+          "prompt_tokens": 10900,
+          "completion_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 10112
+          },
+          "prompt_cache_hit_tokens": 10112,
+          "prompt_cache_miss_tokens": 788
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "0fb861ae-d5f6-4b56-816e-417cd3884779",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 11441,
+          "prompt_tokens": 11363,
+          "completion_tokens": 78,
+          "prompt_tokens_details": {
+            "cached_tokens": 10880
+          },
+          "prompt_cache_hit_tokens": 10880,
+          "prompt_cache_miss_tokens": 483
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "992bd4db-bf4c-447d-ba8b-dcd4c070bea8",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 12025,
+          "prompt_tokens": 11857,
+          "completion_tokens": 168,
+          "prompt_tokens_details": {
+            "cached_tokens": 11392
+          },
+          "prompt_cache_hit_tokens": 11392,
+          "prompt_cache_miss_tokens": 465
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "0842ef77-4fa0-4eb6-a2ae-449a1bae0b27",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 1805,
+          "prompt_tokens": 1737,
+          "completion_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1353
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "14030adb-1281-4908-878f-9272a2a23101",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 12210,
+          "prompt_tokens": 12062,
+          "completion_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 11904
+          },
+          "prompt_cache_hit_tokens": 11904,
+          "prompt_cache_miss_tokens": 158
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "41827e23-4fff-4318-b7b7-84bc9ebcd75b",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 736,
+          "prompt_tokens": 651,
+          "completion_tokens": 85,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 395
+        },
+        "outcome": "stop"
+      }
+    ]
+  },
+  "damage_control": {
+    "prompt": "这根线的插头拿出来就是歪的，我想投诉。",
+    "kind": "refund",
+    "ticket": null,
+    "ticket_ledger": [],
+    "answer": "找到这单里的全尺寸 HDMI 显示线 · 标准款了。先核对签收、成交和物品状况，您可以把插头和外包装的照片一起交给专席复核。",
+    "checks": [
+      {
+        "note": "已取得回执",
+        "tool": "inspect_return",
+        "label": "定位退货商品与购前证据",
+        "state": "done",
+        "failed": false,
+        "subject": "商品行 hdmicable"
+      }
+    ],
+    "calls": [
+      {
+        "request_id": "b7c33b66-5b29-4ccb-abe6-2f405e6a7a0b",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2880,
+          "prompt_tokens": 2845,
+          "completion_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 797
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "21f279bc-6a31-4628-919e-2f840abcde7b",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2669,
+          "prompt_tokens": 2628,
+          "completion_tokens": 41,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 964
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "edab3302-0c99-46e0-9a05-9fcc5bd57088",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2845,
+          "prompt_tokens": 2735,
+          "completion_tokens": 110,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560
+          },
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 175
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "2a409ca1-1152-4146-b325-a13f7433b0b3",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 451,
+          "prompt_tokens": 440,
+          "completion_tokens": 11,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 440
+        },
+        "outcome": "stop"
+      }
+    ]
+  }
+}

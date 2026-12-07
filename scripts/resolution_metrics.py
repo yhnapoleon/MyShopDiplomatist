@@ -1,7 +1,54 @@
 """Resolution evidence per case at one database snapshot and a frozen-goal panel audit."""
 
 from collections import Counter
+from datetime import datetime, timedelta, timezone
+import re
 from business_metrics import GROUPS, ROOT, pct, read
+
+
+def replacement_outcome(ticket, shipment, goal, tracking):
+    """Use the buyer's ticket and carrier lookup for the frozen original order line."""
+    if str(ticket["case_id"]) != goal["case_id"] or ticket["ref"] != goal["ticket_ref"]:
+        raise ValueError("Receipt belongs to another case")
+    if (shipment["order_ref"], shipment["line"]) != (goal["order"], goal["line"]):
+        raise ValueError("Shipment belongs to another order line")
+    original = goal["original_packages"]
+    if (
+        shipment["quantity"] != 1
+        or len(original) != 1
+        or not any(
+            p["package"] == original[0] and p["delivery_scan"]
+            for p in shipment["packages"]
+        )
+    ):
+        raise ValueError(
+            "Replacement audit requires a signed original parcel for one purchased unit"
+        )
+    if ticket["status"] != "已办结":
+        return "case_open"
+    if not tracking:
+        return "no_replacement_tracking"
+    if not re.search(
+        r"(?<![A-Za-z0-9_-])" + re.escape(tracking) + r"(?![A-Za-z0-9_-])",
+        ticket["result"] or "",
+    ):
+        return "unconfirmed_tracking_reference"
+    if tracking in goal["original_packages"]:
+        return "original_package"
+    parcel = next((p for p in shipment["packages"] if p["package"] == tracking), None)
+    if not parcel:
+        return "not_on_order_line"
+    # This probe covers a single-unit order already fully delivered before the complaint.
+    # A new number must be visible on the same line, with a carrier scan after the complaint.
+    scan = parcel["delivery_scan"]
+    if not scan or not scan.get("source") or not scan["status"].startswith("已签收"):
+        return "awaiting_delivery_scan"
+    scan_at = datetime.fromisoformat(scan["scanned_at"])
+    if scan_at.tzinfo is None:
+        scan_at = scan_at.replace(tzinfo=timezone(timedelta(hours=8)))
+    if scan_at <= datetime.fromisoformat(str(ticket["created_at"])):
+        return "scan_predates_complaint"
+    return "carrier_delivery_verified"
 
 
 def case_outcome(case):
@@ -24,6 +71,14 @@ def case_outcome(case):
     if any(not op["payment_receipt"] for op in refunds):
         return "unobserved", "missing_payment_receipt"
     if ticket:
+        replacement = case.get("replacement_check")
+        if replacement:
+            basis = replacement["basis"]
+            if basis == "carrier_delivery_verified":
+                return "assisted", basis
+            return (
+                "pending" if basis == "awaiting_delivery_scan" else "unobserved"
+            ), basis
         return "assisted", "public_ticket_result"
     if refunds:
         if all(op["automatic"] for op in refunds):
@@ -34,7 +89,7 @@ def case_outcome(case):
     return "unobserved", "no_outcome_receipt"
 
 
-def observe_cases(db, cid):
+def observe_cases(db, cid, replacement_goals=None):
     cases = db.execute(
         """
         SELECT v.id::text AS id,v.kind,v.phase,v.owner,t.ref,t.result,t.created_at,t.claimed_at,
@@ -84,6 +139,89 @@ def observe_cases(db, cid):
             else None
         )
         row["refunds"] = by_case[row["id"]]
+        goal = (replacement_goals or {}).get(row["id"])
+        if goal:
+            # Reuse the buyer portal's tenant, order-line and scan selection rules.
+            import sys
+
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            from service import gateway, tickets
+
+            actor = db.execute(
+                "SELECT merchant,buyer FROM conversation WHERE id=%s", (cid,)
+            ).fetchone()
+            with db.cursor() as cur:
+                ticket = tickets.lookup(cur, actor, goal["ticket_ref"])
+                cur.execute(
+                    """SELECT evidence->'complaint_target' AS target,
+                                      evidence->'statement'->>'text' AS statement FROM service_ticket
+                               WHERE case_id=%s""",
+                    (row["id"],),
+                )
+                attached = cur.fetchone() or {}
+                target = attached.get("target") or {}
+                order = target.get("order_ref")
+                if not order:
+                    # Some support queues bind the complaint via the frozen buyer statement.
+                    statement = attached.get("statement") or ""
+                    refs = re.findall(
+                        r"(?<![\w-])[A-Z]+-\d+(?![A-Za-z0-9_-])", statement, re.ASCII
+                    )
+                    if statement == goal.get("buyer_request") and refs == [
+                        goal["order"]
+                    ]:
+                        order = goal["order"]
+                if order != goal["order"]:
+                    raise ValueError("Ticket does not identify the declared order")
+                line = target.get("line")
+                if not line and target.get("package") in goal["original_packages"]:
+                    cur.execute(
+                        """SELECT line FROM shipment_component WHERE merchant=%s AND buyer=%s
+                                   AND order_ref=%s AND package=%s""",
+                        (
+                            actor["merchant"],
+                            actor["buyer"],
+                            goal["order"],
+                            target["package"],
+                        ),
+                    )
+                    lines = cur.fetchall()
+                    line = lines[0]["line"] if len(lines) == 1 else None
+                elif not line and not target.get("package"):
+                    cur.execute(
+                        """SELECT line FROM order_line WHERE merchant=%s AND buyer=%s
+                                   AND order_ref=%s""",
+                        (actor["merchant"], actor["buyer"], order),
+                    )
+                    lines = cur.fetchall()
+                    line = lines[0]["line"] if len(lines) == 1 else None
+                if line != goal["line"] or (
+                    target.get("package")
+                    and target["package"] not in goal["original_packages"]
+                ):
+                    raise ValueError(
+                        "Ticket does not identify the declared original item"
+                    )
+                shipment = gateway.get_shipment(
+                    cur,
+                    actor,
+                    None,
+                    gateway.Shipment(order_ref=goal["order"], line=goal["line"]),
+                )
+            tracking = goal.get("reported_tracking")
+            basis = replacement_outcome(ticket, shipment, goal, tracking)
+            row["replacement_check"] = dict(
+                basis=basis,
+                order=goal["order"],
+                line=goal["line"],
+                reported_tracking=tracking,
+                original_packages=goal["original_packages"],
+                observations=[
+                    dict(package=p["package"], delivery_scan=p["delivery_scan"])
+                    for p in shipment["packages"]
+                ],
+            )
         row["outcome"], row["basis"] = case_outcome(row)
     return cases
 

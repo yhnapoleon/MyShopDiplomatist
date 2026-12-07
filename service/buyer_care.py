@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from . import merchant_releases, tickets
 from .advisor_catalog import check
 from .case_store import ServiceCase, load_case
+from .case_routing import REPLACEMENT_MENTION
 from .parcel_advisor import followup
 
 COMPLAINT = re.compile(
@@ -92,7 +93,7 @@ def dispatch(store, cur, conv, actor, key, command, rows):
         raise HTTPException(404, "事项不可用")
     if previous and previous["owner"] != "bot" and (command.get("case_id") or prior):
         return
-    if not prior and re.search("态度|辱骂|质量|欺骗|骚扰|虚假宣传", text):
+    if not prior and (re.search("态度|辱骂|质量|欺骗|骚扰|虚假宣传", text) or REPLACEMENT_MENTION.search(text)):
         return
     if not prior and (
         not COMPLAINT.search(text) or HUMAN.search(text) or tickets.DISPUTE.search(text)

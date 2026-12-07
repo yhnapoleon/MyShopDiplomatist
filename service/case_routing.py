@@ -58,6 +58,9 @@ def implicit_style(sizes, text):
     return None
 
 
+REPLACEMENT_MENTION = re.compile(r"补寄|补发|重寄|重新寄|换货|换(?:一|个|根|件|条).{0,4}(?:好|新)")
+
+
 def is_handoff_request(text):
     return bool(re.fullmatch(r"(?:请|帮我|麻烦|我要|我想|给我|能不能|可以|把这(?:个|件)?事项)*"
                              r"(?:转(?:接)?人工|找人工)(?:客服|坐席)?[啊吧吗。！!？?]*", text.strip()))

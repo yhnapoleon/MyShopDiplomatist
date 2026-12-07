@@ -196,3 +196,12 @@ if __name__ == "__main__":
     assert resolution["panel"] == panel()
     verify_resolution(resolution["lifecycle"])
     print("Resolution audited per frozen goal and checked against buyer, desk and payment receipts.")
+
+    from check_replacement_resolution import verify as verify_replacement, verify_live
+    verify_replacement(load("eval/history/replacement-resolution.json"))
+    live = load("eval/history/replacement-intake-live.json")
+    verify_live(live)
+    before = load("eval/history/replacement-intake-before.json")["intake"]
+    assert before["prompt"] == live["intake"]["prompt"] and before["ticket_ledger"] == []
+    assert before["kind"] == "refund" and calculate(before["calls"])["total_tokens"] == 8482
+    print("Replacement promises, original parcel, unrelated and unregistered numbers checked against carrier receipts.")

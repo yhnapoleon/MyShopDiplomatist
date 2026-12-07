@@ -27,6 +27,7 @@ from . import (
     tickets,
 )
 from . import buyer_progress
+from .case_routing import REPLACEMENT_MENTION
 from .buyer_progress import public_steps
 from .advisor_catalog import PRODUCTS, body_fit_receipt, catalog_product_id, preference
 from .case_store import ServiceCase, instances, load_case
@@ -1060,7 +1061,10 @@ def process(store, job):
                 new_fact=prior and re.search(r"米|HDMI|插座|一样的|同一个画面|不同的|1080|4K|视频口",request,re.I) and not re.search(r"[?？]|吗|么|能不能",request)
                 if (not visit or not visit["order_ref"]) and (subject or new_fact):
                     required_tool="plan_display"
-            if step==0 and not work.get("model_calls") and conv["merchant"]=="electronics" and re.search(r"想退|我要退|退掉|要退货|想投诉|我要投诉|买错了|收到.{0,8}(压弯|压歪|损伤)",job["input"]["text"]):
+            request = job["input"]["text"]
+            if (step == 0 and not work.get("model_calls") and conv["merchant"] == "electronics"
+                and not REPLACEMENT_MENTION.search(request)
+                and re.search(r"想退|我要退|退掉|要退货|想投诉|我要投诉|买错了|收到.{0,8}(压弯|压歪|损伤)", request)):
                 cur.execute("SELECT v.shopping_brief, EXISTS (SELECT 1 FROM refund_line_terms t WHERE (t.merchant,t.buyer,t.order_ref)=(c.merchant,c.buyer,v.order_ref) AND t.fulfillment='delivered') AS delivered FROM store_visit v JOIN conversation c ON c.id=v.conversation_id WHERE c.id=%s AND v.order_ref IS NOT NULL",(conv["id"],))
                 purchase=cur.fetchone()
                 if purchase and (purchase['delivered'] or ((purchase['shopping_brief'] or {}).get('solution') or {}).get('offer')):

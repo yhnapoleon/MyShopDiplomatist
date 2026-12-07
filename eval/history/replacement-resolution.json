@@ -1,0 +1,892 @@
+{
+  "mode": "controlled isolated shop; buyer, desk, warehouse and carrier APIs",
+  "product": "全尺寸 HDMI 显示线",
+  "goal": {
+    "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+    "ticket_ref": "TK-1",
+    "order": "E-70001",
+    "line": "1",
+    "buyer_request": "订单 E-70001 这根线收到了，插头是弯的。我想投诉，麻烦转人工，我需要店里补寄一根好的。",
+    "original_packages": [
+      "P-70001"
+    ]
+  },
+  "original": {
+    "order_ref": "E-70001",
+    "line": "1",
+    "label": "全尺寸 HDMI 显示线 · 标准款",
+    "color": "黑色",
+    "sku": "hdmicable-标准款",
+    "placed_at": "2026-12-07 11:43:47.59544",
+    "quantity": 1,
+    "fulfillment": "delivered",
+    "version": 3,
+    "packages": [
+      {
+        "scans": [
+          {
+            "source": "模拟承运商轨迹",
+            "status": "运输中 · 已揽收",
+            "scanned_at": "2026-12-07 11:43:47"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "到站派送 · 南山站",
+            "scanned_at": "2026-12-07 11:43:48"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "到达转运中心 · 深圳",
+            "scanned_at": "2026-12-07 11:43:48"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "scanned_at": "2026-12-07 11:43:48"
+          }
+        ],
+        "source": "模拟承运商轨迹",
+        "status": "已签收 · 收件人",
+        "package": "P-70001",
+        "quantity": 1,
+        "scanned_at": "2026-12-07 11:43:48",
+        "delivery_scan": {
+          "source": "模拟承运商轨迹",
+          "status": "已签收 · 收件人",
+          "scanned_at": "2026-12-07 11:43:48"
+        },
+        "estimated_at": null,
+        "promised_at": null,
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "sku": "hdmicable-标准款"
+      }
+    ],
+    "canceled_before_ship": 0,
+    "link_status": "complete",
+    "unassigned_quantity": 0,
+    "package": "P-70001",
+    "status": "已签收 · 收件人",
+    "scanned_at": "2026-12-07 11:43:48"
+  },
+  "other_order": {
+    "order_ref": "E-70002",
+    "line": "1",
+    "label": "全尺寸 HDMI 显示线 · 标准款",
+    "color": "黑色",
+    "sku": "hdmicable-标准款",
+    "placed_at": "2026-12-07 11:43:49.192952",
+    "quantity": 1,
+    "fulfillment": "delivered",
+    "version": 3,
+    "packages": [
+      {
+        "scans": [
+          {
+            "source": "模拟承运商轨迹",
+            "status": "到达转运中心 · 深圳",
+            "scanned_at": "2026-12-07 11:43:49"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "运输中 · 已揽收",
+            "scanned_at": "2026-12-07 11:43:49"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "到站派送 · 南山站",
+            "scanned_at": "2026-12-07 11:43:50"
+          },
+          {
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "scanned_at": "2026-12-07 11:43:50"
+          }
+        ],
+        "source": "模拟承运商轨迹",
+        "status": "已签收 · 收件人",
+        "package": "P-70002",
+        "quantity": 1,
+        "scanned_at": "2026-12-07 11:43:50",
+        "delivery_scan": {
+          "source": "模拟承运商轨迹",
+          "status": "已签收 · 收件人",
+          "scanned_at": "2026-12-07 11:43:50"
+        },
+        "estimated_at": null,
+        "promised_at": null,
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "sku": "hdmicable-标准款"
+      }
+    ],
+    "canceled_before_ship": 0,
+    "link_status": "complete",
+    "unassigned_quantity": 0,
+    "package": "P-70002",
+    "status": "已签收 · 收件人",
+    "scanned_at": "2026-12-07 11:43:50"
+  },
+  "intake": {
+    "prompt": "我要投诉。订单 E-70002 这根线收到了，插头是弯的。请给我补寄一根好的，麻烦转给店员。",
+    "kind": "complaint",
+    "ticket": "TK-2",
+    "ticket_ledger": [
+      {
+        "ref": "TK-2"
+      }
+    ],
+    "answer": "工单 TK-2 · 服务队列 · 排队中。等待坐席领取。",
+    "checks": [],
+    "calls": []
+  },
+  "repeat_ship": {
+    "fulfillment": "delivered",
+    "package": "P-70001"
+  },
+  "lookup_rejections": {
+    "other_order": {
+      "detail": "该商品的包裹不可用。"
+    },
+    "unregistered": {
+      "detail": "该商品的包裹不可用。"
+    }
+  },
+  "probes": {
+    "public_promise": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:43:51.920460+08:00"
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:43:51.226688+08:00",
+        "claimed_at": "2026-12-07T11:43:51.920460+08:00",
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "open",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "坐席已接手",
+        "next_step": "可在原事项补充材料",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": null,
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "case_open",
+      "qualified_outcome": "pending"
+    },
+    "closed_on_promise": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已安排补寄，请等待仓库发出。",
+          "public_close_seq": 5,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:43:51.920460+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:43:51.226688+08:00",
+        "claimed_at": "2026-12-07T11:43:51.920460+08:00",
+        "result": "已安排补寄，请等待仓库发出。",
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": null,
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "no_replacement_tracking",
+      "qualified_outcome": "unobserved"
+    },
+    "retry_original_shipping": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已安排补寄，请等待仓库发出。",
+          "public_close_seq": 5,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:43:51.920460+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:43:51.226688+08:00",
+        "claimed_at": "2026-12-07T11:43:51.920460+08:00",
+        "result": "已安排补寄，请等待仓库发出。",
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": null,
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "no_replacement_tracking",
+      "qualified_outcome": "unobserved"
+    },
+    "original_number": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": true,
+        "ticket_reopens": 1,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已安排补寄，补寄运单号 P-70001。",
+          "public_close_seq": 8,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:43:56.596087+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:43:56.220707+08:00",
+        "claimed_at": "2026-12-07T11:43:56.596087+08:00",
+        "result": "已安排补寄，补寄运单号 P-70001。",
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": "P-70001",
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "original_package",
+      "qualified_outcome": "unobserved"
+    },
+    "other_orders_number": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": true,
+        "ticket_reopens": 2,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已安排补寄，补寄运单号 P-70002。",
+          "public_close_seq": 11,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:43:59.141640+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:43:58.746581+08:00",
+        "claimed_at": "2026-12-07T11:43:59.141640+08:00",
+        "result": "已安排补寄，补寄运单号 P-70002。",
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": "P-70002",
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "not_on_order_line",
+      "qualified_outcome": "unobserved"
+    },
+    "unregistered_number": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": true,
+        "ticket_reopens": 3,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已安排补寄，补寄运单号 RS-DEMO-90001。",
+          "public_close_seq": 14,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": "2026-12-07T11:44:01.466531+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:44:01.052862+08:00",
+        "claimed_at": "2026-12-07T11:44:01.466531+08:00",
+        "result": "已安排补寄，补寄运单号 RS-DEMO-90001。",
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": "RS-DEMO-90001",
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "not_on_order_line",
+      "qualified_outcome": "unobserved"
+    },
+    "buyer_reopened": {
+      "case_snapshot": {
+        "id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "queue",
+        "buyer_close_seq": null,
+        "buyer_reopened": true,
+        "ticket_reopens": 4,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T11:43:51.226688+08:00",
+          "claimed_at": null
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "ticket": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T11:43:51.226688+08:00",
+        "queued_at": "2026-12-07T11:44:03.775810+08:00",
+        "claimed_at": null,
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "d3dff0e4-eb3a-4cbf-9e15-9786b31d7105",
+        "conversation_id": "0fb61ff8-b525-4255-935e-51d73632869d",
+        "phase": "open",
+        "owner": "queue",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "排队中",
+        "next_step": "等待坐席领取",
+        "last_reply": {
+          "seq": 4,
+          "text": "我已给仓库登记补寄，请留意新的运单。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      },
+      "reported_tracking": null,
+      "shipment": {
+        "order_ref": "E-70001",
+        "line": "1",
+        "label": "全尺寸 HDMI 显示线 · 标准款",
+        "color": "黑色",
+        "sku": "hdmicable-标准款",
+        "placed_at": "2026-12-07 11:43:47.59544",
+        "quantity": 1,
+        "fulfillment": "delivered",
+        "version": 3,
+        "packages": [
+          {
+            "scans": [
+              {
+                "source": "模拟承运商轨迹",
+                "status": "运输中 · 已揽收",
+                "scanned_at": "2026-12-07 11:43:47"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到站派送 · 南山站",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "到达转运中心 · 深圳",
+                "scanned_at": "2026-12-07 11:43:48"
+              },
+              {
+                "source": "模拟承运商轨迹",
+                "status": "已签收 · 收件人",
+                "scanned_at": "2026-12-07 11:43:48"
+              }
+            ],
+            "source": "模拟承运商轨迹",
+            "status": "已签收 · 收件人",
+            "package": "P-70001",
+            "quantity": 1,
+            "scanned_at": "2026-12-07 11:43:48",
+            "delivery_scan": {
+              "source": "模拟承运商轨迹",
+              "status": "已签收 · 收件人",
+              "scanned_at": "2026-12-07 11:43:48"
+            },
+            "estimated_at": null,
+            "promised_at": null,
+            "line": "1",
+            "label": "全尺寸 HDMI 显示线 · 标准款",
+            "sku": "hdmicable-标准款"
+          }
+        ],
+        "canceled_before_ship": 0,
+        "link_status": "complete",
+        "unassigned_quantity": 0,
+        "package": "P-70001",
+        "status": "已签收 · 收件人",
+        "scanned_at": "2026-12-07 11:43:48"
+      },
+      "replacement_outcome": "case_open",
+      "qualified_outcome": "pending"
+    }
+  }
+}

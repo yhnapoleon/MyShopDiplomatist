@@ -56,3 +56,7 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 [工具执行中的屏幕记录](history/tool-activity.json)覆盖慢工具、无效商品行、进度推送不可用，以及模型断流和消息晚到。每个工具场景均从买家输入开始，核对查询对象在工具完成前可见，并在刷新后检查本轮回执。真实模型的[物流查询](history/activity-shipment.json)和[录屏对应回执](history/activity-shipment-recording.json)保留逐帧可见信息、最终答复和逐次调用用量。上述受控命令可加 `--scenario tool_lookup` 单独复验慢查询。
 
 [解决率归档](history/resolution.json)含四类冻结目标逐项判定及独立店铺的受控状态回放。离线运行 `python scripts/verify_submission.py` 对照固定目标、公开消息和支付回执复算。配置测试数据库后运行 `python scripts/check_resolution.py --result .local/resolution.json` 可从买家和坐席 HTTP 入口重放售前、物流、投诉与退款。试用数据库设置 `SERVICE_DATABASE_URL` 后运行 `python scripts/observe_conversation.py <会话UUID> [更多会话UUID]`，查看 `case_resolution` 中各事项的结果、依据、工单号、公开办结消息序号和支付回执。
+
+[补寄履约回放](history/replacement-resolution.json)以同一买家购买的两根同款 HDMI 线作对照，依次复查坐席承诺、原运单、另一订单的有效运单、未登记号码和买家重开。运行 `python scripts/check_replacement_resolution.py --result .local/replacement-resolution.json`。配置模型后加 `--live-intake` 可复测口语投诉和受损商品对照题。[真实模型修订前](history/replacement-intake-before.json) · [真实模型同题复验](history/replacement-intake-live.json) · [规则入口原始回执](history/replacement-intake-rules-before.json)。
+
+试用期间可给 `observe_conversation.py` 加 `--replacement-goals goals.json`。JSON 列表中，每个对象填写 `case_id`、`ticket_ref`、`order`、`line`、`buyer_request`（原话）和 `original_packages`（投诉时冻结的原包裹号列表）。复查时把本工单办结结果写明的新单号填入 `reported_tracking`，缺号时省略。导出的 `replacement_check` 保留号码及承运签收依据。可参照回放文件的 `goal` 与各阶段的 `reported_tracking`。
