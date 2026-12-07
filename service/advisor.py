@@ -139,6 +139,18 @@ def dispatch(store, cur, conv, actor, key, command, rows):
     same = last.get("topic") == topic and (
         not order or not last.get("order") or order == last["order"]
     )
+    # The refund dialogue keeps quantities, reasons and revised quotes across turns.
+    # A single unshipped item can enter that flow directly without a return inspection.
+    if topic == "after" and order and comparison is None and (
+        re.search(r"退[一二两三\d]+件", text)
+        or previous and previous["kind"] == "refund" and previous["state"].get("draft")
+    ) and not re.search("换|争议|仅退款|不退|签收", text):
+        cur.execute("""SELECT fulfillment FROM refund_line_terms
+                       WHERE merchant=%s AND buyer=%s AND order_ref=%s""",
+                    (conv["merchant"],conv["buyer"],order))
+        terms = cur.fetchall()
+        if len(terms)==1 and terms[0]["fulfillment"]=="unshipped":
+            return None
     explicit_addition = topic == "after" and purchase_reference.ADD.search(text)
     comparison_changed = (comparison is not None and prior_comparison and last.get("order")
                           and order != last["order"])

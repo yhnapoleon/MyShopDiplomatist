@@ -121,6 +121,10 @@ def key(**body):
 
 
 def run(env, dsn):
+    # Exercise the ordinary seven-day return against a recent delivery in this disposable store.
+    with psycopg.connect(dsn) as conn:
+        conn.execute("""UPDATE parcel SET scanned_at=to_char(current_date - 1,'YYYY-MM-DD HH24:MI')
+                        WHERE merchant='apparel' AND package IN ('P-202','P-204')""")
     request = check_m1.request
     a = check_m1.buyer("apparel", "buyer-a")
     second = check_m1.buyer("apparel", "buyer-a")
@@ -137,8 +141,9 @@ def run(env, dsn):
 
     def card():
         c = current()
-        p = c["state"]["refund_preview"]
         events = request(a, path + "/messages")["events"]
+        assert "refund_preview" in c["state"], events[-1].get("text")
+        p = c["state"]["refund_preview"]
         assert any(
             e.get("refund_preview") == p and p["text"] in e["text"] for e in events
         )
@@ -170,15 +175,15 @@ def run(env, dsn):
     say("查订单 A-1002 的蓝色商品物流")
     say("那蓝色这件能退吗？")
     inquiry = request(a, path + "/messages")["events"][-1]
-    assert (
-        inquiry["refund_options"]["available_quantity"] == 2
-        and "退货" in inquiry["text"]
-    )
-    assert current()["state"]["query"]["order_ref"] == "A-1002"
+    assert inquiry["decision"]["result"] == "clarify" and "签收后" in inquiry["text"], inquiry
+    selected = current()["state"]["selected"]
+    assert (selected["order_ref"], selected["line"]) == ("A-1002","2")
+    options = request(a, path + "/tools/get_refund_options", {"order_ref":"A-1002","line":"2"})
+    assert options["available_quantity"] == 2
     with psycopg.connect(dsn) as conn:
         assert conn.execute("SELECT count(*) FROM refund_preview").fetchone() == (0,)
     # Resolve the requested item and quantity before showing any payable amount.
-    say("订单 A-1002 紫色那件退一件，蓝色不退，原因是买错了")
+    say("订单 A-1002 紫色那件退一件，买错了，没穿，吊牌还在，原包装完整")
     color, proposal = card()
     assert proposal["line"] == "1" and proposal["amount_cents"] == 7800
     request(a, path + "/actions", key(action="cancel_refund", **color), 202)
@@ -212,7 +217,7 @@ def run(env, dsn):
     with psycopg.connect(dsn) as conn:
         assert conn.execute("SELECT count(*) FROM refund_operation").fetchone() == (0,)
 
-    say("订单 A-2002 退一件，原因是买错了")
+    say("订单 A-2002 退一件，买错了，没穿，吊牌还在，原包装完整")
     terms, q = card()
     assert q["amount_cents"] == 8900 and q["method"] == "return_refund"
     packet = key(action="confirm_refund", **terms)
@@ -250,10 +255,10 @@ def run(env, dsn):
     event(op, "test-funds_completed", "funds_completed")
     assert request(a, path + "/current")["seq"] == before
 
-    say("订单 A-2002 剩下的也退，原因是尺码不合适")
+    say("订单 A-2002 剩下的也退，尺码不合适，没穿，吊牌还在，原包装完整")
     t2, q2 = card()
     assert q2["amount_cents"] == 8901 and "89.01" in q2["text"]
-    say("另开退款事项，订单 A-2002 退一件，原因是买错了")
+    say("另开退款事项，订单 A-2002 退一件，买错了，没穿，吊牌还在，原包装完整")
     competing, _ = card()
     gate = Barrier(2)
 
@@ -303,6 +308,14 @@ def run(env, dsn):
         )
     request(a, path + "/actions", key(action="confirm_refund", **terms), 409)
     say("继续此事项")
+    waiting = request(a, path + "/messages")["events"][-1]
+    assert "签收后" in waiting["text"] and "refund_preview" not in current()["state"]
+    with psycopg.connect(dsn) as conn:
+        conn.execute("""INSERT INTO parcel(merchant,package,status,scanned_at)
+                        VALUES ('apparel','P-test-2001','已签收',to_char(localtimestamp,'YYYY-MM-DD HH24:MI'))""")
+        conn.execute("UPDATE order_line SET package='P-test-2001' WHERE order_ref='A-2001'")
+        conn.execute("UPDATE refund_line_terms SET fulfillment='delivered' WHERE order_ref='A-2001'")
+    say("订单 A-2001 退一件，买错了，没穿，吊牌还在，原包装完整")
     refreshed, proposal = card()
     assert proposal["method"] == "return_refund" and refreshed != terms
     say("运费争议，我要核实")

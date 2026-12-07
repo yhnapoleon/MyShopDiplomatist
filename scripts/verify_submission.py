@@ -171,3 +171,21 @@ if __name__ == "__main__":
         assert any("恢复" in p["text"] or "中断" in p["text"] for p in r["progress"])
     assert "消息已保留" in controlled["exhausted"]["reply"]
     print("Edge progress timings, streamed model receipts and delayed delivery verified.")
+
+    activity = {r["scenario"]:r for r in load("eval/history/tool-activity.json")["rows"]}
+    assert set(activity) == set(controlled) | {"tool_lookup","tool_error","tool_fallback"}
+    for name in ("tool_lookup","tool_error","tool_fallback"):
+        row = activity[name]
+        receipt = next(s for s in row["checks_performed"] if s["tool"] == "get_shipment")
+        assert receipt["failed"] == (name == "tool_error") and "E-1001" in receipt["subject"]
+        final_state = "未完成" if receipt["failed"] else "已返回"
+        def first_seen(state):
+            return next(p["ms"] for p in row["progress"] if any(state in s and "get_shipment" in s
+                        and "E-1001" in s for s in p["steps"]))
+        assert first_seen("执行中") < first_seen(final_state) < row["final_ms"] == row["progress_end_ms"]
+        if not receipt["failed"]:
+            assert "E-101" in receipt["note"]
+    shipment = load("eval/history/activity-shipment.json")["rows"][0]
+    assert any(p["ms"] < shipment["final_ms"] and any("get_shipment" in s and "E-101" in s
+               for s in p["steps"]) for p in shipment["progress"])
+    print("Live shipment receipt and browser-visible running, failed and polling states verified.")

@@ -12,12 +12,17 @@ const cases = mode === 'live' ? [
   ['slow','你好，下单前方便咨询吗？'],
   ['retry','你好，买东西之前可以问问题吗？'],
   ['exhausted','请问现在可以咨询吗？'],
+  ['tool_lookup','帮我看下包裹扫描。'],
+  ['tool_error','帮我查另一行包裹。'],
+  ['tool_fallback','网页断线后再查包裹。'],
   ['late_delivery','您好，付款前可以先咨询吗？'],
 ];
 const browser = await chromium.launch({channel:'msedge'});
 const records=[];
 try {
-  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const size={width:1440,height:900};
+  const recordVideo=process.env.STREAM_VIDEO_DIR?{dir:process.env.STREAM_VIDEO_DIR,size}:undefined;
+  const ctx=await browser.newContext({viewport:size,recordVideo});
   const page=await ctx.newPage();
   const api=ctx.request;
   async function post(path,data){
@@ -44,12 +49,13 @@ try {
     }
     const {conversation_id:cid}=await post('/v1/conversations',{client_event_id:randomUUID()});
     const path='/v1/conversations/'+cid;
+    if(scenario==='tool_fallback')await page.route('**/progress/*/events',r=>r.abort());
     await page.goto(origin+'/?view=buyer&shop=electronics&c='+cid);
     await page.getByRole('textbox',{name:'消息',exact:true}).fill(prompt);
     await page.evaluate(()=>{
       const visible=element=>{
         if(!element || !element.checkVisibility({visibilityProperty:true,opacityProperty:true}))return false;
-        const r=element.getBoundingClientRect(), clip=element.closest('.log')?.getBoundingClientRect();
+        const r=element.getBoundingClientRect(), clip=element.closest('.log,footer .work-steps')?.getBoundingClientRect();
         return Math.min(r.bottom,innerHeight,clip?.bottom??innerHeight)>Math.max(r.top,0,clip?.top??0) &&
           Math.min(r.right,innerWidth,clip?.right??innerWidth)>Math.max(r.left,0,clip?.left??0);
       };
@@ -81,7 +87,13 @@ try {
       },{capture:true,once:true});
     });
     const admitted=page.waitForResponse(r=>r.url()===origin+path+'/messages' && r.request().method()==='POST');
-    await page.getByRole('button',{name:'发送',exact:true}).click();
+    const capture=async()=>{
+      if(scenario==='tool_lookup' && process.env.STREAM_TOOL_SCREENSHOT){
+        await page.locator('footer li[data-state="running"]').filter({hasText:'E-1001'}).waitFor();
+        await page.locator('footer .work-steps').screenshot({path:process.env.STREAM_TOOL_SCREENSHOT});
+      }
+    };
+    await Promise.all([capture(),page.getByRole('button',{name:'发送',exact:true}).click()]);
     const response=await admitted;
     assert.equal(response.status(),202);
     const requestKey=response.request().postDataJSON().client_event_id;
@@ -108,17 +120,38 @@ try {
     const first=trace.progress[0].ms, final=trace.messages[reply.seq];
     assert(first<final && !trace.partial_visible);
     if(scenario==='exhausted')assert.match(reply.text,/消息已保留/);
+    if(scenario.startsWith('tool_')){
+      const lastState=scenario==='tool_error'?'未完成':'已返回';
+      const active=trace.progress.find(p=>p.steps.some(s=>s.includes('执行中') && s.includes('get_shipment') && s.includes('E-1001')));
+      const settled=trace.progress.find(p=>p.steps.some(s=>s.includes(lastState) && s.includes('get_shipment')));
+      assert(active && settled && active.ms<settled.ms && settled.ms<final,JSON.stringify(trace.progress));
+      const saved=reply.checks_performed.find(s=>s.tool==='get_shipment');
+      assert(saved.subject.includes('E-1001') && saved.failed===(scenario==='tool_error'));
+      if(!saved.failed)assert(saved.note.includes('E-101'),JSON.stringify(saved));
+      await page.reload();
+      await page.locator('.message[data-event-seq="'+reply.seq+'"] .work-steps code').filter({hasText:'get_shipment'}).first().waitFor();
+      if(scenario==='tool_lookup'){
+        const other=await browser.newContext();
+        try {
+          const login=await other.request.post(origin+'/v1/demo/session',{data:{merchant:'electronics',buyer:'buyer-b'}});
+          assert(login.ok());
+          for(const url of [progUrl,progUrl+'/events'])assert.equal((await other.request.get(url)).status(),404);
+        } finally {await other.close();}
+      }
+      if(scenario==='tool_fallback')await page.unroute('**/progress/*/events');
+    }
     if(mode==='controlled' || onlyScenario){
       assert.equal(reply.completed_request_key,requestKey);
       assert.equal(trace.progress_end_ms,final,'Progress and the result should switch on the same sampled frame.');
       if(scenario==='retry' || scenario==='exhausted'){
-        assert(trace.progress.some(p=>p.text.includes('恢复') || p.text.includes('中断')), 'Recovery was never shown.');
+        assert(trace.progress.some(p=>p.text.includes('恢复') || p.text.includes('中断')), JSON.stringify(trace.progress));
       }
     }
     records.push({scenario,cid,request_key:requestKey,status:terminal.status,reply_seq:reply.seq,reply:reply.text,
       first_progress_ms:first,first_to_final_ms:final-first,final_ms:final,progress_end_ms:trace.progress_end_ms,
-      partial_visible:trace.partial_visible,progress:trace.progress});
+      partial_visible:trace.partial_visible,progress:trace.progress,checks_performed:reply.checks_performed??[]});
     console.error(scenario,first,final,trace.progress.map(p=>p.text).join(' → '));
   }
+  await ctx.close();
   console.log(JSON.stringify(records));
 } finally {await browser.close();}

@@ -16,7 +16,7 @@ class ModelTemporarilyUnavailable(Exception):
     pass
 
 
-def observe(store, turn_id):
+def observe(store, turn_id, request_key=None):
     def record(attempt, event, **data):
         with store.write() as cur:
             if event == "start":
@@ -41,6 +41,10 @@ def observe(store, turn_id):
                         attempt,
                     ),
                 )
+
+            if request_key:
+                from .buyer_progress import notify
+                notify(cur,request_key)
 
     return record
 

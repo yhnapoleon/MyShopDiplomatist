@@ -1,0 +1,201 @@
+{
+  "mode": "live",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "shipment",
+      "cid": "ebc13637-d8fa-49df-87c8-a0963fb46a1c",
+      "request_key": "de98fc80-eee6-4d6a-9aaf-7361665b5552",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "E-101 最近一条扫描是 2026-11-30 08:30，深圳 · 到达转运中心。到 南山站 的下一次扫描已等 170.14 小时，约定 8.0 小时。承运商尚未说明原因。\n跟进单 F-1 · 待处理",
+      "first_progress_ms": 16,
+      "first_to_final_ms": 19303,
+      "final_ms": 19319,
+      "progress_end_ms": 19319,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 16,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 10042,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查找订单\n商品 E-1001\n查到 0 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 12099,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查找订单\n本店订单与商品行\n查到 1 行订单商品\nlist_my_orders",
+            "已返回 · 查找订单\n商品 E-1001\n查到 0 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 14886,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n本店订单与商品行\n查到 1 行订单商品\nlist_my_orders",
+            "已返回 · 查找订单\n商品 E-1001\n查到 0 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 15933,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n本店订单与商品行\n查到 1 行订单商品\nlist_my_orders",
+            "已返回 · 查找订单\n商品 E-1001\n查到 0 行订单商品\nlist_my_orders"
+          ]
+        }
+      ],
+      "checks_performed": [
+        {
+          "note": "查到 0 行订单商品",
+          "tool": "list_my_orders",
+          "label": "查找订单",
+          "state": "done",
+          "failed": false,
+          "subject": "商品 E-1001"
+        },
+        {
+          "note": "查到 1 行订单商品",
+          "tool": "list_my_orders",
+          "label": "查找订单",
+          "state": "done",
+          "failed": false,
+          "subject": "本店订单与商品行"
+        },
+        {
+          "note": "E-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30",
+          "tool": "get_shipment",
+          "label": "查询包裹扫描",
+          "state": "done",
+          "failed": false,
+          "subject": "订单 E-1001 · 商品行 1 · 包裹 E-101"
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "8497bbb0-27db-4e01-ba2f-0b6434be7099",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10890,
+            "prompt_tokens": 10839,
+            "completion_tokens": 51,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 727
+          },
+          "first_delta_ms": 946,
+          "duration_ms": 1293
+        },
+        {
+          "request_id": "a77245ae-7d6d-4a69-a2ad-b3de4ca4660a",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10952,
+            "prompt_tokens": 10912,
+            "completion_tokens": 40,
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 160
+          },
+          "first_delta_ms": 774,
+          "duration_ms": 879
+        },
+        {
+          "request_id": "82f9adce-fb84-4709-911f-e2267012547e",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11126,
+            "prompt_tokens": 11049,
+            "completion_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 10880
+            },
+            "prompt_cache_hit_tokens": 10880,
+            "prompt_cache_miss_tokens": 169
+          },
+          "first_delta_ms": 889,
+          "duration_ms": 1066
+        },
+        {
+          "request_id": "0184bf9f-92b5-418d-8b47-78727c3594af",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11538,
+            "prompt_tokens": 11395,
+            "completion_tokens": 143,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 387
+          },
+          "first_delta_ms": 756,
+          "duration_ms": 1638
+        },
+        {
+          "request_id": "724ebfb3-5594-41b7-babc-c262b087aea0",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 494,
+            "prompt_tokens": 483,
+            "completion_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 355
+          },
+          "first_delta_ms": 696,
+          "duration_ms": 791
+        },
+        {
+          "request_id": "f42e0ef7-3f02-46d3-ba64-5b3e52b6037c",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 686,
+            "prompt_tokens": 608,
+            "completion_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 352
+          },
+          "first_delta_ms": 719,
+          "duration_ms": 1155
+        }
+      ],
+      "known_usage": {
+        "calls": 6,
+        "prompt_tokens": 45286,
+        "completion_tokens": 400,
+        "total_tokens": 45686,
+        "prompt_cache_hit_tokens": 43136,
+        "prompt_cache_miss_tokens": 2150
+      }
+    }
+  ]
+}

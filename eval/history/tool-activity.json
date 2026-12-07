@@ -1,0 +1,525 @@
+{
+  "mode": "controlled",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "slow",
+      "cid": "d89cbe30-2b76-4f37-aeb6-35eb2812dcbc",
+      "request_key": "bd176ef1-6e17-4fc3-8d93-b833f7b90d7e",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 10,
+      "first_to_final_ms": 2841,
+      "final_ms": 2851,
+      "progress_end_ms": 2851,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 10,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1405,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        }
+      ],
+      "checks_performed": [],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "cd7be460-610e-456c-9331-fbbccc7f5653",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 556,
+          "duration_ms": 2281
+        }
+      ],
+      "known_usage": {
+        "calls": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    },
+    {
+      "scenario": "retry",
+      "cid": "2f7cb03c-0662-42ba-a403-6fcec320d60a",
+      "request_key": "fe0deb21-29a4-487e-817c-42a46dfde831",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 7,
+      "first_to_final_ms": 6836,
+      "final_ms": 6843,
+      "progress_end_ms": 6843,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 7,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1824,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 2925,
+          "text": "连接暂时中断，正在恢复这一轮办理…",
+          "steps": []
+        },
+        {
+          "ms": 5092,
+          "text": "连接已恢复，客服正在继续核对本轮问题…",
+          "steps": []
+        }
+      ],
+      "checks_performed": [],
+      "attempts": 2,
+      "calls": [
+        {
+          "request_id": "9963dc52-f766-4857-867a-76353263fd51",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 570,
+          "duration_ms": 2289
+        },
+        {
+          "request_id": "67a0b1f7-46c6-4d48-8fa6-f08b75047051",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 554,
+          "duration_ms": 2260
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "missing": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    },
+    {
+      "scenario": "exhausted",
+      "cid": "b0232a4f-91f5-407d-9838-8c476c41941e",
+      "request_key": "7649aafb-0199-4751-a0d3-68d7b74d3b0a",
+      "status": "failed",
+      "reply_seq": 2,
+      "reply": "客服连接暂时没有恢复。这条消息已保留，您可以查看原事项进度，或请人工接着核对。",
+      "first_progress_ms": 10,
+      "first_to_final_ms": 7300,
+      "final_ms": 7310,
+      "progress_end_ms": 7310,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 10,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1428,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 2978,
+          "text": "连接暂时中断，正在恢复这一轮办理…",
+          "steps": []
+        },
+        {
+          "ms": 4978,
+          "text": "客服正在继续办理刚才中断的问题…",
+          "steps": []
+        },
+        {
+          "ms": 5427,
+          "text": "连接已恢复，客服正在继续核对本轮问题…",
+          "steps": []
+        },
+        {
+          "ms": 6910,
+          "text": "正在同步本轮办理结果…",
+          "steps": []
+        }
+      ],
+      "checks_performed": [],
+      "attempts": 2,
+      "calls": [
+        {
+          "request_id": "90c59eb6-7485-4356-8361-612019ee79c8",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 563,
+          "duration_ms": 2278
+        },
+        {
+          "request_id": "744c02b3-07e8-470c-b4f7-7b6011cdea10",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 554,
+          "duration_ms": 2257
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "missing": 2
+      }
+    },
+    {
+      "scenario": "tool_lookup",
+      "cid": "24ee1e41-108c-4071-983c-844dcc3783e9",
+      "request_key": "3f262535-49dc-4885-b53d-1846b42953b4",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，已查到最近的包裹扫描。",
+      "first_progress_ms": 10,
+      "first_to_final_ms": 6034,
+      "final_ms": 6044,
+      "progress_end_ms": 6044,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 10,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1419,
+          "text": "正在查询包裹扫描…",
+          "steps": [
+            "执行中 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nget_shipment"
+          ]
+        },
+        {
+          "ms": 3080,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment"
+          ]
+        },
+        {
+          "ms": 3444,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment"
+          ]
+        },
+        {
+          "ms": 5043,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment"
+          ]
+        }
+      ],
+      "checks_performed": [
+        {
+          "note": "E-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30",
+          "tool": "get_shipment",
+          "label": "查询包裹扫描",
+          "state": "done",
+          "failed": false,
+          "subject": "订单 E-1001 · 商品行 1"
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "21a26bd2-b761-468a-9585-4694eceee4de",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 3,
+          "duration_ms": 5
+        },
+        {
+          "request_id": "55eff412-fbb6-4af9-8445-4fff9c3610ad",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 576,
+          "duration_ms": 2292
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "prompt_tokens": 20,
+        "completion_tokens": 10,
+        "total_tokens": 30,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 20
+      }
+    },
+    {
+      "scenario": "tool_error",
+      "cid": "33f418d3-a721-464c-a61f-38c9d29b191e",
+      "request_key": "a06b48ab-63ab-4d3b-894f-f3853a2994dc",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，这行商品没有查到。",
+      "first_progress_ms": 50,
+      "first_to_final_ms": 6884,
+      "final_ms": 6934,
+      "progress_end_ms": 6934,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 50,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 2699,
+          "text": "正在查询包裹扫描…",
+          "steps": [
+            "执行中 · 查询包裹扫描\n订单 E-1001 · 商品行 9\nget_shipment"
+          ]
+        },
+        {
+          "ms": 5032,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "未完成 · 查询包裹扫描\n订单 E-1001 · 商品行 9\n本次未办成\nget_shipment"
+          ]
+        },
+        {
+          "ms": 6311,
+          "text": "正在同步本轮办理结果…",
+          "steps": [
+            "未完成 · 查询包裹扫描\n订单 E-1001 · 商品行 9\n本次未办成\nget_shipment"
+          ]
+        }
+      ],
+      "checks_performed": [
+        {
+          "note": "本次未办成",
+          "tool": "get_shipment",
+          "label": "查询包裹扫描",
+          "state": "failed",
+          "failed": true,
+          "subject": "订单 E-1001 · 商品行 9"
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "5a36e69c-e90f-406f-b673-027cb0375acd",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 4,
+          "duration_ms": 7
+        },
+        {
+          "request_id": "936c0794-9cc7-49ae-a399-2bdb146826b3",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 576,
+          "duration_ms": 2299
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "prompt_tokens": 20,
+        "completion_tokens": 10,
+        "total_tokens": 30,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 20
+      }
+    },
+    {
+      "scenario": "tool_fallback",
+      "cid": "72c11b66-786e-4fc8-a80e-c95cc1a4243d",
+      "request_key": "fd22ca66-fe65-4ab8-a77d-11da80ff75ee",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，已查到最近的包裹扫描。",
+      "first_progress_ms": 6,
+      "first_to_final_ms": 9616,
+      "final_ms": 9622,
+      "progress_end_ms": 9622,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 6,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 2890,
+          "text": "正在查询包裹扫描…",
+          "steps": [
+            "执行中 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nget_shipment"
+          ]
+        },
+        {
+          "ms": 6830,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment"
+          ]
+        }
+      ],
+      "checks_performed": [
+        {
+          "note": "E-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30",
+          "tool": "get_shipment",
+          "label": "查询包裹扫描",
+          "state": "done",
+          "failed": false,
+          "subject": "订单 E-1001 · 商品行 1"
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "8d4344e0-62cf-4115-90a4-012307dc5833",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 4,
+          "duration_ms": 6
+        },
+        {
+          "request_id": "13ca89fa-e66e-4926-8a11-e747cb35d212",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 558,
+          "duration_ms": 2276
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "prompt_tokens": 20,
+        "completion_tokens": 10,
+        "total_tokens": 30,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 20
+      }
+    },
+    {
+      "scenario": "late_delivery",
+      "cid": "a8394486-7f1f-4c8e-affe-add0b45318cd",
+      "request_key": "a83bfdc8-cee6-4386-ac81-ef2cd1e93342",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 33,
+      "first_to_final_ms": 6682,
+      "final_ms": 6715,
+      "progress_end_ms": 6715,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 33,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 2582,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 4509,
+          "text": "正在同步本轮办理结果…",
+          "steps": []
+        }
+      ],
+      "checks_performed": [],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "fccfcdf7-63f1-47d6-9b50-ba15c321115c",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 564,
+          "duration_ms": 2351
+        }
+      ],
+      "known_usage": {
+        "calls": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    }
+  ]
+}

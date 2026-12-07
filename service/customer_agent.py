@@ -26,6 +26,7 @@ from . import (
     refunds,
     tickets,
 )
+from . import buyer_progress
 from .buyer_progress import public_steps
 from .advisor_catalog import PRODUCTS, body_fit_receipt, catalog_product_id, preference
 from .case_store import ServiceCase, instances, load_case
@@ -1097,13 +1098,15 @@ def process(store, job):
                     result = None
                     if decision in ("confirm", "cancel"):
                         args = {"decision": decision}
+                        activity_id = buyer_progress.begin(job,"decide_preview",args)
                         try:
                             with cur.connection.transaction():
                                 result, case = operate(store, cur, conv, job, case, "decide_preview", args, work, design)
                         except HTTPException as exc:
                             result = {"error": str(exc.detail)}
                         work.setdefault("facts", []).append(dict(tool="decide_preview", arguments=args,
-                            origin="card_intent", result=result))
+                            activity_id=activity_id, origin="card_intent", result=result))
+                        buyer_progress.notify(cur,job["request_key"])
                     work["messages"] = messages + [dict(role="system", content="已核对本轮买家原话与已展示退款卡：" +
                         as_json(dict(intent=intent, transaction=result)) +
                         "。transaction 是本轮执行结果；若目标有歧义或被拒，请澄清目标或说明具体原因。")]
@@ -1171,12 +1174,14 @@ def process(store, job):
             for call in calls:
                 name = call["function"]["name"]
                 args = {}
+                activity_id = None
                 try:
                     args = json.loads(call["function"]["arguments"])
                     if name not in {s["function"]["name"] for s in specs}:
                         raise ValueError("本次无此工具")
                     if name in EXTRA:
                         EXTRA[name][0].model_validate(args)
+                    activity_id = buyer_progress.begin(job,name,args)
                     if name == customer_tool_scope.OPEN_TOOLS:
                         if args != {}:
                             raise ValueError("展开工具无需参数")
@@ -1193,12 +1198,13 @@ def process(store, job):
                     result = {"error": str(getattr(exc, "detail", exc))[:600]}
                 result = json.loads(as_json(result))
                 work.setdefault("facts", []).append(
-                    dict(tool=name, arguments=args, call_id=call["id"], result=result)
+                    dict(tool=name, arguments=args, call_id=call["id"], activity_id=activity_id,result=result)
                 )
                 messages.append(
                     dict(role="tool", tool_call_id=call["id"], content=as_json(result))
                 )
             if calls:
+                buyer_progress.notify(cur,job["request_key"])
                 work["messages"] = messages
                 cur.execute(
                     "UPDATE turn SET work=%s,case_id=%s,expected_version=%s WHERE id=%s",

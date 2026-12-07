@@ -48,6 +48,10 @@ export function WorkSteps({steps,live=false,note}){
   return <section className="work-steps" aria-label={live?'正在办理':'本轮办理过程'}>
     <strong><GitBranch size={14}/>{live?'客服正在办理':'本轮办理过程'}</strong>
     {live && <small>{note || '正在接收您的问题…'}</small>}
-    <ol>{steps?.map((s,i)=><li key={i} data-failed={s.failed}><span>{s.label}</span><small>{s.note}</small></li>)}</ol>
+    <ol>{(live?[...(steps||[])].reverse():steps)?.map((s,i)=><li key={i} data-state={s.state} data-failed={s.failed}>
+      <span>{s.tool&&<b>{s.state==='running'?'执行中':s.failed?'未完成':'已返回'} · </b>}{s.label}</span>
+      {s.subject&&<small>{s.subject}</small>}
+      {s.state!=='running'&&<small>{s.note}</small>}{s.tool&&<code>{s.tool}</code>}
+    </li>)}</ol>
   </section>;
 }

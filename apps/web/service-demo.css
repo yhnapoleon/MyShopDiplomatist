@@ -54,6 +54,8 @@ main.portal-page{padding-top:32px}.page-title h1{font-weight:730;color:#192f28;l
 .work-steps li{position:relative;display:grid;padding-left:11px;border-left:2px solid #66947d}.work-steps li[data-failed=true]{border-color:#af784b}
 .work-steps small{color:#50665a;font-size:11px;overflow-wrap:anywhere}.work-steps li span{font-weight:650}
 .buyer-layout footer .work-steps{max-height:19vh;overflow:auto}
+.work-steps li[data-state=running]{border-color:#177457;background:#e0f0e8}
+.work-steps li code{color:#50665a;font-size:10px;overflow-wrap:anywhere}
 
 .case-more{position:relative;margin:0}.case-more summary{list-style:none;cursor:pointer;color:#5b7365;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:5px}
 .case-more[open] button{display:block;margin:3px 0 0}

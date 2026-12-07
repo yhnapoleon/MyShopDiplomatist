@@ -29,7 +29,7 @@ from check_module2 import stack
 @contextmanager
 def controlled():
     from check_business_observation import frame
-    from service import customer_model
+    from service import customer_agent, customer_model
     from service.app import app
 
     # This provider is mounted only in the isolated test service.
@@ -38,18 +38,29 @@ def controlled():
         payload = json.loads(req.data)
         assert payload["stream"] and payload["stream_options"]["include_usage"]
         query = json.dumps(payload["messages"], ensure_ascii=False)
+        probe = next((k for k in ("看下包裹扫描","查另一行包裹","网页断线后再查包裹") if k in query), None)
         label = next((s for s in ("买东西之前可以问问题吗", "现在可以咨询吗") if s in query), "slow")
         attempts[label] += 1
         interrupted = label == "现在可以咨询吗" or (label != "slow" and attempts[label] == 1)
         class Stream(io.BytesIO):
             def __iter__(self):
                 rid = str(uuid4())
+                if probe and not any(m["role"]=="tool" for m in payload["messages"]):
+                    args = dict(order_ref="E-1001",line="9" if probe=="查另一行包裹" else "1")
+                    call = dict(index=0,id=rid,function=dict(name="get_shipment",arguments=json.dumps(args)))
+                    yield frame(rid,{"tool_calls":[call]},"tool_calls")
+                    yield frame(rid,usage=dict(prompt_tokens=10,completion_tokens=5,total_tokens=15,
+                                              prompt_cache_hit_tokens=0,prompt_cache_miss_tokens=10))
+                    yield b"data: [DONE]\n"
+                    return
                 time.sleep(0.55)
                 yield frame(rid, {"content":"未完成草稿标记" if interrupted else "您好"})
                 time.sleep(1.7)
                 if interrupted:
                     return
-                yield frame(rid, {"content":"，可以告诉我您需要什么。"}, "stop")
+                content = ("，已查到最近的包裹扫描。" if probe and probe!="查另一行包裹" else
+                           "，这行商品没有查到。" if probe else "，可以告诉我您需要什么。")
+                yield frame(rid, {"content":content}, "stop")
                 yield frame(rid, usage=dict(prompt_tokens=10,completion_tokens=5,total_tokens=15,
                                             prompt_cache_hit_tokens=0,prompt_cache_miss_tokens=10))
                 yield b"data: [DONE]\n"
@@ -67,7 +78,12 @@ def controlled():
             server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error"))
             env = dict(SERVICE_DATABASE_URL=dsn, SERVICE_TEST_FIXTURES="1", SERVICE_AGENT_MODE="live",
                        SERVICE_FLOW_MODEL="deepseek", DEEPSEEK_API_KEY="offline-fixture")
-            with patch.dict(os.environ, env), patch.object(customer_model,"urlopen",provider), patch("service.app.prewarm"):
+            dispatch = customer_agent.operate
+            def delayed_dispatch(store,cur,conv,job,case,name,*args,**kwargs):
+                if name=="get_shipment":
+                    time.sleep(5 if os.getenv("STREAM_TOOL_SCREENSHOT") else 1.6)
+                return dispatch(store,cur,conv,job,case,name,*args,**kwargs)
+            with patch.dict(os.environ, env), patch.object(customer_model,"urlopen",provider), patch("service.app.prewarm"), patch.object(customer_agent,"operate",delayed_dispatch):
                 thread = threading.Thread(target=server.run,daemon=True)
                 thread.start()
                 try:
@@ -105,8 +121,11 @@ def run(mode, origin, dsn, output, only=None):
             row.update(attempts=turn["attempts"],calls=calls,known_usage=dict(calculate(calls)))
             if mode=="controlled":
                 outcomes={"slow":["stop"],"late_delivery":["stop"],"retry":["interrupted","stop"],"exhausted":["interrupted","interrupted"]}
-                assert [c["outcome"] for c in calls] == outcomes[row["scenario"]]
-                assert len(calls) == turn["attempts"]
+                if row["scenario"].startswith("tool_"):
+                    assert [c["outcome"] for c in calls] == ["tool_calls","stop"]
+                else:
+                    assert [c["outcome"] for c in calls] == outcomes[row["scenario"]]
+                    assert len(calls) == turn["attempts"]
     output.write_text(json.dumps(dict(mode=mode,viewport=[1440,900],rows=rows),
                       indent=2,ensure_ascii=False)+"\n",encoding="utf8")
 

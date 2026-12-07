@@ -322,22 +322,35 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
 
   useEffect(()=>{
     if(!watchKey || !cid)return;
-    let alive=true,timer;
-    async function poll(){
-      try{const r=await api(base+'/'+cid+'/progress/'+watchKey);if(!alive)return;
+    let alive=true,timer,stream;
+    const path=base+'/'+cid+'/progress/'+watchKey;
+    async function update(r){
+        if(!alive)return true;
         setSteps(r.steps);
         if(['completed','failed','superseded'].includes(r.status)){
           setProgressNote('正在同步本轮办理结果…');
           await syncMessages.current?.();
           if(alive)setWatchKey(key=>key===watchKey?null:key);
-          return;
+          return true;
         }
-        setProgressNote(r.note);}
+        setProgressNote(r.note);
+        return false;
+    }
+    async function poll(){
+      try{if(await update(await api(path)))return;}
       catch(e){if(e.status===404)return;}
       if(alive)timer=setTimeout(poll,1100);
     }
-    timer=setTimeout(poll,350);
-    return ()=>{alive=false;clearTimeout(timer);};
+    function fallback(){
+      stream?.close();
+      if(alive && !timer)timer=setTimeout(poll,0);
+    }
+    stream=new EventSource(path+'/events');
+    stream.addEventListener('progress',event=>{
+      update(JSON.parse(event.data)).then(done=>{if(done)stream.close();}).catch(fallback);
+    });
+    stream.onerror=fallback;
+    return ()=>{alive=false;stream.close();clearTimeout(timer);};
   },[cid,watchKey]);
 
   async function recoverConfirmation(command) {

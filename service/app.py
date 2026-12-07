@@ -551,12 +551,15 @@ def turn_status(cid: UUID, tid: UUID, actor: Actor):
 
 @app.get(BASE + "/{cid}/progress/{request_key}")
 def buyer_progress(cid: UUID, request_key: UUID, actor: Actor):
-    from .buyer_progress import public_steps
+    from .buyer_progress import LABELS, public_steps
     with transaction() as cur:
         owned(cur, cid, actor)
         cur.execute("""SELECT t.status,t.failure,t.attempts,t.work->'facts' AS facts,
+                              a.activity_id::text,a.tool,a.subject,
                               m.first_delta_at IS NOT NULL AS generating,m.finished_at
-                       FROM turn t LEFT JOIN LATERAL (
+                       FROM turn t LEFT JOIN turn_tool_activity a
+                         ON a.turn_id=t.id AND a.lease_id=t.lease_id AND t.status='running'
+                       LEFT JOIN LATERAL (
                           SELECT first_delta_at,finished_at FROM turn_model_observation
                           WHERE turn_id=t.id ORDER BY started_at DESC LIMIT 1
                        ) m ON true WHERE t.conversation_id=%s AND t.request_key=%s""", (str(cid), str(request_key)))
@@ -576,7 +579,46 @@ def buyer_progress(cid: UUID, request_key: UUID, actor: Actor):
             else:
                 note = {"pending":"您的问题已收到，正在等候办理。","completed":"本轮已回复。",
                         "failed":"这次办理暂未完成，可请人工继续。","superseded":"当前事项已更新。"}.get(status, "")
-        return {"status": status, "note": note, "steps": public_steps(row["facts"] if row else [])}
+        facts = (row["facts"] or []) if row else []
+        steps = public_steps(facts)
+        if row and row["activity_id"] and not any(f.get("activity_id")==row["activity_id"] for f in facts):
+            label = LABELS[row["tool"]]
+            steps.append(dict(tool=row["tool"],label=label,subject=row["subject"],state="running",
+                              note="等待工具回执",failed=False))
+            note = "正在" + label + "…"
+        return {"status": status, "note": note, "steps": steps}
+
+
+@app.get(BASE + "/{cid}/progress/{request_key}/events")
+def progress_events(cid: UUID, request_key: UUID, request: Request, actor: Actor):
+    import os
+    import psycopg
+    from psycopg import sql
+    from .buyer_progress import progress_channel
+
+    with transaction() as cur:
+        owned(cur,cid,actor)
+    token = request.cookies.get("demo_session")
+    def updates():
+        with psycopg.connect(os.environ["SERVICE_DATABASE_URL"],autocommit=True) as listener:
+            listener.execute(sql.SQL("LISTEN {}").format(sql.Identifier(progress_channel(request_key))))
+            previous = None
+            while True:
+                try:
+                    state = buyer_progress(cid,request_key,identity(token))
+                except HTTPException:
+                    return
+                if state != previous:
+                    yield "event: progress\ndata: " + json.dumps(state,ensure_ascii=False) + "\n\n"
+                    previous = state
+                if state["status"] in ("completed","failed","superseded"):
+                    return
+                # Tool starts wake immediately; a timeout also refreshes model and retry status.
+                for _ in listener.notifies(timeout=0.75,stop_after=1):
+                    pass
+                # Permit the streaming response to observe a disconnected browser even in silence.
+                yield ": tick\n\n"
+    return StreamingResponse(updates(),media_type="text/event-stream",headers={"Cache-Control":"no-cache"})
 
 
 class ReplyFeedback(Input):

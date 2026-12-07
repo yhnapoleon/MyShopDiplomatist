@@ -23,6 +23,12 @@ ALTER TABLE turn ADD COLUMN IF NOT EXISTS failure text;
 ALTER TABLE turn ADD COLUMN IF NOT EXISTS attempts integer NOT NULL DEFAULT 0;
 ALTER TABLE turn ADD COLUMN IF NOT EXISTS available_at timestamptz NOT NULL DEFAULT now();
 CREATE UNIQUE INDEX IF NOT EXISTS dialogue_turn_id ON turn(id);
+-- Updated on an independent connection while the worker holds the turn lock.
+-- The lease and activity IDs distinguish a retry from an already committed call.
+CREATE TABLE IF NOT EXISTS turn_tool_activity (
+    turn_id uuid PRIMARY KEY, lease_id uuid NOT NULL, activity_id uuid NOT NULL,
+    tool text NOT NULL, subject text NOT NULL
+);
 -- Receipts are written independently of the business transaction, including failed attempts.
 CREATE TABLE IF NOT EXISTS turn_model_observation (
     attempt_id uuid PRIMARY KEY, turn_id uuid NOT NULL, model text NOT NULL,

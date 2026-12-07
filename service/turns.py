@@ -10,7 +10,7 @@ from eventsourcing import persistence
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
-from . import tickets, model_stream
+from . import tickets, model_stream, buyer_progress
 from .case_store import ServiceCase, goal_for, instances, load_case
 from .context import assemble_context
 from .db import transaction
@@ -618,6 +618,7 @@ def record_failure(store, job, exc):
                       available_at=now()+%s*interval '1 second' WHERE id=%s""",
             (status, type(exc).__name__, min(job["attempts"], 2), job["id"]),
         )
+        buyer_progress.notify(cur,job["request_key"])
 
 
 def process_turn(store, tid):
@@ -630,7 +631,7 @@ def process_turn(store, tid):
         try:
             if (job.get("work") or {}).get("engine") == "customer-llm-v1":
                 from . import customer_agent
-                token = model_stream.active.set(model_stream.observe(store, job["id"]))
+                token = model_stream.active.set(model_stream.observe(store, job["id"], job["request_key"]))
                 try:
                     customer_agent.process(store, job)
                 finally:

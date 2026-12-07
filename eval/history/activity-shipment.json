@@ -1,0 +1,152 @@
+{
+  "mode": "live",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "shipment",
+      "cid": "801cfb0d-56c5-4fef-836c-6ecd4784dd55",
+      "request_key": "3455bb4f-b6c4-4453-afaf-fa885cf8248c",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "E-101 最近一条扫描是 2026-11-30 08:30，深圳 · 到达转运中心。到 南山站 的下一次扫描已等 169.99 小时，约定 8.0 小时。承运商尚未说明原因。\n跟进单 F-1 · 待处理",
+      "first_progress_ms": 11,
+      "first_to_final_ms": 8561,
+      "final_ms": 8572,
+      "progress_end_ms": 8572,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 11,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1820,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2760,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查找订单\n订单 E-1001\n查到 1 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 4539,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n订单 E-1001\n查到 1 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 5872,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n订单 E-1001\n查到 1 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 6836,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n订单 E-1001\n查到 1 行订单商品\nlist_my_orders"
+          ]
+        },
+        {
+          "ms": 7935,
+          "text": "正在同步本轮办理结果…",
+          "steps": [
+            "已返回 · 查询包裹扫描\n订单 E-1001 · 商品行 1 · 包裹 E-101\nE-101 · 运输中 · 深圳转运中心 · 2026-11-30 08:30\nget_shipment",
+            "已返回 · 查找订单\n订单 E-1001\n查到 1 行订单商品\nlist_my_orders"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "20105caa-4da9-4dae-8315-8529cd744cf2",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10889,
+            "prompt_tokens": 10837,
+            "completion_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 725
+          },
+          "first_delta_ms": 848,
+          "duration_ms": 1062
+        },
+        {
+          "request_id": "87b2391b-c2db-41c5-9774-4660ff6c2d68",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11063,
+            "prompt_tokens": 10986,
+            "completion_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 234
+          },
+          "first_delta_ms": 1109,
+          "duration_ms": 1243
+        },
+        {
+          "request_id": "98bf8ea4-9d9e-4fcb-b85c-900e0465ed1b",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11489,
+            "prompt_tokens": 11332,
+            "completion_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 324
+          },
+          "first_delta_ms": 1302,
+          "duration_ms": 2212
+        },
+        {
+          "request_id": "1ed5e472-622d-4df1-ab34-3c82baa89c7f",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 740,
+            "prompt_tokens": 622,
+            "completion_tokens": 118,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 366
+          },
+          "first_delta_ms": 554,
+          "duration_ms": 1329
+        }
+      ],
+      "known_usage": {
+        "calls": 4,
+        "prompt_tokens": 33777,
+        "completion_tokens": 404,
+        "total_tokens": 34181,
+        "prompt_cache_hit_tokens": 32128,
+        "prompt_cache_miss_tokens": 1649
+      }
+    }
+  ]
+}
