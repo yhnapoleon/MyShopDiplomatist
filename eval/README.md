@@ -32,6 +32,10 @@
 
 每轮客服调用在[业务用量回执](history/business-usage.json)中按会话、答复 ID 和模型请求 ID 对齐，模拟买家用量单列。从源码仓库运行 `python scripts/business_metrics.py --details per-turn.json`，可核对每轮的输入、输出、缓存命中和未命中，以及预览、确认、撤回和工单结果。 [故障与转化链路联测回执](history/business-observation-test.json)单列测试夹具的预期行为。
 
+**固定组的费用集中在哪里。** 按上述导出的四组汇总，以本组 token 总量除以全组总量，再以本组按缓存分档估算的费用除以全组费用。四类会话各占 25%，退款占主客服 token 的 39.20%、估算费用的 37.91%。实际店铺的业务构成会影响这两项占比。
+
+以固定组 R08 为例，客服先试算 72.19 元，再按买家确认登记。按同一档历史高峰价逐轮核算，出预览这一轮占本会话模型费用的 65.80%，确认轮占 34.20%。在 `per-turn.json` 的 `sessions` 里取 R08，逐轮将缓存命中输入、未命中输入与输出 token 分别乘以 0.006、0.30 和 1.20 美元／百万 token，再求和。这个样例定位了预览环节的成本，退款组其他会话可用同一方法复核。[逐请求用量](history/business-usage.json) · [买家原话及两轮账本](history/panel/R.json)
+
 退款成本同题实验覆盖只询价、确认、撤回与改退另一件。[主比较](history/refund-context)按用例保存两版买家对话、卡片、逐轮账本和供应商用量；[R08 反序复验](history/refund-context/reverse)单独统计。从源码仓库运行 `python scripts/refund_context_results.py` 即可按原始回执复算。需要重新调用模型时，配置 `MODULE2_TEST_ADMIN_DSN`、DeepSeek 凭据和项目依赖，运行 `python scripts/compare_refund_context.py R08 R10 R01 change --out .local/refund-main`，再运行 `python scripts/compare_refund_context.py R08 --reverse --out .local/refund-main/reverse`。
 
 [撤销退款后改问尺码](history/refund-context/boundary)单列两版回复及尺码工具的原始查询结果。复现实跑沿用上面的配置，并准备配置说明中的本地 BGE-M3 权重，运行 `python scripts/compare_refund_context.py switch --out .local/refund-main/boundary`。旧订单规格与商品推荐分别检查，推荐需要当前商品的尺码依据。以上实跑命令均会调用模型；离线复算直接使用已保存的回执。

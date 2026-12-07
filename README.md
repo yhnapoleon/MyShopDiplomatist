@@ -4,7 +4,7 @@
 
 一个能陪买家选购、查件、退货和处理争议的电商客服 Agent。买家从“想在柜台装个双屏”开始，客服逐步问清设备和距离，查库存、比整单实付。签收后再回来，客服能找到当时怎么选的、哪件要退、优惠如何分摊，以及人工专席接到了什么材料。
 
-[观看 6 分 53 秒买家实录](https://github.com/yhnapoleon/MyShopDiplomatist/releases/download/v1.1.0/demo.mp4) · [项目复盘](docs/RETRO.md) · [调优记录](docs/TUNING.md) · [配置说明](docs/SETUP.md)
+[观看 6 分 53 秒买家实录](https://github.com/yhnapoleon/MyShopDiplomatist/releases/download/v1.1.0/demo.mp4) · [项目复盘](docs/RETRO.md) · [调优记录](docs/TUNING.md) · [导师反馈专项评测](docs/MENTOR_FEEDBACK.md) · [配置说明](docs/SETUP.md)
 
 </div>
 
@@ -104,6 +104,7 @@ npm.cmd start
 | [设计契约](设计契约) | 接待流程 schema 与两家店的示例 |
 | [scripts](scripts) · [tests](tests) | 启动、复算、产品回归和浏览器录制入口 |
 | [产品需求](docs/PRD.md) · [项目复盘](docs/RETRO.md) | 用户旅程、自动与人工边界、指标、实现与演进 |
+| [导师反馈专项评测](docs/MENTOR_FEEDBACK.md) | 分场景比较每次会话用量、费用与解决依据，核对逐轮信任与交易观测、等待进度和故障恢复 |
 | [调优记录](docs/TUNING.md) · [核验材料](docs/evidence) | 对话错例、工具对照、判分口径与逐题回执 |
 | [商品和政策来源](docs/SOURCES.md) | 厂商资料、货架图文来源、公开规则与演示设定 |
 
