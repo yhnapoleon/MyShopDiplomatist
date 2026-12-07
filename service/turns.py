@@ -577,7 +577,7 @@ def commit_prepared(store, cur, job, prepared):
                 Jsonb(audit["evidence"]),
             ),
         )
-    publish(cur, cid, public)
+    publish(cur, cid, dict(public, completed_request_key=str(job["request_key"])))
     cur.execute(
         "UPDATE turn SET status='completed',context=%s,failure=NULL,lease_id=NULL,lease_until=NULL WHERE id=%s",
         (Jsonb(context), job["id"]),
@@ -608,6 +608,7 @@ def record_failure(store, job, exc):
             status = "failed"
             publish(cur, job["conversation_id"], {
                 "role": "notice", "case_id": str(case.id),
+                "completed_request_key": str(job["request_key"]),
                 "text": ("客服连接暂时没有恢复。这条消息已保留，您可以查看原事项进度，或请人工接着核对。"
                          if isinstance(exc, model_stream.ModelTemporarilyUnavailable)
                          else "这次查询暂未完成。您可以继续询问，或请人工接着核对当前事项。")

@@ -1,0 +1,136 @@
+{
+  "mode": "live",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "shipment",
+      "cid": "988852e5-ced2-4f74-adbf-9375290088b3",
+      "request_key": "aac42197-9b12-4a17-97bd-425adc0c6412",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "E-101 最近一条扫描是 2026-11-30 08:30，深圳 · 到达转运中心。到 南山站 的下一次扫描已等 169.73 小时，约定 8.0 小时。承运商尚未说明原因。\n跟进单 F-1 · 待处理",
+      "first_progress_ms": 13,
+      "first_to_final_ms": 6318,
+      "final_ms": 6331,
+      "progress_end_ms": 6331,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 13,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 1203,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2656,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "查找订单\n已取得回执"
+          ]
+        },
+        {
+          "ms": 4120,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "查询包裹扫描\n已取得回执"
+          ]
+        },
+        {
+          "ms": 5719,
+          "text": "正在同步本轮办理结果…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "查询包裹扫描\n已取得回执"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "20627e56-dac4-4023-9082-cb64e450df5b",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10889,
+            "prompt_tokens": 10837,
+            "completion_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 725
+          },
+          "first_delta_ms": 842,
+          "duration_ms": 1062
+        },
+        {
+          "request_id": "a221283c-3c6a-41a4-ab8d-ea77d772aa52",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11063,
+            "prompt_tokens": 10986,
+            "completion_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 234
+          },
+          "first_delta_ms": 671,
+          "duration_ms": 791
+        },
+        {
+          "request_id": "95211a27-ad9d-455f-8cf6-019177bbdfe1",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11467,
+            "prompt_tokens": 11332,
+            "completion_tokens": 135,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 324
+          },
+          "first_delta_ms": 717,
+          "duration_ms": 1386
+        },
+        {
+          "request_id": "e033b3d3-2b81-4b58-a4b4-eaaacaa4ce98",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 677,
+            "prompt_tokens": 595,
+            "completion_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 339
+          },
+          "first_delta_ms": 755,
+          "duration_ms": 1166
+        }
+      ],
+      "known_usage": {
+        "calls": 4,
+        "prompt_tokens": 33750,
+        "completion_tokens": 346,
+        "total_tokens": 34096,
+        "prompt_cache_hit_tokens": 32128,
+        "prompt_cache_miss_tokens": 1622
+      }
+    }
+  ]
+}

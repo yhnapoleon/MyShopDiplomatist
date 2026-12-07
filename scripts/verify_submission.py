@@ -146,3 +146,28 @@ if __name__ == "__main__":
     assert window["conversion_pct"] == 50 and study["cohort"]["paid_without_recorded_quote"] == 2
     assert any(r["order_paid"] is False and r["quotes"] for r in rows)
     print("Buyer-stage feedback and fixed-window conversion recomputed from the recorded replies, views and orders.")
+
+    streams = {name: load("eval/history/stream-" + name + ".json")["rows"]
+               for name in ("before","controlled","live","live-after")}
+    assert {r["scenario"] for r in streams["live"]} == {"presale","shipment","refund","complaint"}
+    assert [r["scenario"] for r in streams["live-after"]] == ["shipment"]
+    for rows in streams.values():
+        for r in rows:
+            assert r["first_progress_ms"] == r["progress"][0]["ms"] < r["final_ms"]
+            assert r["first_to_final_ms"] == r["final_ms"] - r["first_progress_ms"]
+            assert not r["partial_visible"] and r["reply_seq"] > 0 and r["reply"]
+            assert dict(calculate(r["calls"])) == r["known_usage"]
+            assert all(c["first_delta_ms"] is None or 0 <= c["first_delta_ms"] <= c["duration_ms"]
+                       for c in r["calls"])
+    old = next(r for r in streams["before"] if r["scenario"] == "late_delivery")
+    assert old["progress_end_ms"] < old["final_ms"]
+    for r in streams["controlled"] + streams["live-after"]:
+        assert r["progress_end_ms"] == r["final_ms"]
+    controlled = {r["scenario"]:r for r in streams["controlled"]}
+    assert set(controlled) == {"slow","retry","exhausted","late_delivery"}
+    for label, last in (("retry","stop"),("exhausted","interrupted")):
+        r = controlled[label]
+        assert [c["outcome"] for c in r["calls"]] == ["interrupted",last]
+        assert any("恢复" in p["text"] or "中断" in p["text"] for p in r["progress"])
+    assert "消息已保留" in controlled["exhausted"]["reply"]
+    print("Edge progress timings, streamed model receipts and delayed delivery verified.")

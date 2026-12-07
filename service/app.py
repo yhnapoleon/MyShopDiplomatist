@@ -566,6 +566,9 @@ def buyer_progress(cid: UUID, request_key: UUID, actor: Actor):
         if row:
             if status == "pending" and row["failure"]:
                 note = "连接暂时中断，正在恢复这一轮办理…"
+            elif status == "running" and row["attempts"] > 1 and row["failure"] == "ModelTemporarilyUnavailable":
+                note = ("连接已恢复，客服正在继续核对本轮问题…" if row["generating"] and not row["finished_at"]
+                        else "客服正在继续办理刚才中断的问题…")
             elif status == "running" and row["generating"] and not row["finished_at"]:
                 note = "客服正在整理答复或查询所需资料…"
             elif status == "running":

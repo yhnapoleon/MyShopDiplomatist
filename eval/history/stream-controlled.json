@@ -1,0 +1,261 @@
+{
+  "mode": "controlled",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "slow",
+      "cid": "76795323-a91d-4ba2-9f10-4e479c403e92",
+      "request_key": "d59f2c8b-347b-4a51-8c0b-9a1a2b6d1c47",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 10,
+      "first_to_final_ms": 2859,
+      "final_ms": 2869,
+      "progress_end_ms": 2869,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 10,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 671,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2054,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "d0c10475-de04-44ee-beaa-92119938df48",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 556,
+          "duration_ms": 2260
+        }
+      ],
+      "known_usage": {
+        "calls": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    },
+    {
+      "scenario": "retry",
+      "cid": "5fd05a41-4990-4af6-a2e5-286b9e3df904",
+      "request_key": "cf0d319b-fdc1-4b57-a9a2-057ec9f5a10a",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 6,
+      "first_to_final_ms": 6799,
+      "final_ms": 6805,
+      "progress_end_ms": 6805,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 6,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 670,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2086,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 3487,
+          "text": "连接暂时中断，正在恢复这一轮办理…",
+          "steps": []
+        },
+        {
+          "ms": 4787,
+          "text": "客服正在继续办理刚才中断的问题…",
+          "steps": []
+        },
+        {
+          "ms": 6103,
+          "text": "连接已恢复，客服正在继续核对本轮问题…",
+          "steps": []
+        }
+      ],
+      "attempts": 2,
+      "calls": [
+        {
+          "request_id": "6816c585-c031-49b6-8ce4-57e6b21e123d",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 554,
+          "duration_ms": 2258
+        },
+        {
+          "request_id": "227f8a10-e791-4880-9fe4-b833221112b8",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 554,
+          "duration_ms": 2257
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "missing": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    },
+    {
+      "scenario": "exhausted",
+      "cid": "81f42824-be5a-4d03-b007-aad4b179c03a",
+      "request_key": "db20211c-b405-4ca6-aa91-d69b322b1e99",
+      "status": "failed",
+      "reply_seq": 2,
+      "reply": "客服连接暂时没有恢复。这条消息已保留，您可以查看原事项进度，或请人工接着核对。",
+      "first_progress_ms": 13,
+      "first_to_final_ms": 6023,
+      "final_ms": 6036,
+      "progress_end_ms": 6036,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 13,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 669,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2052,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 3502,
+          "text": "连接暂时中断，正在恢复这一轮办理…",
+          "steps": []
+        },
+        {
+          "ms": 4952,
+          "text": "连接已恢复，客服正在继续核对本轮问题…",
+          "steps": []
+        }
+      ],
+      "attempts": 2,
+      "calls": [
+        {
+          "request_id": "914be423-11d6-44a8-b0d9-f200ad0d5021",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 554,
+          "duration_ms": 2256
+        },
+        {
+          "request_id": "182057d0-aa05-4364-8524-e6d3f26a4250",
+          "model": "deepseek-flash",
+          "outcome": "interrupted",
+          "usage": null,
+          "first_delta_ms": 554,
+          "duration_ms": 2263
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "missing": 2
+      }
+    },
+    {
+      "scenario": "late_delivery",
+      "cid": "2f4d4d5a-0cfa-4655-bb2b-a6fa0f4634e8",
+      "request_key": "12a25941-6c84-4974-a0b8-d62960138ead",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "您好，可以告诉我您需要什么。",
+      "first_progress_ms": 8,
+      "first_to_final_ms": 3405,
+      "final_ms": 3413,
+      "progress_end_ms": 3413,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 8,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 775,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": []
+        },
+        {
+          "ms": 2593,
+          "text": "正在同步本轮办理结果…",
+          "steps": []
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "ea617cee-3407-4d49-ad24-114453a33882",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 15,
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10
+          },
+          "first_delta_ms": 553,
+          "duration_ms": 2257
+        }
+      ],
+      "known_usage": {
+        "calls": 1,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "total_tokens": 15,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 10
+      }
+    }
+  ]
+}

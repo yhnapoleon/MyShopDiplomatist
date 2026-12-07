@@ -1,0 +1,520 @@
+{
+  "mode": "live",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": [
+    {
+      "scenario": "presale",
+      "cid": "2c7ab91f-e71b-4a4c-876f-b2c289ed0cc5",
+      "request_key": "73e325bb-2d5f-408d-addc-63b3cf1596ca",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "两块屏打算放同一幅画面，还是想一边放资料、一边做别的事？",
+      "first_progress_ms": 23,
+      "first_to_final_ms": 3061,
+      "final_ms": 3084,
+      "progress_end_ms": 3420,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 23,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 638,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 1989,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "核对双屏接法与库存\n已取得回执"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "c8a5d8fc-3312-4059-833d-b665e8b03900",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 3727,
+            "prompt_tokens": 3710,
+            "completion_tokens": 17,
+            "prompt_tokens_details": {
+              "cached_tokens": 2944
+            },
+            "prompt_cache_hit_tokens": 2944,
+            "prompt_cache_miss_tokens": 766
+          },
+          "first_delta_ms": 1021,
+          "duration_ms": 1039
+        },
+        {
+          "request_id": "4c61dee9-b37e-4c68-9bbf-ed6dd0c3eb1f",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 10943,
+            "prompt_tokens": 10896,
+            "completion_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 4352
+            },
+            "prompt_cache_hit_tokens": 4352,
+            "prompt_cache_miss_tokens": 6544
+          },
+          "first_delta_ms": 749,
+          "duration_ms": 1074
+        }
+      ],
+      "known_usage": {
+        "calls": 2,
+        "prompt_tokens": 14606,
+        "completion_tokens": 64,
+        "total_tokens": 14670,
+        "prompt_cache_hit_tokens": 7296,
+        "prompt_cache_miss_tokens": 7310
+      }
+    },
+    {
+      "scenario": "shipment",
+      "cid": "ec2f10dc-066d-45a7-9fc8-c088d17ab1b5",
+      "request_key": "d654e8dd-2603-48f8-962d-ae09179c38b0",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "E-101 最近一条扫描是 2026-11-30 08:30，深圳 · 到达转运中心。到 南山站 的下一次扫描已等 169.67 小时，约定 8.0 小时。承运商尚未说明原因。\n跟进单 F-1 · 待处理",
+      "first_progress_ms": 8,
+      "first_to_final_ms": 7138,
+      "final_ms": 7146,
+      "progress_end_ms": 7591,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 8,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 757,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2125,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "查找订单\n已取得回执"
+          ]
+        },
+        {
+          "ms": 3393,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "查询包裹扫描\n已取得回执"
+          ]
+        },
+        {
+          "ms": 4707,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "查询包裹扫描\n已取得回执"
+          ]
+        },
+        {
+          "ms": 6124,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "查询包裹扫描\n已取得回执"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "ae0bad56-ec18-4128-b0c8-3a2171ec119e",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10891,
+            "prompt_tokens": 10839,
+            "completion_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 727
+          },
+          "first_delta_ms": 1031,
+          "duration_ms": 1227
+        },
+        {
+          "request_id": "6ad3e896-2879-42c5-9662-e1b40088b3c3",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11065,
+            "prompt_tokens": 10988,
+            "completion_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 236
+          },
+          "first_delta_ms": 848,
+          "duration_ms": 974
+        },
+        {
+          "request_id": "4882c5f9-8597-461e-80f7-c1d01a776692",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11482,
+            "prompt_tokens": 11334,
+            "completion_tokens": 148,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 326
+          },
+          "first_delta_ms": 705,
+          "duration_ms": 1460
+        },
+        {
+          "request_id": "abbc0152-5ebd-4f74-8587-92454475e7c5",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 500,
+            "prompt_tokens": 489,
+            "completion_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 489
+          },
+          "first_delta_ms": 827,
+          "duration_ms": 902
+        },
+        {
+          "request_id": "5b33573a-5d01-4e6c-9d2f-a3ec12af2350",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 727,
+            "prompt_tokens": 614,
+            "completion_tokens": 113,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 358
+          },
+          "first_delta_ms": 974,
+          "duration_ms": 1517
+        }
+      ],
+      "known_usage": {
+        "calls": 5,
+        "prompt_tokens": 34264,
+        "completion_tokens": 401,
+        "total_tokens": 34665,
+        "prompt_cache_hit_tokens": 32128,
+        "prompt_cache_miss_tokens": 2136
+      }
+    },
+    {
+      "scenario": "refund",
+      "cid": "4695c80c-1a13-4c42-8391-4bd87a216f69",
+      "request_key": "7b7e3779-e116-4e07-aa77-63f235d09577",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "查到了，订单 E-1001 里的「便携充电宝」（黑色，1 件）实付 119.00 元。\n\n按当前状态试算：\n- 可退件数：1 件\n- 预计退款金额：119.00 元，原路退回微信支付\n- 方式：退货退款（商品还在运输途中，需要等商家审核后按指引拒收或寄回）\n- 寄回运费：按本店规则由买家承担；如果是质量问题，商家核实凭证后再确认运费由谁承担\n\n这只是询价，还没有提交申请。需要我帮你正式提交这笔退货退款吗？",
+      "first_progress_ms": 9,
+      "first_to_final_ms": 5488,
+      "final_ms": 5497,
+      "progress_end_ms": 6094,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 9,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 726,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2027,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "查找订单\n已取得回执"
+          ]
+        },
+        {
+          "ms": 3462,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "查找订单\n已取得回执",
+            "核对商品与实付\nE-1001 · 1 行商品",
+            "比较可退金额\n可退 1 件"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "813f4961-1e7a-48aa-98a8-77757543e233",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10898,
+            "prompt_tokens": 10845,
+            "completion_tokens": 53,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 733
+          },
+          "first_delta_ms": 1027,
+          "duration_ms": 1223
+        },
+        {
+          "request_id": "3c88a318-f4ad-4111-a3d6-7695b33c12c7",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11086,
+            "prompt_tokens": 10995,
+            "completion_tokens": 91,
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 243
+          },
+          "first_delta_ms": 779,
+          "duration_ms": 943
+        },
+        {
+          "request_id": "ec76f62b-102f-4d30-bb17-d02eb9ddfe4e",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11617,
+            "prompt_tokens": 11482,
+            "completion_tokens": 135,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 474
+          },
+          "first_delta_ms": 812,
+          "duration_ms": 1439
+        },
+        {
+          "request_id": "9700cfa9-9dfc-4b69-b5cb-796d9e8a7960",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 765,
+            "prompt_tokens": 754,
+            "completion_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 754
+          },
+          "first_delta_ms": 643,
+          "duration_ms": 730
+        }
+      ],
+      "known_usage": {
+        "calls": 4,
+        "prompt_tokens": 34076,
+        "completion_tokens": 290,
+        "total_tokens": 34366,
+        "prompt_cache_hit_tokens": 31872,
+        "prompt_cache_miss_tokens": 2204
+      }
+    },
+    {
+      "scenario": "complaint",
+      "cid": "5de37b55-bc17-480f-a068-5ab72f9fa119",
+      "request_key": "a67a0df1-9eb4-43ec-92ca-c03402863bc2",
+      "status": "completed",
+      "reply_seq": 2,
+      "reply": "已为您登记转交店员，工单号 **TK-1**（履约队列，状态：已登记，待坐席领取）。\n\n先说明我查到的情况：\n- 订单 E-1001：便携充电宝 黑色 ×1，实付 119 元，2026-11-29 下单\n- 包裹 E-101：目前只有一条 2026-11-30 08:30「运输中 · 深圳转运中心」的扫描，之后没有新的轨迹，也没有预计送达时间\n\n也就是说，物流确实停在 11-30 那条扫描上，之后没有进展。工单已带上这些信息，店员领取后会核实包裹去向并跟进处理。工单号 TK-1 可以随时用来查询进度。\n\n如果您希望我在某个时间点前若仍无进展就自动再催一次，告诉我具体日期时间即可，我可以帮您设置包裹复查。",
+      "first_progress_ms": 9,
+      "first_to_final_ms": 7246,
+      "final_ms": 7255,
+      "progress_end_ms": 7643,
+      "partial_visible": false,
+      "progress": [
+        {
+          "ms": 9,
+          "text": "正在接收您的问题…",
+          "steps": []
+        },
+        {
+          "ms": 592,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": []
+        },
+        {
+          "ms": 2059,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "核对商品与实付\nE-1001 · 1 行商品"
+          ]
+        },
+        {
+          "ms": 3443,
+          "text": "客服正在整理答复或查询所需资料…",
+          "steps": [
+            "核对商品与实付\nE-1001 · 1 行商品",
+            "查询包裹扫描\n已取得回执"
+          ]
+        },
+        {
+          "ms": 4793,
+          "text": "正在核对本轮问题和已取得的回执…",
+          "steps": [
+            "核对商品与实付\nE-1001 · 1 行商品",
+            "查询包裹扫描\n已取得回执",
+            "交接工单\n已取得回执"
+          ]
+        }
+      ],
+      "attempts": 1,
+      "calls": [
+        {
+          "request_id": "eb0d2a45-5a62-400a-8861-84d8bb24aea6",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 10887,
+            "prompt_tokens": 10840,
+            "completion_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 10112
+            },
+            "prompt_cache_hit_tokens": 10112,
+            "prompt_cache_miss_tokens": 728
+          },
+          "first_delta_ms": 661,
+          "duration_ms": 818
+        },
+        {
+          "request_id": "9dc1af57-99d4-41a7-9c9c-682f481a8331",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11120,
+            "prompt_tokens": 11043,
+            "completion_tokens": 77,
+            "prompt_tokens_details": {
+              "cached_tokens": 10880
+            },
+            "prompt_cache_hit_tokens": 10880,
+            "prompt_cache_miss_tokens": 163
+          },
+          "first_delta_ms": 752,
+          "duration_ms": 881
+        },
+        {
+          "request_id": "5844dfc9-8479-4df9-b48c-45dc34b84339",
+          "model": "deepseek-flash",
+          "outcome": "tool_calls",
+          "usage": {
+            "total_tokens": 11524,
+            "prompt_tokens": 11365,
+            "completion_tokens": 159,
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 357
+          },
+          "first_delta_ms": 685,
+          "duration_ms": 1194
+        },
+        {
+          "request_id": "7677538b-4142-4aec-802b-b17877537bc0",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 1311,
+            "prompt_tokens": 1252,
+            "completion_tokens": 59,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 868
+          },
+          "first_delta_ms": 579,
+          "duration_ms": 782
+        },
+        {
+          "request_id": "9158af26-d713-488e-89e5-3f31f8f508a2",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 11747,
+            "prompt_tokens": 11559,
+            "completion_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 11392
+            },
+            "prompt_cache_hit_tokens": 11392,
+            "prompt_cache_miss_tokens": 167
+          },
+          "first_delta_ms": 761,
+          "duration_ms": 1713
+        },
+        {
+          "request_id": "0184d155-af68-4146-943c-6d2041dbf68d",
+          "model": "deepseek-flash",
+          "outcome": "stop",
+          "usage": {
+            "total_tokens": 769,
+            "prompt_tokens": 683,
+            "completion_tokens": 86,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 427
+          },
+          "first_delta_ms": 551,
+          "duration_ms": 990
+        }
+      ],
+      "known_usage": {
+        "calls": 6,
+        "prompt_tokens": 46742,
+        "completion_tokens": 616,
+        "total_tokens": 47358,
+        "prompt_cache_hit_tokens": 44032,
+        "prompt_cache_miss_tokens": 2710
+      }
+    }
+  ]
+}

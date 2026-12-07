@@ -182,6 +182,7 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
   const pending = useRef(null);
   const inFlight = useRef(false);
   const keyboardStep = useRef(null);
+  const syncMessages = useRef(null);
   const [watchKey,setWatchKey]=useState(null),[steps,setSteps]=useState([]),[progressNote,setProgressNote]=useState('');
   const actorShop = actor?.merchant || defaults.merchant;
   const cases = current?.cases || [];
@@ -273,18 +274,29 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
           refreshing = false;
         }
       }
-      stream.onmessage = event => {
+      function acceptRows(batch) {
         if (!alive) return;
-        const row = JSON.parse(event.data);
-        if (row.seq <= after) return;
-        after = row.seq;
-        setEvents(prev => [...prev, row]);
+        const fresh = batch.filter(row=>row.seq>after);
+        if (!fresh.length) return;
+        after = fresh.at(-1).seq;
+        setEvents(prev => [...prev, ...fresh]);
+        setWatchKey(key => fresh.some(row=>row.completed_request_key===key) ? null : key);
         refresh();
+      }
+      stream.onmessage = event => acceptRows([JSON.parse(event.data)]);
+      syncMessages.current = async () => {
+        // The turn may be complete before its event stream has delivered the reply.
+        let page;
+        do {
+          page = await api(path+'/messages?after_seq='+after);
+          if (!alive) return;
+          acceptRows(page.events);
+        } while (page.events.length===100);
       };
     }
     readRecent();
     load().catch(e => { if (alive) { setError(e.message); setLoading(false); } });
-    return () => { alive = false; stream?.close(); };
+    return () => { alive = false; syncMessages.current=null; stream?.close(); };
   }, [actor, requestedId]);
   useEffect(()=>{
     if(!loading&&linkedCase){
@@ -313,8 +325,14 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
     let alive=true,timer;
     async function poll(){
       try{const r=await api(base+'/'+cid+'/progress/'+watchKey);if(!alive)return;
-        setSteps(r.steps);setProgressNote(r.note);
-        if(['completed','failed','superseded'].includes(r.status)){setWatchKey(null);return;}}
+        setSteps(r.steps);
+        if(['completed','failed','superseded'].includes(r.status)){
+          setProgressNote('正在同步本轮办理结果…');
+          await syncMessages.current?.();
+          if(alive)setWatchKey(key=>key===watchKey?null:key);
+          return;
+        }
+        setProgressNote(r.note);}
       catch(e){if(e.status===404)return;}
       if(alive)timer=setTimeout(poll,1100);
     }

@@ -1263,6 +1263,7 @@ def process(store, job):
                 kind=case.kind,
                 version=case.revision,
                 author="customer_llm",
+                completed_request_key=str(job["request_key"]),
                 checks_performed=public_steps(work.get("facts")),
                 model=receipt["model"],
                 model_request_id=receipt["request_id"],
