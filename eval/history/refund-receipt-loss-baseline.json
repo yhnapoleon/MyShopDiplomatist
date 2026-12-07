@@ -1,0 +1,76 @@
+{
+  "source_commit": "7b70c833a941512ad4feec8e7ff05a14d5e151b5",
+  "mode": "after",
+  "http_status_at_server": 202,
+  "notice": "与客服的连接暂时中断，输入已保留。可以重新发送同一条消息，系统会核对已有办理记录。",
+  "ledger": [
+    {
+      "operation": "a3b7fc66-a701-4a5e-aba2-112c96e688cc",
+      "preview": "3262ebcc-fa3b-4c39-ad1c-55d37fe27c4a",
+      "order_ref": "E-70001",
+      "amount_cents": 7131,
+      "funds_status": "not_started"
+    }
+  ],
+  "usage": {
+    "attempts": [
+      {
+        "input_seq": 1,
+        "request_id": "f04d5b8f-3538-4e6f-bda4-d9f8a38843b8",
+        "usage": {
+          "total_tokens": 3250,
+          "prompt_tokens": 3217,
+          "completion_tokens": 33,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 1169
+        },
+        "model": "deepseek-flash",
+        "outcome": "tool_calls"
+      },
+      {
+        "input_seq": 1,
+        "request_id": "b83b2c5e-d0f6-4363-aad9-f8328c114d1d",
+        "usage": {
+          "total_tokens": 3065,
+          "prompt_tokens": 3024,
+          "completion_tokens": 41,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 1360
+        },
+        "model": "deepseek-flash",
+        "outcome": "stop"
+      },
+      {
+        "input_seq": 1,
+        "request_id": "982b4f67-c421-4604-a553-e6185d64bcc8",
+        "usage": {
+          "total_tokens": 3234,
+          "prompt_tokens": 3131,
+          "completion_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 2944
+          },
+          "prompt_cache_hit_tokens": 2944,
+          "prompt_cache_miss_tokens": 187
+        },
+        "model": "deepseek-flash",
+        "outcome": "stop"
+      }
+    ],
+    "totals": {
+      "calls": 3,
+      "prompt_tokens": 9372,
+      "completion_tokens": 177,
+      "total_tokens": 9549,
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 2716
+    },
+    "usd_peak": 0.001067136
+  }
+}

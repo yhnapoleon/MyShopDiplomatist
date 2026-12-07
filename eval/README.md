@@ -46,3 +46,5 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 ```
 
 [普通数码订单与责任核查](history/store-return-review.json)保存同单报价、退线试算、撤回账本、三组受控购前对话和逐请求模型用量。购前原话作为回放输入，售后请求经真实客服模型；核对买家页面与专席工单中的双方原话。安装 Edge 和项目依赖，准备测试数据库与模型配置后运行 `npm.cmd run build`，再运行 `python scripts/check_store_return_review.py --result .local/store-return-review.json`。该命令使用独立数据库和模拟订单。
+
+[旧版退款断线错例](history/refund-receipt-loss-baseline.json)与[两种断线回执](history/refund-receipt-loss.json)使用普通同单购买场景。Edge 分别在确认请求发出前和服务端实际返回 202 后断开；刷新后核对能否确认、操作号和资金状态，完成寄回与模拟支付，再对照商品占用和支付回执。沿用上节环境，在仓库根目录运行 `python scripts/check_refund_receipt_loss.py --result .local/refund-receipt-loss.json`。归档的模型用量可用 `python scripts/verify_submission.py` 离线复算。

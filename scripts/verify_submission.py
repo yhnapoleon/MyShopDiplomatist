@@ -103,3 +103,26 @@ if __name__ == "__main__":
                     else [review["consultation"][label]["request"]])
         assert all(i in ids for i in expected)
     print("Ordinary basket refund, canceled preview, pre-sale transcripts and per-turn usage verified.")
+
+    baseline = load("eval/history/refund-receipt-loss-baseline.json")
+    assert baseline["http_status_at_server"] == 202 and "重新发送" in baseline["notice"]
+    assert len(baseline["ledger"]) == 1 and baseline["ledger"][0]["amount_cents"] == 7131
+    recovered = load("eval/history/refund-receipt-loss.json")["cases"]
+    assert sorted(row["mode"] for row in recovered) == ["after", "before"]
+    assert len({row["order"] for row in recovered}) == len({row["operation"] for row in recovered}) == 2
+    for row in recovered:
+        op = row["operation"]
+        assert row["refunds_before_refresh"] == int(row["mode"] == "after")
+        assert row["same_key_and_fresh_key_replay"] and row["amount_cents"] == 7131
+        assert row["funds_at_registration"] == "not_started" and row["funds_after_settlement"] == "completed"
+        assert row["claims"] == [dict(operation_id=op, line="2", amount_cents=7131)]
+        assert row["ledger"] == [dict(id=op, preview_id=row["preview"], line="2", quantity=1,
+                                      amount_cents=7131, funds_status="completed")]
+        assert len(row["upstream"]) == 1 and row["upstream"][0]["decision"] == "accepted"
+        assert row["payment_receipt"] and row["payments"] == [dict(event_id=row["payment_receipt"])]
+    for row in [baseline, *recovered]:
+        usage = row["usage"]
+        assert {call["input_seq"] for call in usage["attempts"]} == {1}
+        totals = calculate(usage["attempts"])
+        assert dict(totals) == usage["totals"] and peak_usd(totals) == usage["usd_peak"]
+    print("Lost confirmation responses verified against the buyer view, unit claim and simulated payment.")

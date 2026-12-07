@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 
-const [origin, cid] = process.argv.slice(2);
+import {checkReceiptLoss} from './refund_receipt_loss.mjs';
+const [origin, cid, lossMode] = process.argv.slice(2);
 const browser = await chromium.launch({channel:'msedge'});
 async function checkout() {
   const buyer = await browser.newContext(), page = await buyer.newPage();
@@ -58,6 +59,12 @@ async function checkout() {
   for(const value of ['71.31','206.69','7.69','278.00','低于','保留其余商品的成交优惠'])assert(terms.includes(value),terms);
   await card.getByRole('button',{name:'核对这件商品的退款申请'}).click();
   await page.getByRole('button',{name:'取消预览',exact:true}).last().waitFor();
+  if (lossMode) {
+    const result = await checkReceiptLoss({origin,cid,page,buyer,merchant,visit,post,mode:lossMode});
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify(result));
+    return;
+  }
   await say('算了，这根线我留下，这份申请撤掉吧。');
   await page.waitForFunction(()=>document.body.innerText.includes('已撤销')||document.body.innerText.includes('已取消'),{},{timeout:90000});
   const events=(await (await buyer.request.get(origin+'/v1/conversations/'+cid+'/messages')).json()).events;

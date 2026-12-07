@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "mode": "after",
+      "order": "E-70003",
+      "preview": "98e0e0bc-d5c1-4a9f-b177-028e63b1d5d9",
+      "operation": "6df36dc2-d3f2-4456-ab6b-73ded1232cae",
+      "notice": "已核对，这份退款申请已登记。请在「当前售后申请」查看操作号和资金进度。",
+      "refunds_before_refresh": 1,
+      "amount_cents": 7131,
+      "funds_at_registration": "not_started",
+      "funds_after_settlement": "completed",
+      "payment_receipt": "store-6df36dc2-d3f2-4456-ab6b-73ded1232cae-funds_completed",
+      "same_key_and_fresh_key_replay": true,
+      "ledger": [
+        {
+          "id": "6df36dc2-d3f2-4456-ab6b-73ded1232cae",
+          "preview_id": "98e0e0bc-d5c1-4a9f-b177-028e63b1d5d9",
+          "line": "2",
+          "quantity": 1,
+          "amount_cents": 7131,
+          "funds_status": "completed"
+        }
+      ],
+      "claims": [
+        {
+          "operation_id": "6df36dc2-d3f2-4456-ab6b-73ded1232cae",
+          "line": "2",
+          "amount_cents": 7131
+        }
+      ],
+      "upstream": [
+        {
+          "upstream_ref": "AS-E9F3E60203484921844BC16066DAC98B",
+          "decision": "accepted"
+        }
+      ],
+      "payments": [
+        {
+          "event_id": "store-6df36dc2-d3f2-4456-ab6b-73ded1232cae-funds_completed"
+        }
+      ],
+      "usage": {
+        "attempts": [
+          {
+            "input_seq": 1,
+            "request_id": "1c940725-d08c-4327-bc6e-97f17c1dd538",
+            "usage": {
+              "total_tokens": 3246,
+              "prompt_tokens": 3213,
+              "completion_tokens": 33,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "prompt_cache_hit_tokens": 2048,
+              "prompt_cache_miss_tokens": 1165
+            },
+            "model": "deepseek-flash",
+            "outcome": "tool_calls"
+          },
+          {
+            "input_seq": 1,
+            "request_id": "f8587651-4ccb-4cfe-b44c-0658a0217e84",
+            "usage": {
+              "total_tokens": 3061,
+              "prompt_tokens": 3020,
+              "completion_tokens": 41,
+              "prompt_tokens_details": {
+                "cached_tokens": 1664
+              },
+              "prompt_cache_hit_tokens": 1664,
+              "prompt_cache_miss_tokens": 1356
+            },
+            "model": "deepseek-flash",
+            "outcome": "stop"
+          },
+          {
+            "input_seq": 1,
+            "request_id": "5af34fa1-332f-4d60-a8a3-9b08018190d0",
+            "usage": {
+              "total_tokens": 3228,
+              "prompt_tokens": 3127,
+              "completion_tokens": 101,
+              "prompt_tokens_details": {
+                "cached_tokens": 2944
+              },
+              "prompt_cache_hit_tokens": 2944,
+              "prompt_cache_miss_tokens": 183
+            },
+            "model": "deepseek-flash",
+            "outcome": "stop"
+          }
+        ],
+        "totals": {
+          "calls": 3,
+          "prompt_tokens": 9360,
+          "completion_tokens": 175,
+          "total_tokens": 9535,
+          "prompt_cache_hit_tokens": 6656,
+          "prompt_cache_miss_tokens": 2704
+        },
+        "usd_peak": 0.001061136
+      }
+    },
+    {
+      "mode": "before",
+      "order": "E-70004",
+      "preview": "4f90f902-49ff-455b-ae6b-7bae2b8a66aa",
+      "operation": "b2cc5618-02f1-4633-80ce-29e085e9563b",
+      "notice": "尚未查到这份申请的登记记录。核对退款金额后，可以再次点击「确认申请」。",
+      "refunds_before_refresh": 0,
+      "amount_cents": 7131,
+      "funds_at_registration": "not_started",
+      "funds_after_settlement": "completed",
+      "payment_receipt": "store-b2cc5618-02f1-4633-80ce-29e085e9563b-funds_completed",
+      "same_key_and_fresh_key_replay": true,
+      "ledger": [
+        {
+          "id": "b2cc5618-02f1-4633-80ce-29e085e9563b",
+          "preview_id": "4f90f902-49ff-455b-ae6b-7bae2b8a66aa",
+          "line": "2",
+          "quantity": 1,
+          "amount_cents": 7131,
+          "funds_status": "completed"
+        }
+      ],
+      "claims": [
+        {
+          "operation_id": "b2cc5618-02f1-4633-80ce-29e085e9563b",
+          "line": "2",
+          "amount_cents": 7131
+        }
+      ],
+      "upstream": [
+        {
+          "upstream_ref": "AS-3F5403D3BD8E42279224746127287FD8",
+          "decision": "accepted"
+        }
+      ],
+      "payments": [
+        {
+          "event_id": "store-b2cc5618-02f1-4633-80ce-29e085e9563b-funds_completed"
+        }
+      ],
+      "usage": {
+        "attempts": [
+          {
+            "input_seq": 1,
+            "request_id": "cb8284a0-b268-419f-977f-ed25c3930d2e",
+            "usage": {
+              "total_tokens": 3246,
+              "prompt_tokens": 3213,
+              "completion_tokens": 33,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "prompt_cache_hit_tokens": 2048,
+              "prompt_cache_miss_tokens": 1165
+            },
+            "model": "deepseek-flash",
+            "outcome": "tool_calls"
+          },
+          {
+            "input_seq": 1,
+            "request_id": "3b72a53c-ee1c-400c-801f-444840cf677c",
+            "usage": {
+              "total_tokens": 3061,
+              "prompt_tokens": 3020,
+              "completion_tokens": 41,
+              "prompt_tokens_details": {
+                "cached_tokens": 1664
+              },
+              "prompt_cache_hit_tokens": 1664,
+              "prompt_cache_miss_tokens": 1356
+            },
+            "model": "deepseek-flash",
+            "outcome": "stop"
+          },
+          {
+            "input_seq": 1,
+            "request_id": "f7727b44-f1db-4be6-883d-76d241e1fa65",
+            "usage": {
+              "total_tokens": 3218,
+              "prompt_tokens": 3127,
+              "completion_tokens": 91,
+              "prompt_tokens_details": {
+                "cached_tokens": 2944
+              },
+              "prompt_cache_hit_tokens": 2944,
+              "prompt_cache_miss_tokens": 183
+            },
+            "model": "deepseek-flash",
+            "outcome": "stop"
+          }
+        ],
+        "totals": {
+          "calls": 3,
+          "prompt_tokens": 9360,
+          "completion_tokens": 165,
+          "total_tokens": 9525,
+          "prompt_cache_hit_tokens": 6656,
+          "prompt_cache_miss_tokens": 2704
+        },
+        "usd_peak": 0.001049136
+      }
+    }
+  ]
+}

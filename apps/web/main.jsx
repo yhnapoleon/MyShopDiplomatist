@@ -322,6 +322,30 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
     return ()=>{alive=false;clearTimeout(timer);};
   },[cid,watchKey]);
 
+  async function recoverConfirmation(command) {
+    const preview = command.preview_id || command.reply_to_preview;
+    const conversation = base + '/' + cid;
+    try {
+      const snapshot = await api(conversation + '/current?view=instances');
+      setCurrent(prev => !prev || snapshot.seq >= prev.seq ? snapshot : prev);
+      const state = snapshot.cases.find(item => item.id === command.case_id)?.state;
+      if (state?.refund_preview?.id === preview) {
+        return '尚未查到这份申请的登记记录。核对退款金额后，可以再次点击「确认申请」。';
+      }
+      if (state?.operation_id) {
+        const info = await api(conversation + '/tools/get_after_sale', {operation_id:state.operation_id});
+        if (info.preview_id === preview) {
+          setSale(info);
+          pending.current = null;
+          return '已核对，这份退款申请已登记。请在「当前售后申请」查看操作号和资金进度。';
+        }
+      }
+    } catch {
+      // A second network failure leaves the outcome unknown.
+    }
+    return '确认回执未送达。请在网络恢复后刷新本单，核对当前售后申请。';
+  }
+
   async function send(command, {fromDraft = false, endpoint = command.action ? '/actions' : '/messages'} = {}) {
     if (!canSend || inFlight.current) return;
     const trigger=document.activeElement;
@@ -354,7 +378,11 @@ function Shop({actor, requestedId, identify, open, authBusy, authError}) {
       keyboardStep.current=null;
       setWatchKey(null);
       if (e.status && e.status < 500) pending.current = null;
-      setError(!e.status || e.status>=500 ? '与客服的连接暂时中断，输入已保留。可以重新发送同一条消息，系统会核对已有办理记录。' : e.message);
+      if ((!e.status || e.status>=500) && (command.action==='confirm_refund' || command.reply_to_preview)) {
+        setError(await recoverConfirmation(command));
+      } else {
+        setError(!e.status || e.status>=500 ? '与客服的连接暂时中断，输入已保留。可以重新发送同一条消息，系统会核对已有办理记录。' : e.message);
+      }
       if (e.status === 409) {
         try {
           const snapshot = await api(base + '/' + cid + '/current?view=instances');
