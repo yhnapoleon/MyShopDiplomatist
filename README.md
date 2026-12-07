@@ -28,6 +28,8 @@
 
 点击确认退款后遇到断线，页面会按本次预览核对登记结果。买家刷新可接着办，也能用原操作号查到资金进度。[退款断线实测](eval/history/refund-receipt-loss.json)
 
+解决率按买家的事项追踪。固定目标里，有终态证据的占 68.75%；退款登记继续追到支付完成，人工交接继续追到坐席公开办结，买家重开后重新计入待处理。[分场景结果与口径](docs/TUNING.md#拿到工单号后问题解决了吗) · [逐项回执](eval/history/resolution.json)
+
 买家可以逐条评价客服答复，也能在订单页评价报价、付款、物流、退款和工单记录。逐轮导出可查看评价覆盖、自报信任、普通标价与两类报价的固定窗付款情况。[指标口径与试用导出](docs/BUYER_METRICS.md) · [Edge 受控回放](eval/history/buyer-trust-conversion.json)
 
 买家问“E-1001 的充电宝到哪儿了”，聊天框会显示客服正在查哪个订单、哪行商品，以及调用的工具。查到包裹后，扫描地点和时间随回执出现；快速完成的查询也保留在答复下方的“本轮办理过程”。进度推送中断时页面自动轮询，最终消息晚到时按请求号补读。[真实物流查询时间线](eval/history/activity-shipment.json) · [慢查询、失败与断线回放](eval/history/tool-activity.json) · [四类业务计时](eval/history/stream-live.json)

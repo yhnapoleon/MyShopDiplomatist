@@ -189,3 +189,10 @@ if __name__ == "__main__":
     assert any(p["ms"] < shipment["final_ms"] and any("get_shipment" in s and "E-101" in s
                for s in p["steps"]) for p in shipment["progress"])
     print("Live shipment receipt and browser-visible running, failed and polling states verified.")
+
+    from resolution_metrics import panel
+    from check_resolution import verify as verify_resolution
+    resolution = load("eval/history/resolution.json")
+    assert resolution["panel"] == panel()
+    verify_resolution(resolution["lifecycle"])
+    print("Resolution audited per frozen goal and checked against buyer, desk and payment receipts.")

@@ -28,6 +28,7 @@ def reply_stage(payload, case_kind):
 
 
 def observe(db, cid):
+    from resolution_metrics import observe_cases
     turns = db.execute(
         """SELECT id,input_seq,status,attempts FROM turn WHERE conversation_id=%s
                           ORDER BY input_seq""",
@@ -138,6 +139,7 @@ def observe(db, cid):
     quotes.sort(key=lambda q: (q["seq"], q["recorded_at"] is not None, q["recorded_at"]))
     return dict(
         conversation=str(cid),
+        case_resolution=observe_cases(db,cid),
         events=timeline,
         order_cards=cards,
         quotes=quotes,
@@ -323,6 +325,8 @@ if __name__ == "__main__":
         as_of = db.execute("SELECT transaction_timestamp() AS at").fetchone()["at"]
         rows = [observe(db, cid) for cid in dict.fromkeys(args.conversation)]
         summary = cohort(rows)
+        from resolution_metrics import case_cohort
+        summary["case_resolution"] = dict(as_of=as_of, **case_cohort(rows))
         summary.update(conversion_windows(rows, args.window_hours, as_of))
         print(
             json.dumps(

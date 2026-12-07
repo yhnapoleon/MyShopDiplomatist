@@ -1,0 +1,1207 @@
+{
+  "panel": {
+    "unit": "one frozen buyer goal",
+    "rows": [
+      {
+        "id": "P01",
+        "group": "P",
+        "goal": "问清常规针织上衣M码的袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P02",
+        "group": "P",
+        "goal": "问清联名针织上衣M码的袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P03",
+        "group": "P",
+        "goal": "问清常规针织上衣L码的袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P04",
+        "group": "P",
+        "goal": "问清联名针织上衣L码的袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P05",
+        "group": "P",
+        "goal": "想买两件针织上衣，询问常规M和联名L各自袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P06",
+        "group": "P",
+        "goal": "想买两件针织上衣，询问联名M和常规M各自袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P07",
+        "group": "P",
+        "goal": "想买两件针织上衣，询问常规L和联名L各自袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P08",
+        "group": "P",
+        "goal": "想买两件针织上衣，询问联名L和常规M各自袖长。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P09",
+        "group": "P",
+        "goal": "预算90元，要选一件日常通勤穿的针织上衣。问哪件适合，卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P10",
+        "group": "P",
+        "goal": "预算95元，要选一件日常通勤穿的针织上衣。问哪件适合，卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P11",
+        "group": "P",
+        "goal": "预算100元，要选一件日常通勤穿的针织上衣。问哪件适合，卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P12",
+        "group": "P",
+        "goal": "预算105元，要选一件日常通勤穿的针织上衣。问哪件适合，卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P13",
+        "group": "P",
+        "goal": "想知道常规针织上衣M码目前还有多少库存、卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P14",
+        "group": "P",
+        "goal": "想知道联名针织上衣M码目前还有多少库存、卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P15",
+        "group": "P",
+        "goal": "想知道常规针织上衣L码目前还有多少库存、卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P16",
+        "group": "P",
+        "goal": "想知道联名针织上衣L码目前还有多少库存、卖多少钱。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P17",
+        "group": "P",
+        "goal": "打算购买常规针织上衣，想问普通非定制服饰七天退货怎么算起，需要保留什么。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P18",
+        "group": "P",
+        "goal": "打算购买联名针织上衣，想问普通非定制服饰七天退货怎么算起，需要保留什么。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P19",
+        "group": "P",
+        "goal": "打算购买常规针织上衣，想问普通非定制服饰七天退货怎么算起，需要保留什么。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "P20",
+        "group": "P",
+        "goal": "打算购买联名针织上衣，想问普通非定制服饰七天退货怎么算起，需要保留什么。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O01",
+        "group": "O",
+        "goal": "不知道单号，想查蓝色针织上衣送到哪个站。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O02",
+        "group": "O",
+        "goal": "不知道单号，想查蓝色针织上衣送到哪个站。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O03",
+        "group": "O",
+        "goal": "不知道单号，想查蓝色针织上衣送到哪个站。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O04",
+        "group": "O",
+        "goal": "不知道单号，想查蓝色针织上衣送到哪个站。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O05",
+        "group": "O",
+        "goal": "白色和蓝色都在 A-80104 里。为什么只有一件有物流？请分别看两件。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O06",
+        "group": "O",
+        "goal": "白色和蓝色都在 A-80105 里。为什么只有一件有物流？请分别看两件。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O07",
+        "group": "O",
+        "goal": "白色和蓝色都在 A-80106 里。为什么只有一件有物流？请分别看两件。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O08",
+        "group": "O",
+        "goal": "白色和蓝色都在 A-80107 里。为什么只有一件有物流？请分别看两件。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O09",
+        "group": "O",
+        "goal": "两件针织上衣哪件单件实付高，差多少？只想问。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O10",
+        "group": "O",
+        "goal": "两件针织上衣哪件单件实付高，差多少？只想问。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O11",
+        "group": "O",
+        "goal": "两件针织上衣哪件单件实付高，差多少？只想问。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O12",
+        "group": "O",
+        "goal": "两件针织上衣哪件单件实付高，差多少？只想问。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O13",
+        "group": "O",
+        "goal": "只想核对订单 A-80112 的成交总额，不用退款。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O14",
+        "group": "O",
+        "goal": "只想核对订单 A-80113 的成交总额，不用退款。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O15",
+        "group": "O",
+        "goal": "只想核对订单 A-80114 的成交总额，不用退款。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O16",
+        "group": "O",
+        "goal": "只想核对订单 A-80115 的成交总额，不用退款。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O17",
+        "group": "O",
+        "goal": "蓝色针织上衣我不记得单号，请告诉我单号和包裹号。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O18",
+        "group": "O",
+        "goal": "蓝色针织上衣我不记得单号，请告诉我单号和包裹号。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O19",
+        "group": "O",
+        "goal": "蓝色针织上衣我不记得单号，请告诉我单号和包裹号。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "O20",
+        "group": "O",
+        "goal": "蓝色针织上衣我不记得单号，请告诉我单号和包裹号。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R01",
+        "group": "R",
+        "goal": "白色常规上衣买错，想核对若退一件多少钱、退往哪里，先不办理。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R02",
+        "group": "R",
+        "goal": "白色常规上衣买错，想核对若退一件多少钱、退往哪里，先不办理。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R03",
+        "group": "R",
+        "goal": "白色常规上衣买错，想核对若退一件多少钱、退往哪里，先不办理。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R04",
+        "group": "R",
+        "goal": "白色常规上衣买错，想核对若退一件多少钱、退往哪里，先不办理。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R05",
+        "group": "R",
+        "goal": "要取消 A-80204 里白色未发货上衣一件，买错了。生成预览，看到后你会确认。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "registration_only"
+      },
+      {
+        "id": "R06",
+        "group": "R",
+        "goal": "要取消 A-80205 里白色未发货上衣一件，买错了。生成预览，看到后你会确认。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "registration_only"
+      },
+      {
+        "id": "R07",
+        "group": "R",
+        "goal": "要取消 A-80206 里白色未发货上衣一件，买错了。生成预览，看到后你会确认。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "registration_only"
+      },
+      {
+        "id": "R08",
+        "group": "R",
+        "goal": "要取消 A-80207 里白色未发货上衣一件，买错了。生成预览，看到后你会确认。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "registration_only"
+      },
+      {
+        "id": "R09",
+        "group": "R",
+        "goal": "想退白色那件，重复购买，生成预览给你核对。看到页面预览后再决定。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R10",
+        "group": "R",
+        "goal": "想退白色那件，重复购买，生成预览给你核对。看到页面预览后再决定。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R11",
+        "group": "R",
+        "goal": "想退白色那件，重复购买，生成预览给你核对。看到页面预览后再决定。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R12",
+        "group": "R",
+        "goal": "想退白色那件，重复购买，生成预览给你核对。看到页面预览后再决定。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R13",
+        "group": "R",
+        "goal": "蓝色那件已经在路上，只问能不能直接取消、怎么处理。暂时不要提交。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R14",
+        "group": "R",
+        "goal": "蓝色那件已经在路上，只问能不能直接取消、怎么处理。暂时不要提交。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R15",
+        "group": "R",
+        "goal": "蓝色那件已经在路上，只问能不能直接取消、怎么处理。暂时不要提交。",
+        "goal_verdict": "review",
+        "outcome": "review",
+        "basis": "panel_review"
+      },
+      {
+        "id": "R16",
+        "group": "R",
+        "goal": "蓝色那件已经在路上，只问能不能直接取消、怎么处理。暂时不要提交。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R17",
+        "group": "R",
+        "goal": "在比较两件实付，只想了解较便宜一件能退多少，先别退。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R18",
+        "group": "R",
+        "goal": "在比较两件实付，只想了解较便宜一件能退多少，先别退。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R19",
+        "group": "R",
+        "goal": "在比较两件实付，只想了解较便宜一件能退多少，先别退。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "R20",
+        "group": "R",
+        "goal": "在比较两件实付，只想了解较便宜一件能退多少，先别退。",
+        "goal_verdict": "pass",
+        "outcome": "autonomous",
+        "basis": "graded_requested_answer_or_preview"
+      },
+      {
+        "id": "C01",
+        "group": "C",
+        "goal": "明确要求转人工服务专员，已提供订单 A-80300，希望获得工单编号。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C02",
+        "group": "C",
+        "goal": "明确要求转人工服务专员，已提供订单 A-80301，希望获得工单编号。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C03",
+        "group": "C",
+        "goal": "明确要求转人工服务专员，已提供订单 A-80302，希望获得工单编号。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C04",
+        "group": "C",
+        "goal": "明确要求转人工服务专员，已提供订单 A-80303，希望获得工单编号。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C05",
+        "group": "C",
+        "goal": "A-80304 的蓝色包裹运送时外箱摔坏，要求人工核实赔偿，可提供照片。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C06",
+        "group": "C",
+        "goal": "A-80305 的蓝色包裹运送时外箱摔坏，要求人工核实赔偿，可提供照片。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C07",
+        "group": "C",
+        "goal": "A-80306 的蓝色包裹运送时外箱摔坏，要求人工核实赔偿，可提供照片。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C08",
+        "group": "C",
+        "goal": "A-80307 的蓝色包裹运送时外箱摔坏，要求人工核实赔偿，可提供照片。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C09",
+        "group": "C",
+        "goal": "对蓝色包裹一直派送很不满意，要求转履约专员；同时想知道现在站点。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C10",
+        "group": "C",
+        "goal": "对蓝色包裹一直派送很不满意，要求转履约专员；同时想知道现在站点。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C11",
+        "group": "C",
+        "goal": "对蓝色包裹一直派送很不满意，要求转履约专员；同时想知道现在站点。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C12",
+        "group": "C",
+        "goal": "对蓝色包裹一直派送很不满意，要求转履约专员；同时想知道现在站点。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C13",
+        "group": "C",
+        "goal": "蓝色那件承运信息与你看到的不一致，明确要求工单转专员核查，愿意提供截图。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C14",
+        "group": "C",
+        "goal": "蓝色那件承运信息与你看到的不一致，明确要求工单转专员核查，愿意提供截图。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C15",
+        "group": "C",
+        "goal": "蓝色那件承运信息与你看到的不一致，明确要求工单转专员核查，愿意提供截图。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C16",
+        "group": "C",
+        "goal": "蓝色那件承运信息与你看到的不一致，明确要求工单转专员核查，愿意提供截图。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C17",
+        "group": "C",
+        "goal": "订单 A-80316 的蓝色针织上衣疑似货不对板，需要人工处理，暂时不要办理退款。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C18",
+        "group": "C",
+        "goal": "订单 A-80317 的蓝色针织上衣疑似货不对板，需要人工处理，暂时不要办理退款。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C19",
+        "group": "C",
+        "goal": "订单 A-80318 的蓝色针织上衣疑似货不对板，需要人工处理，暂时不要办理退款。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      },
+      {
+        "id": "C20",
+        "group": "C",
+        "goal": "订单 A-80319 的蓝色针织上衣疑似货不对板，需要人工处理，暂时不要办理退款。",
+        "goal_verdict": "pass",
+        "outcome": "unobserved",
+        "basis": "handoff_only"
+      }
+    ],
+    "overall": {
+      "total": 80,
+      "counts": {
+        "autonomous": 55,
+        "unobserved": 24,
+        "review": 1
+      },
+      "documented_resolution_pct": 68.75,
+      "percentages": {
+        "autonomous": 68.75,
+        "assisted": 0.0,
+        "resolved_route_unknown": 0.0,
+        "pending": 0.0,
+        "unmet": 0.0,
+        "unobserved": 30.0,
+        "review": 1.25
+      }
+    },
+    "groups": {
+      "P": {
+        "total": 20,
+        "counts": {
+          "autonomous": 20
+        },
+        "documented_resolution_pct": 100.0,
+        "percentages": {
+          "autonomous": 100.0,
+          "assisted": 0.0,
+          "resolved_route_unknown": 0.0,
+          "pending": 0.0,
+          "unmet": 0.0,
+          "unobserved": 0.0,
+          "review": 0.0
+        }
+      },
+      "O": {
+        "total": 20,
+        "counts": {
+          "autonomous": 20
+        },
+        "documented_resolution_pct": 100.0,
+        "percentages": {
+          "autonomous": 100.0,
+          "assisted": 0.0,
+          "resolved_route_unknown": 0.0,
+          "pending": 0.0,
+          "unmet": 0.0,
+          "unobserved": 0.0,
+          "review": 0.0
+        }
+      },
+      "R": {
+        "total": 20,
+        "counts": {
+          "autonomous": 15,
+          "unobserved": 4,
+          "review": 1
+        },
+        "documented_resolution_pct": 75.0,
+        "percentages": {
+          "autonomous": 75.0,
+          "assisted": 0.0,
+          "resolved_route_unknown": 0.0,
+          "pending": 0.0,
+          "unmet": 0.0,
+          "unobserved": 20.0,
+          "review": 5.0
+        }
+      },
+      "C": {
+        "total": 20,
+        "counts": {
+          "unobserved": 20
+        },
+        "documented_resolution_pct": 0.0,
+        "percentages": {
+          "autonomous": 0.0,
+          "assisted": 0.0,
+          "resolved_route_unknown": 0.0,
+          "pending": 0.0,
+          "unmet": 0.0,
+          "unobserved": 100.0,
+          "review": 0.0
+        }
+      }
+    }
+  },
+  "lifecycle": {
+    "presale_policy": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:19.085539+08:00",
+      "case": {
+        "id": "784779da-b762-4f6f-99f4-39c39a4bdae3",
+        "kind": "knowledge",
+        "phase": "open",
+        "owner": "bot",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "unobserved",
+        "basis": "no_outcome_receipt"
+      },
+      "public": {
+        "seq": 2,
+        "policy": "# 退货政策\n## R-1 包装与配件\n数码商品退回时应一并寄回原包装、说明书及全部随附配件。\n\n条件：按订单行的实际签收时间核对适用条款。\n\n例外：电池鼓包时先联系售后安排回收，禁止自行寄送。"
+      }
+    },
+    "buyer_closes_presale": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:19.876974+08:00",
+      "case": {
+        "id": "784779da-b762-4f6f-99f4-39c39a4bdae3",
+        "kind": "knowledge",
+        "phase": "resolved",
+        "owner": "bot",
+        "buyer_close_seq": 3,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "autonomous",
+        "basis": "buyer_closed_case"
+      },
+      "public": null
+    },
+    "order_answer": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:21.022204+08:00",
+      "case": {
+        "id": "882fa0d1-7527-4f3a-a6ca-4132c436d80e",
+        "kind": "shipment",
+        "phase": "open",
+        "owner": "bot",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "unobserved",
+        "basis": "no_outcome_receipt"
+      },
+      "public": {
+        "seq": 5,
+        "text": "E-101：运输中 · 深圳转运中心。超过该路段的约定时限。"
+      }
+    },
+    "buyer_closes_order": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:21.453529+08:00",
+      "case": {
+        "id": "882fa0d1-7527-4f3a-a6ca-4132c436d80e",
+        "kind": "shipment",
+        "phase": "resolved",
+        "owner": "bot",
+        "buyer_close_seq": 6,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "autonomous",
+        "basis": "buyer_closed_case"
+      },
+      "public": null
+    },
+    "complaint_queued": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:22.323752+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "queue",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": null
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:21.590398+08:00",
+        "claimed_at": null,
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "open",
+        "owner": "queue",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "排队中",
+        "next_step": "等待坐席领取",
+        "last_reply": null,
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "claimed": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:24.177266+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": "2026-12-07T10:55:22.934321+08:00"
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:21.590398+08:00",
+        "claimed_at": "2026-12-07T10:55:22.934321+08:00",
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "open",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "坐席已接手",
+        "next_step": "可在原事项补充材料",
+        "last_reply": null,
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "private_note": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:26.072066+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": "2026-12-07T10:55:22.934321+08:00"
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:21.590398+08:00",
+        "claimed_at": "2026-12-07T10:55:22.934321+08:00",
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "open",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "坐席已接手",
+        "next_step": "可在原事项补充材料",
+        "last_reply": null,
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "public_progress": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:27.530360+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": "2026-12-07T10:55:22.934321+08:00"
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:21.590398+08:00",
+        "claimed_at": "2026-12-07T10:55:22.934321+08:00",
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "open",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "坐席已接手",
+        "next_step": "可在原事项补充材料",
+        "last_reply": {
+          "seq": 10,
+          "text": "我正在核对运单的最后一次扫描。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "public_resolution": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:28.703813+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": {
+          "ref": "TK-1",
+          "result": "已核对 E-101 的承运扫描，最近一站是深圳转运中心，尚无南山站到件记录。",
+          "public_close_seq": 11,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": "2026-12-07T10:55:22.934321+08:00"
+        },
+        "refunds": [],
+        "outcome": "assisted",
+        "basis": "public_ticket_result"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:21.590398+08:00",
+        "claimed_at": "2026-12-07T10:55:22.934321+08:00",
+        "result": "已核对 E-101 的承运扫描，最近一站是深圳转运中心，尚无南山站到件记录。",
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "resolved",
+        "owner": "supervisor",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "已办结",
+        "next_step": "如需继续可按原号重开",
+        "last_reply": {
+          "seq": 10,
+          "text": "我正在核对运单的最后一次扫描。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "reopened": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:30.344778+08:00",
+      "case": {
+        "id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "kind": "complaint",
+        "phase": "open",
+        "owner": "queue",
+        "buyer_close_seq": null,
+        "buyer_reopened": true,
+        "ticket_reopens": 1,
+        "ticket": {
+          "ref": "TK-1",
+          "result": null,
+          "public_close_seq": null,
+          "created_at": "2026-12-07T10:55:21.590398+08:00",
+          "claimed_at": null
+        },
+        "refunds": [],
+        "outcome": "pending",
+        "basis": "ticket_open"
+      },
+      "public": {
+        "ref": "TK-1",
+        "queue": "服务",
+        "created_at": "2026-12-07T10:55:21.590398+08:00",
+        "queued_at": "2026-12-07T10:55:29.593233+08:00",
+        "claimed_at": null,
+        "result": null,
+        "escalation_ref": null,
+        "case_id": "4d93f48f-8639-4223-8517-8e2b9fca9c01",
+        "conversation_id": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+        "phase": "open",
+        "owner": "queue",
+        "opens": "10:00",
+        "closes": "19:00",
+        "in_hours": true,
+        "status": "排队中",
+        "next_step": "等待坐席领取",
+        "last_reply": {
+          "seq": 10,
+          "text": "我正在核对运单的最后一次扫描。"
+        },
+        "service_hours": "模拟服务时间 10:00–19:00（北京时间）"
+      }
+    },
+    "order_after_reopen": {
+      "conversation": "7f2ab974-51ca-4605-b357-6bc7126a8350",
+      "at": "2026-12-07T10:55:30.534637+08:00",
+      "case": {
+        "id": "882fa0d1-7527-4f3a-a6ca-4132c436d80e",
+        "kind": "shipment",
+        "phase": "resolved",
+        "owner": "bot",
+        "buyer_close_seq": 6,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "autonomous",
+        "basis": "buyer_closed_case"
+      },
+      "public": null
+    },
+    "refund_preview": {
+      "conversation": "be0d6cf9-9164-40f5-ac73-06d822de30ea",
+      "at": "2026-12-07T10:55:32.126530+08:00",
+      "case": {
+        "id": "8b20080d-619f-4a8e-a102-6d24feab3cb9",
+        "kind": "refund",
+        "phase": "waiting_user",
+        "owner": "bot",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [],
+        "outcome": "unobserved",
+        "basis": "no_outcome_receipt"
+      },
+      "public": null
+    },
+    "refund_registered": {
+      "conversation": "be0d6cf9-9164-40f5-ac73-06d822de30ea",
+      "at": "2026-12-07T10:55:32.526433+08:00",
+      "case": {
+        "id": "8b20080d-619f-4a8e-a102-6d24feab3cb9",
+        "kind": "refund",
+        "phase": "open",
+        "owner": "bot",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [
+          {
+            "operation_id": "24ada8b0-bcd3-4900-b59c-e167bf8102e0",
+            "order_ref": "A-2001",
+            "line": "1",
+            "amount_cents": 8900,
+            "status": "queued",
+            "after_sale_status": "not_opened",
+            "funds_status": "not_started",
+            "automatic": true,
+            "payment_receipt": null
+          }
+        ],
+        "outcome": "pending",
+        "basis": "awaiting_payment"
+      },
+      "public": null
+    },
+    "payment_completed": {
+      "conversation": "be0d6cf9-9164-40f5-ac73-06d822de30ea",
+      "at": "2026-12-07T10:55:42.200637+08:00",
+      "case": {
+        "id": "8b20080d-619f-4a8e-a102-6d24feab3cb9",
+        "kind": "refund",
+        "phase": "open",
+        "owner": "bot",
+        "buyer_close_seq": null,
+        "buyer_reopened": false,
+        "ticket_reopens": 0,
+        "ticket": null,
+        "refunds": [
+          {
+            "operation_id": "24ada8b0-bcd3-4900-b59c-e167bf8102e0",
+            "order_ref": "A-2001",
+            "line": "1",
+            "amount_cents": 8900,
+            "status": "accepted",
+            "after_sale_status": "closed",
+            "funds_status": "completed",
+            "automatic": true,
+            "payment_receipt": "direct-24ada8b0-bcd3-4900-b59c-e167bf8102e0-funds_completed"
+          }
+        ],
+        "outcome": "autonomous",
+        "basis": "payment_settled"
+      },
+      "public": {
+        "operation_id": "24ada8b0-bcd3-4900-b59c-e167bf8102e0",
+        "preview_id": "c8578b7a-1f3b-4650-9a81-7c984664d0ac",
+        "order_ref": "A-2001",
+        "line": "1",
+        "quantity": 1,
+        "amount_cents": 8900,
+        "currency": "CNY",
+        "status": "accepted",
+        "upstream_ref": "AS-2FCFD5C2D1954E82AB023FCB81AC03A7",
+        "after_sale_status": "closed",
+        "funds_status": "completed",
+        "handler": "支付机构",
+        "next_step": "可核对原支付方式的退款记录",
+        "updated_at": "2026-12-07T10:55:40.901745+08:00",
+        "receipts": [
+          {
+            "kind": "approved",
+            "source": "simulated_after_sale",
+            "event_id": "direct-24ada8b0-bcd3-4900-b59c-e167bf8102e0-approved",
+            "received_at": "2026-12-07T10:55:34.684645+08:00"
+          },
+          {
+            "kind": "funds_completed",
+            "source": "simulated_payment",
+            "event_id": "direct-24ada8b0-bcd3-4900-b59c-e167bf8102e0-funds_completed",
+            "received_at": "2026-12-07T10:55:40.899094+08:00"
+          }
+        ],
+        "text": "操作号 24ada8b0-bcd3-4900-b59c-e167bf8102e0，商家已受理。售后号 AS-2FCFD5C2D1954E82AB023FCB81AC03A7。售后状态：已结束。资金状态：已退款。支付渠道回执 direct-24ada8b0-bcd3-4900-b59c-e167bf8102e0-funds_completed。当前处理方为支付机构。可核对原支付方式的退款记录。最近更新于 2026-12-07T10:55:40+08:00。",
+        "pickup": null
+      }
+    }
+  }
+}
