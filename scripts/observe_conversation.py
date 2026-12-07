@@ -6,9 +6,25 @@ import json
 import os
 from uuid import UUID
 
-import psycopg
-from psycopg.rows import dict_row
 from business_metrics import calculate, peak_usd
+
+
+def reply_stage(payload, case_kind):
+    # Prefer evidence on this reply over the enclosing case (a conversation can switch goals).
+    if payload.get("return_inspection") or payload.get("refund_preview") or payload.get("operation_id"):
+        return "refund"
+    if payload.get("ticket_ref") or case_kind == "complaint":
+        return "complaint"
+    plan = payload.get("display_plan") or {}
+    if plan.get("quote"):
+        return "quote" if plan["quote"].get("items") else "guidance"
+    if plan:
+        return "clarification"
+    if case_kind in ("shipment", "refund"):
+        return case_kind
+    if payload.get("finder") or case_kind == "fit":
+        return "guidance"
+    return "other"
 
 
 def observe(db, cid):
@@ -50,8 +66,10 @@ def observe(db, cid):
     ).fetchone()
     checkout_seq = ((visit or {}).get("shopping_brief") or {}).get("checkout_seq")
     events = db.execute(
-        """SELECT e.seq,e.recorded_at,e.payload,f.choice,f.updated_at AS feedback_at FROM conversation_event e LEFT JOIN reply_feedback f
-                        USING(conversation_id,seq) WHERE e.conversation_id=%s ORDER BY e.seq""",
+        """SELECT e.seq,e.recorded_at,e.payload,f.choice,f.updated_at AS feedback_at,c.kind AS case_kind
+           FROM conversation_event e LEFT JOIN reply_feedback f USING(conversation_id,seq)
+           LEFT JOIN case_view c ON c.conversation_id=e.conversation_id AND c.id::text=e.payload->>'case_id'
+           WHERE e.conversation_id=%s ORDER BY e.seq""",
         (cid,),
     ).fetchall()
     if (
@@ -69,7 +87,8 @@ def observe(db, cid):
             sig.append("agent_reply")
         if p.get("evidence"):
             sig.append("evidence_attached")
-        if (p.get("display_plan") or {}).get("quote", {}):
+        quote = (p.get("display_plan") or {}).get("quote") or {}
+        if quote.get("items") and quote.get("available"):
             sig.append("wiring_quote_offered")
         for field, label in (
             ("refund_preview", "refund_preview"),
@@ -86,6 +105,8 @@ def observe(db, cid):
         row = dict(
             seq=e["seq"], recorded_at=e["recorded_at"], role=p.get("role"), signals=sig
         )
+        if p.get("role") == "agent":
+            row["stage"] = reply_stage(p, e["case_kind"])
         if e["choice"]:
             row["feedback_at"] = e["feedback_at"]
         if e["seq"] in by_seq:
@@ -108,9 +129,18 @@ def observe(db, cid):
         e["payload"].get("author") == "finder_llm" for e in events
     )
     priced = peak is not None and not missing and not legacy and not other_model_replies
+    cards = db.execute("""SELECT stage,subject,seq,recorded_at,viewed_at,choice,feedback_at
+        FROM store_observation WHERE conversation_id=%s ORDER BY recorded_at,stage,subject""",(cid,)).fetchall()
+    quotes = [dict(seq=r["seq"],recorded_at=r["recorded_at"],source="wiring") for r in timeline
+              if "wiring_quote_offered" in r["signals"]]
+    quotes.extend(dict(seq=r["seq"],recorded_at=r["recorded_at"],source="basket")
+                  for r in cards if r["stage"] == "quote")
+    quotes.sort(key=lambda q: (q["seq"], q["recorded_at"] is not None, q["recorded_at"]))
     return dict(
         conversation=str(cid),
         events=timeline,
+        order_cards=cards,
+        quotes=quotes,
         known_usage=dict(counts),
         unknown_usage_attempts=missing + counts["missing"],
         model_scope="customer-llm-v1",
@@ -133,29 +163,72 @@ def observe(db, cid):
     )
 
 
+def stage_trust(rows):
+    result = {}
+    for stage in ("clarification","guidance","item_price","quote","payment","shipment","refund","complaint","other"):
+        replies = [e for r in rows for e in r["events"] if e.get("stage") == stage]
+        cards = [c for r in rows for c in r["order_cards"] if c["stage"] == stage and c["viewed_at"]]
+        samples = {
+            "published_replies": [next((s[9:] for s in e["signals"] if s.startswith("feedback_")),None)
+                                  for e in replies],
+            "viewed_cards": [c["choice"] for c in cards],
+        }
+        result[stage] = {}
+        for surface, choices in samples.items():
+            rated = sum(choice is not None for choice in choices)
+            trust = choices.count("trust")
+            result[stage][surface] = dict(eligible=len(choices),rated=rated,trust=trust,verify=rated-trust,
+                coverage_pct=round(100*rated/len(choices),2) if choices else None,
+                trust_pct=round(100*trust/rated,2) if rated else None)
+    return result
+
+
 def cohort(rows):
     quoted = selected = paid = unknown_order_sequence = 0
     for row in rows:
-        quotes = [
-            e["seq"] for e in row["events"] if "wiring_quote_offered" in e["signals"]
-        ]
+        quotes = row["quotes"]
         if not quotes:
             continue
-        first = min(quotes)
+        first = quotes[0]["seq"]
         quoted += 1
         selected += any(
             e["seq"] > first and "select_offer" in e["signals"] for e in row["events"]
         )
         if row["order_paid"]:
-            if row["checkout_seq"] is None:
+            checkout_seq = row["checkout_seq"]
+            if checkout_seq is None:
                 unknown_order_sequence += 1
-            elif row["checkout_seq"] >= first:
+            elif checkout_seq > first:
                 paid += 1
+            elif checkout_seq == first:
+                if row["checkout_at"] and quotes[0]["recorded_at"]:
+                    paid += datetime.fromisoformat(row["checkout_at"]) >= quotes[0]["recorded_at"]
+                else:
+                    unknown_order_sequence += 1
     replies = sum(r["replies"] for r in rows)
     rated = sum(r["feedback_count"] for r in rows)
     trusted = sum("feedback_trust" in e["signals"] for r in rows for e in r["events"])
+    # Only guided visits have a requirements step. Ordinary baskets enter at quote.
+    asked = supplied = quoted_after_input = 0
+    for row in rows:
+        prompt = next((e["seq"] for e in row["events"] if e.get("stage")=="clarification"),None)
+        if prompt is None:
+            continue
+        asked += 1
+        answer = next((e["seq"] for e in row["events"] if e["seq"]>prompt
+                       and "provide_requirements" in e["signals"]),None)
+        if answer is not None:
+            supplied += 1
+            quoted_after_input += any(q["seq"]>answer and q["source"]=="wiring" for q in row["quotes"])
     return dict(
         conversations=len(rows),
+        guided_requirements=dict(prompted=asked, supplied=supplied, quoted_after_input=quoted_after_input,
+            response_pct=round(100*supplied/asked,2) if asked else None,
+            input_to_quote_pct=round(100*quoted_after_input/supplied,2) if supplied else None),
+        trust_by_stage=stage_trust(rows),
+        first_quote_by_source={source:sum(bool(r["quotes"]) and r["quotes"][0]["source"]==source
+                                 for r in rows) for source in ("basket","wiring")},
+        paid_without_recorded_quote=sum(r["order_paid"] and not r["quotes"] for r in rows),
         quoted=quoted,
         selected_after_quote=selected,
         paid_after_quote=paid,
@@ -175,9 +248,7 @@ def windowed_conversion(rows, hours, as_of):
     """Only mature first quotes with known timestamps enter the denominator."""
     mature = pending = missing = paid = 0
     for row in rows:
-        first = next(
-            (e for e in row["events"] if "wiring_quote_offered" in e["signals"]), None
-        )
+        first = next(iter(row["quotes"]), None)
         if first is None:
             continue
         start = first["recorded_at"]
@@ -206,7 +277,29 @@ def windowed_conversion(rows, hours, as_of):
     )
 
 
+def conversion_windows(rows, hours, as_of):
+    by_source = {}
+    for source in ("basket", "wiring"):
+        group = [r for r in rows if r["quotes"] and r["quotes"][0]["source"] == source]
+        by_source[source] = windowed_conversion(group, hours, as_of)
+    views = {}
+    for stage in ("quote","item_price"):
+        viewed = []
+        for row in rows:
+            cards = [c for c in row["order_cards"] if c["stage"] == stage and c["viewed_at"]]
+            if cards:
+                first = min(cards, key=lambda c: c["viewed_at"])
+                viewed.append(dict(row, quotes=[dict(seq=first["seq"], recorded_at=first["viewed_at"])]))
+        views[stage] = windowed_conversion(viewed,hours,as_of)
+    return dict(fixed_window=windowed_conversion(rows,hours,as_of),
+                window_by_first_quote_source=by_source,
+                window_from_basket_card_view=views["quote"], window_from_item_price_view=views["item_price"])
+
+
 if __name__ == "__main__":
+    import psycopg
+    from psycopg.rows import dict_row
+
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "conversation",
@@ -217,6 +310,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--window-hours",
         type=int,
+        default=24,
         help="Count payments within this many hours of the first quote",
     )
     args = p.parse_args()
@@ -229,10 +323,7 @@ if __name__ == "__main__":
         as_of = db.execute("SELECT transaction_timestamp() AS at").fetchone()["at"]
         rows = [observe(db, cid) for cid in dict.fromkeys(args.conversation)]
         summary = cohort(rows)
-        if args.window_hours is not None:
-            summary["fixed_window"] = windowed_conversion(
-                rows, args.window_hours, as_of
-            )
+        summary.update(conversion_windows(rows, args.window_hours, as_of))
         print(
             json.dumps(
                 dict(cohort=summary, conversations=rows),

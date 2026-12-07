@@ -126,3 +126,23 @@ if __name__ == "__main__":
         totals = calculate(usage["attempts"])
         assert dict(totals) == usage["totals"] and peak_usd(totals) == usage["usd_peak"]
     print("Lost confirmation responses verified against the buyer view, unit claim and simulated payment.")
+
+    from datetime import datetime
+    from observe_conversation import cohort, conversion_windows
+    study = load("eval/history/buyer-trust-conversion.json")["trust_conversion"]
+    rows = study["visits"]
+    assert len({row["conversation"] for row in rows}) == len(rows)
+    for row in rows:
+        for quote in row["quotes"]:
+            quote["recorded_at"] = datetime.fromisoformat(quote["recorded_at"])
+        for card in row["order_cards"]:
+            if card["viewed_at"]:
+                card["viewed_at"] = datetime.fromisoformat(card["viewed_at"])
+    assert cohort(rows) == study["cohort"]
+    window = study["windows"]["fixed_window"]
+    cutoff = datetime.fromisoformat(window["as_of"])
+    windows = conversion_windows(rows, window["hours"], cutoff)
+    assert json.loads(json.dumps(windows, default=str)) == study["windows"]
+    assert window["conversion_pct"] == 50 and study["cohort"]["paid_without_recorded_quote"] == 2
+    assert any(r["order_paid"] is False and r["quotes"] for r in rows)
+    print("Buyer-stage feedback and fixed-window conversion recomputed from the recorded replies, views and orders.")

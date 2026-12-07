@@ -22,6 +22,14 @@ CREATE TABLE IF NOT EXISTS store_visit (
 ALTER TABLE store_visit ADD COLUMN IF NOT EXISTS canceled_before_ship integer NOT NULL DEFAULT 0;
 ALTER TABLE store_visit ADD COLUMN IF NOT EXISTS scenario text;
 ALTER TABLE store_visit ADD COLUMN IF NOT EXISTS simulation_error text;
+CREATE TABLE IF NOT EXISTS store_observation (
+    conversation_id uuid REFERENCES store_visit(conversation_id),
+    stage text NOT NULL, subject text NOT NULL, seq integer NOT NULL,
+    recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    viewed_at timestamptz, feedback_at timestamptz,
+    choice text CHECK (choice IN ('trust','verify')),
+    PRIMARY KEY(conversation_id,stage,subject)
+);
 CREATE TABLE IF NOT EXISTS service_case (
     conversation_id uuid REFERENCES conversation, kind text NOT NULL, id uuid NOT NULL UNIQUE,
     version integer NOT NULL, state jsonb NOT NULL, PRIMARY KEY(conversation_id,kind)

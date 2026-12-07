@@ -1,0 +1,1014 @@
+{
+  "source": "Controlled provider stream and isolated PostgreSQL; simulated buyer actions",
+  "recovery": [
+    {
+      "status": "completed",
+      "attempts": 2,
+      "provider": [
+        "interrupted",
+        "stop"
+      ]
+    },
+    {
+      "status": "failed",
+      "attempts": 2,
+      "provider": [
+        "interrupted",
+        "interrupted"
+      ]
+    }
+  ],
+  "known_usage": {
+    "calls": 1,
+    "prompt_tokens": 10,
+    "completion_tokens": 3,
+    "total_tokens": 13,
+    "prompt_cache_hit_tokens": 6,
+    "prompt_cache_miss_tokens": 4
+  },
+  "missing_usage": 3,
+  "estimated_usd": null,
+  "controlled_cohort": {
+    "conversations": 4,
+    "guided_requirements": {
+      "prompted": 2,
+      "supplied": 2,
+      "quoted_after_input": 2,
+      "response_pct": 100.0,
+      "input_to_quote_pct": 100.0
+    },
+    "trust_by_stage": {
+      "clarification": {
+        "published_replies": {
+          "eligible": 2,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": 0.0,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "guidance": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "item_price": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "quote": {
+        "published_replies": {
+          "eligible": 3,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": 0.0,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "payment": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "shipment": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "refund": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "complaint": {
+        "published_replies": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      },
+      "other": {
+        "published_replies": {
+          "eligible": 1,
+          "rated": 1,
+          "trust": 0,
+          "verify": 1,
+          "coverage_pct": 100.0,
+          "trust_pct": 0.0
+        },
+        "viewed_cards": {
+          "eligible": 0,
+          "rated": 0,
+          "trust": 0,
+          "verify": 0,
+          "coverage_pct": null,
+          "trust_pct": null
+        }
+      }
+    },
+    "first_quote_by_source": {
+      "basket": 0,
+      "wiring": 2
+    },
+    "paid_without_recorded_quote": 1,
+    "quoted": 2,
+    "selected_after_quote": 1,
+    "paid_after_quote": 1,
+    "unknown_order_sequence": 0,
+    "quote_to_paid_pct": 50.0,
+    "eligible_replies": 6,
+    "rated": 1,
+    "trust_votes": 0,
+    "feedback_coverage_pct": 16.67,
+    "trust_among_respondents_pct": 0.0
+  },
+  "funnel_examples": [
+    [
+      {
+        "seq": 1,
+        "signals": [
+          "buyer_input"
+        ]
+      },
+      {
+        "seq": 2,
+        "signals": [
+          "agent_reply"
+        ]
+      },
+      {
+        "seq": 3,
+        "signals": [
+          "provide_requirements"
+        ]
+      },
+      {
+        "seq": 4,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered"
+        ]
+      }
+    ],
+    [
+      {
+        "seq": 1,
+        "signals": [
+          "buyer_input"
+        ]
+      },
+      {
+        "seq": 2,
+        "signals": [
+          "agent_reply"
+        ]
+      },
+      {
+        "seq": 3,
+        "signals": [
+          "provide_requirements"
+        ]
+      },
+      {
+        "seq": 4,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered"
+        ]
+      },
+      {
+        "seq": 5,
+        "signals": [
+          "select_offer"
+        ]
+      },
+      {
+        "seq": 6,
+        "signals": [
+          "agent_reply",
+          "wiring_quote_offered",
+          "order_paid"
+        ]
+      }
+    ]
+  ],
+  "buyer_browser_checked": true,
+  "trust_conversion": {
+    "cohort": {
+      "conversations": 9,
+      "guided_requirements": {
+        "prompted": 3,
+        "supplied": 3,
+        "quoted_after_input": 2,
+        "response_pct": 100.0,
+        "input_to_quote_pct": 66.67
+      },
+      "trust_by_stage": {
+        "clarification": {
+          "published_replies": {
+            "eligible": 3,
+            "rated": 1,
+            "trust": 0,
+            "verify": 1,
+            "coverage_pct": 33.33,
+            "trust_pct": 0.0
+          },
+          "viewed_cards": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          }
+        },
+        "guidance": {
+          "published_replies": {
+            "eligible": 1,
+            "rated": 1,
+            "trust": 1,
+            "verify": 0,
+            "coverage_pct": 100.0,
+            "trust_pct": 100.0
+          },
+          "viewed_cards": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          }
+        },
+        "item_price": {
+          "published_replies": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 2,
+            "rated": 1,
+            "trust": 1,
+            "verify": 0,
+            "coverage_pct": 50.0,
+            "trust_pct": 100.0
+          }
+        },
+        "quote": {
+          "published_replies": {
+            "eligible": 3,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": 0.0,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 2,
+            "rated": 1,
+            "trust": 0,
+            "verify": 1,
+            "coverage_pct": 50.0,
+            "trust_pct": 0.0
+          }
+        },
+        "payment": {
+          "published_replies": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 3,
+            "rated": 1,
+            "trust": 1,
+            "verify": 0,
+            "coverage_pct": 33.33,
+            "trust_pct": 100.0
+          }
+        },
+        "shipment": {
+          "published_replies": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 1,
+            "rated": 1,
+            "trust": 0,
+            "verify": 1,
+            "coverage_pct": 100.0,
+            "trust_pct": 0.0
+          }
+        },
+        "refund": {
+          "published_replies": {
+            "eligible": 2,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": 0.0,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 1,
+            "rated": 1,
+            "trust": 1,
+            "verify": 0,
+            "coverage_pct": 100.0,
+            "trust_pct": 100.0
+          }
+        },
+        "complaint": {
+          "published_replies": {
+            "eligible": 1,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": 0.0,
+            "trust_pct": null
+          },
+          "viewed_cards": {
+            "eligible": 1,
+            "rated": 1,
+            "trust": 0,
+            "verify": 1,
+            "coverage_pct": 100.0,
+            "trust_pct": 0.0
+          }
+        },
+        "other": {
+          "published_replies": {
+            "eligible": 1,
+            "rated": 1,
+            "trust": 0,
+            "verify": 1,
+            "coverage_pct": 100.0,
+            "trust_pct": 0.0
+          },
+          "viewed_cards": {
+            "eligible": 0,
+            "rated": 0,
+            "trust": 0,
+            "verify": 0,
+            "coverage_pct": null,
+            "trust_pct": null
+          }
+        }
+      },
+      "first_quote_by_source": {
+        "basket": 2,
+        "wiring": 2
+      },
+      "paid_without_recorded_quote": 2,
+      "quoted": 4,
+      "selected_after_quote": 1,
+      "paid_after_quote": 2,
+      "unknown_order_sequence": 0,
+      "quote_to_paid_pct": 50.0,
+      "eligible_replies": 11,
+      "rated": 3,
+      "trust_votes": 1,
+      "feedback_coverage_pct": 27.27,
+      "trust_among_respondents_pct": 33.33
+    },
+    "windows": {
+      "fixed_window": {
+        "hours": 24,
+        "as_of": "2026-12-08 11:00:19.890156+08:00",
+        "mature": 4,
+        "awaiting_window": 0,
+        "unknown_time": 0,
+        "paid_in_window": 2,
+        "conversion_pct": 50.0
+      },
+      "window_by_first_quote_source": {
+        "basket": {
+          "hours": 24,
+          "as_of": "2026-12-08 11:00:19.890156+08:00",
+          "mature": 2,
+          "awaiting_window": 0,
+          "unknown_time": 0,
+          "paid_in_window": 1,
+          "conversion_pct": 50.0
+        },
+        "wiring": {
+          "hours": 24,
+          "as_of": "2026-12-08 11:00:19.890156+08:00",
+          "mature": 2,
+          "awaiting_window": 0,
+          "unknown_time": 0,
+          "paid_in_window": 1,
+          "conversion_pct": 50.0
+        }
+      },
+      "window_from_basket_card_view": {
+        "hours": 24,
+        "as_of": "2026-12-08 11:00:19.890156+08:00",
+        "mature": 2,
+        "awaiting_window": 0,
+        "unknown_time": 0,
+        "paid_in_window": 1,
+        "conversion_pct": 50.0
+      },
+      "window_from_item_price_view": {
+        "hours": 24,
+        "as_of": "2026-12-08 11:00:19.890156+08:00",
+        "mature": 2,
+        "awaiting_window": 0,
+        "unknown_time": 0,
+        "paid_in_window": 1,
+        "conversion_pct": 50.0
+      }
+    },
+    "visits": [
+      {
+        "conversation": "c4d45650-d68f-4e3f-88f5-bb13ae9ee54d",
+        "quotes": [],
+        "order_paid": false,
+        "checkout_at": null,
+        "checkout_seq": null,
+        "order_cards": [],
+        "replies": 1,
+        "feedback_count": 1,
+        "events": [
+          {
+            "seq": 1,
+            "recorded_at": "2026-12-07 09:59:45.939796+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 2,
+            "recorded_at": "2026-12-07 09:59:48.257242+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "feedback_verify"
+            ],
+            "stage": "other",
+            "feedback_at": "2026-12-07 09:59:49.640248+08:00"
+          },
+          {
+            "seq": 3,
+            "recorded_at": "2026-12-07 09:59:50.472243+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 09:59:51.735342+08:00",
+            "role": "notice",
+            "signals": []
+          }
+        ]
+      },
+      {
+        "conversation": "f5add9a2-8d0d-4d2c-8429-f0ae29a7b786",
+        "quotes": [],
+        "order_paid": true,
+        "checkout_at": "2026-12-07T09:59:52.817668+08:00",
+        "checkout_seq": 0,
+        "order_cards": [],
+        "replies": 0,
+        "feedback_count": 0,
+        "events": [
+          {
+            "seq": 0,
+            "role": "store",
+            "signals": [
+              "order_paid"
+            ]
+          }
+        ]
+      },
+      {
+        "conversation": "87a2a6c4-82f0-4e7c-9f8a-87ac100590bd",
+        "quotes": [
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 09:59:54.148331+08:00",
+            "source": "wiring"
+          }
+        ],
+        "order_paid": false,
+        "checkout_at": null,
+        "checkout_seq": null,
+        "order_cards": [],
+        "replies": 2,
+        "feedback_count": 0,
+        "events": [
+          {
+            "seq": 1,
+            "recorded_at": "2026-12-07 09:59:53.707469+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 2,
+            "recorded_at": "2026-12-07 09:59:53.799870+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply"
+            ],
+            "stage": "clarification"
+          },
+          {
+            "seq": 3,
+            "recorded_at": "2026-12-07 09:59:54.146143+08:00",
+            "role": "buyer",
+            "signals": [
+              "provide_requirements"
+            ]
+          },
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 09:59:54.148331+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "wiring_quote_offered"
+            ],
+            "stage": "quote"
+          }
+        ]
+      },
+      {
+        "conversation": "397110da-e0ca-42c1-950a-a38cbf987952",
+        "quotes": [
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 09:59:55.356669+08:00",
+            "source": "wiring"
+          },
+          {
+            "seq": 6,
+            "recorded_at": "2026-12-07 09:59:56.109181+08:00",
+            "source": "wiring"
+          }
+        ],
+        "order_paid": true,
+        "checkout_at": "2026-12-07 09:59:56.675528+08",
+        "checkout_seq": 6,
+        "order_cards": [
+          {
+            "stage": "refund",
+            "subject": "796f5af4-9476-4d51-b028-b3d68c706e11",
+            "seq": 14,
+            "recorded_at": "2026-12-07 10:00:38.125791+08:00",
+            "viewed_at": "2026-12-07 10:00:38.126857+08:00",
+            "choice": "trust",
+            "feedback_at": "2026-12-07 10:00:38.296658+08:00"
+          },
+          {
+            "stage": "payment",
+            "subject": "E-70002",
+            "seq": 14,
+            "recorded_at": "2026-12-07 10:00:38.244798+08:00",
+            "viewed_at": "2026-12-07 10:00:38.245673+08:00",
+            "choice": null,
+            "feedback_at": null
+          },
+          {
+            "stage": "complaint",
+            "subject": "TK-1",
+            "seq": 14,
+            "recorded_at": "2026-12-07 10:00:39.091256+08:00",
+            "viewed_at": "2026-12-07 10:00:39.093231+08:00",
+            "choice": "verify",
+            "feedback_at": "2026-12-07 10:00:39.440806+08:00"
+          }
+        ],
+        "replies": 6,
+        "feedback_count": 1,
+        "events": [
+          {
+            "seq": 1,
+            "recorded_at": "2026-12-07 09:59:54.830304+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 2,
+            "recorded_at": "2026-12-07 09:59:54.908036+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "feedback_verify"
+            ],
+            "stage": "clarification",
+            "feedback_at": "2026-12-07 10:00:34.266362+08:00"
+          },
+          {
+            "seq": 3,
+            "recorded_at": "2026-12-07 09:59:55.339018+08:00",
+            "role": "buyer",
+            "signals": [
+              "provide_requirements"
+            ]
+          },
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 09:59:55.356669+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "wiring_quote_offered"
+            ],
+            "stage": "quote"
+          },
+          {
+            "seq": 5,
+            "recorded_at": "2026-12-07 09:59:56.106563+08:00",
+            "role": "buyer",
+            "signals": [
+              "select_offer"
+            ]
+          },
+          {
+            "seq": 6,
+            "recorded_at": "2026-12-07 09:59:56.109181+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "wiring_quote_offered",
+              "order_paid"
+            ],
+            "stage": "quote"
+          },
+          {
+            "seq": 7,
+            "recorded_at": "2026-12-07 09:59:57.184237+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 8,
+            "recorded_at": "2026-12-07 09:59:57.276761+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply"
+            ],
+            "stage": "refund"
+          },
+          {
+            "seq": 9,
+            "recorded_at": "2026-12-07 10:00:34.808599+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 10,
+            "recorded_at": "2026-12-07 10:00:34.830017+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "refund_preview"
+            ],
+            "stage": "refund"
+          },
+          {
+            "seq": 11,
+            "recorded_at": "2026-12-07 10:00:35.184706+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 12,
+            "recorded_at": "2026-12-07 10:00:35.302234+08:00",
+            "role": "notice",
+            "signals": [
+              "operation_record"
+            ]
+          },
+          {
+            "seq": 13,
+            "recorded_at": "2026-12-07 10:00:35.720028+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 14,
+            "recorded_at": "2026-12-07 10:00:35.732826+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "ticket_link"
+            ],
+            "stage": "complaint"
+          }
+        ]
+      },
+      {
+        "conversation": "454b53b6-6be0-40d0-980f-ce9bc279aa2e",
+        "quotes": [
+          {
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:16.733567+08:00",
+            "source": "basket"
+          }
+        ],
+        "order_paid": false,
+        "checkout_at": null,
+        "checkout_seq": null,
+        "order_cards": [
+          {
+            "stage": "quote",
+            "subject": "55f34baf5d8307e033daa469050b4083622697909d170a3fb8d9dc74440b8024",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:16.733567+08:00",
+            "viewed_at": "2026-12-07 10:00:17.286283+08:00",
+            "choice": null,
+            "feedback_at": null
+          }
+        ],
+        "replies": 0,
+        "feedback_count": 0,
+        "events": []
+      },
+      {
+        "conversation": "8cde37d4-fff0-4e3c-824d-417625daef28",
+        "quotes": [
+          {
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:19.890156+08:00",
+            "source": "basket"
+          }
+        ],
+        "order_paid": true,
+        "checkout_at": "2026-12-07T10:00:22.423014+08:00",
+        "checkout_seq": 0,
+        "order_cards": [
+          {
+            "stage": "quote",
+            "subject": "55f34baf5d8307e033daa469050b4083622697909d170a3fb8d9dc74440b8024",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:19.890156+08:00",
+            "viewed_at": "2026-12-07 10:00:20.646499+08:00",
+            "choice": "verify",
+            "feedback_at": "2026-12-07 10:00:21.663776+08:00"
+          },
+          {
+            "stage": "payment",
+            "subject": "E-70003",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:22.818688+08:00",
+            "viewed_at": "2026-12-07 10:00:22.819988+08:00",
+            "choice": "trust",
+            "feedback_at": "2026-12-07 10:00:23.237461+08:00"
+          },
+          {
+            "stage": "shipment",
+            "subject": "P-70003",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:28.275007+08:00",
+            "viewed_at": "2026-12-07 10:00:28.276107+08:00",
+            "choice": "verify",
+            "feedback_at": "2026-12-07 10:00:28.428278+08:00"
+          }
+        ],
+        "replies": 0,
+        "feedback_count": 0,
+        "events": [
+          {
+            "seq": 0,
+            "role": "store",
+            "signals": [
+              "order_paid"
+            ]
+          }
+        ]
+      },
+      {
+        "conversation": "cd9e886e-8062-4f56-a05d-977d743687cb",
+        "quotes": [],
+        "order_paid": false,
+        "checkout_at": null,
+        "checkout_seq": null,
+        "order_cards": [],
+        "replies": 2,
+        "feedback_count": 1,
+        "events": [
+          {
+            "seq": 1,
+            "recorded_at": "2026-12-07 10:00:40.059462+08:00",
+            "role": "buyer",
+            "signals": [
+              "buyer_input"
+            ]
+          },
+          {
+            "seq": 2,
+            "recorded_at": "2026-12-07 10:00:40.216145+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply"
+            ],
+            "stage": "clarification"
+          },
+          {
+            "seq": 3,
+            "recorded_at": "2026-12-07 10:00:40.633208+08:00",
+            "role": "buyer",
+            "signals": [
+              "provide_requirements"
+            ]
+          },
+          {
+            "seq": 4,
+            "recorded_at": "2026-12-07 10:00:40.635194+08:00",
+            "role": "agent",
+            "signals": [
+              "agent_reply",
+              "feedback_trust"
+            ],
+            "stage": "guidance",
+            "feedback_at": "2026-12-07 10:00:42.747031+08:00"
+          }
+        ]
+      },
+      {
+        "conversation": "5d131474-5782-4a29-b4d7-10a3d6b2aaa0",
+        "quotes": [],
+        "order_paid": false,
+        "checkout_at": null,
+        "checkout_seq": null,
+        "order_cards": [
+          {
+            "stage": "item_price",
+            "subject": "st122hd4ku",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:44.990475+08:00",
+            "viewed_at": "2026-12-07 10:00:44.991626+08:00",
+            "choice": null,
+            "feedback_at": null
+          }
+        ],
+        "replies": 0,
+        "feedback_count": 0,
+        "events": []
+      },
+      {
+        "conversation": "d160e582-493b-4b84-bdca-fa81018b5b3a",
+        "quotes": [],
+        "order_paid": true,
+        "checkout_at": "2026-12-07T10:00:47.902072+08:00",
+        "checkout_seq": 0,
+        "order_cards": [
+          {
+            "stage": "item_price",
+            "subject": "st122hd4ku",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:47.219053+08:00",
+            "viewed_at": "2026-12-07 10:00:47.219893+08:00",
+            "choice": "trust",
+            "feedback_at": "2026-12-07 10:00:47.578331+08:00"
+          },
+          {
+            "stage": "payment",
+            "subject": "E-70004",
+            "seq": 0,
+            "recorded_at": "2026-12-07 10:00:48.442593+08:00",
+            "viewed_at": "2026-12-07 10:00:48.443833+08:00",
+            "choice": null,
+            "feedback_at": null
+          }
+        ],
+        "replies": 0,
+        "feedback_count": 0,
+        "events": [
+          {
+            "seq": 0,
+            "role": "store",
+            "signals": [
+              "order_paid"
+            ]
+          }
+        ]
+      }
+    ],
+    "sample": "scripted buyers; Edge UI and local order ledger; maturity clock advanced for verification"
+  }
+}

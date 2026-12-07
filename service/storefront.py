@@ -23,6 +23,12 @@ class Checkout(Selection):
     quote_id: str | None = None
 
 
+class CardObservation(BaseModel):
+    stage: Literal["item_price", "quote", "payment", "shipment", "refund", "complaint"]
+    subject: str = Field(min_length=1, max_length=120)
+    choice: Literal["trust", "verify"] | None = None
+
+
 def checkout_quote(cur, body, actor):
     from hashlib import sha256
     import json
@@ -349,10 +355,46 @@ def register(app, identity):
     @app.post("/v1/store/visits/{cid}/quote")
     def quote(cid:UUID,body:Checkout,actor=Depends(identity)):
         with transaction() as cur:
-            owned(cur,cid,actor)
+            conv = owned(cur,cid,actor,lock=True)
             if actor["merchant"] != "electronics":
                 raise HTTPException(422, "此报价适用于数码店")
-            return checkout_quote(cur, body, actor)
+            cur.execute("SELECT order_ref FROM store_visit WHERE conversation_id=%s", (str(cid),))
+            visit = cur.fetchone()
+            quote = checkout_quote(cur, body, actor)
+            if visit and not visit["order_ref"] and quote["available"] and quote["items"]:
+                cur.execute("""INSERT INTO store_observation(conversation_id,stage,subject,seq)
+                    VALUES (%s,'quote',%s,%s) ON CONFLICT DO NOTHING""",
+                    (str(cid), quote["quote_id"], conv["seq"]))
+            return quote
+
+    @app.post("/v1/store/visits/{cid}/observation")
+    def record_card(cid:UUID, body:CardObservation, actor=Depends(identity)):
+        with transaction() as cur:
+            conv = owned(cur, cid, actor)
+            key = (str(cid), body.stage, body.subject)
+            if body.stage != "quote":
+                visit = read(cur, cid)
+                if not visit:
+                    raise HTTPException(404, "购物记录不存在")
+                subjects = {
+                    "item_price": [body.subject] if CATALOG.get(body.subject, {}).get("shop")==actor["merchant"] and not visit["order_ref"] else [],
+                    "payment": [visit["order_ref"]], "shipment": [visit["package"]],
+                    "refund": [str(r["id"]) for r in visit["refunds"]],
+                    "complaint": [r["ref"] for r in visit["tickets"]],
+                }
+                if body.subject not in subjects[body.stage]:
+                    raise HTTPException(404, "本单未找到该回执")
+                cur.execute("""INSERT INTO store_observation(conversation_id,stage,subject,seq)
+                    VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING""", (*key,conv["seq"]))
+            cur.execute("""UPDATE store_observation SET viewed_at=COALESCE(viewed_at,clock_timestamp()),
+                feedback_at=CASE WHEN %s::text IS NOT NULL AND choice IS DISTINCT FROM %s::text
+                                THEN clock_timestamp() ELSE feedback_at END,
+                choice=COALESCE(%s,choice) WHERE (conversation_id,stage,subject)=(%s,%s,%s)
+                RETURNING choice""", (body.choice,body.choice,body.choice,*key))
+            observed = cur.fetchone()
+            if not observed:
+                raise HTTPException(404, "本单未找到该报价")
+            return observed
 
     @app.post("/v1/store/visits/{cid}/checkout")
     def checkout(cid:UUID,body:Checkout,actor=Depends(identity)):

@@ -16,6 +16,35 @@ function FulfillmentQuantity({visit}) {
 
 import {WiringReceipt} from './display-plan';
 
+function CardFeedback({api,cid,stage,subject,label}) {
+  const target=useRef(null), voted=useRef(false);
+  const [choice,setChoice]=useState(null), [saving,setSaving]=useState(false), [error,setError]=useState('');
+  const path='/v1/store/visits/'+cid+'/observation';
+  useEffect(()=>{
+    let alive=true;
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      api(path,{stage,subject}).then(row=>{
+        if(alive&&!voted.current)setChoice(row.choice);
+      }).catch(()=>{}); // A failed view receipt must not interrupt an order.
+    });
+    observer.observe(target.current);
+    return ()=>{alive=false;observer.disconnect();};
+  },[api,path,stage,subject]);
+  async function rate(value){
+    setSaving(true);setError('');
+    try {const row=await api(path,{stage,subject,choice:value});voted.current=true;setChoice(row.choice);}
+    catch {setError('评价暂未保存，可以重试。');}
+    finally {setSaving(false);}
+  }
+  return <details ref={target} className="reply-feedback"><summary>评价{label}</summary>
+    <small>这些信息足够让您相信{label}吗？</small>
+    {[['trust','我信得过'],['verify','还想再核实']].map(([v,text])=>
+      <button type="button" className="option" key={v} disabled={saving} aria-pressed={choice===v} onClick={()=>rate(v)}>{text}</button>)}
+    {error&&<small role="alert">{error}</small>}</details>;
+}
+
 export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,saving,setSaving}){
   const [product,setProduct]=useState(v.product),[option,setOption]=useState(v.option),[qty,setQty]=useState(v.quantity);
   const [error,setError]=useState('');
@@ -51,6 +80,8 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     catch(e){setQuote(null);setError(e.message);}finally{setSaving(false);}
   }
   const ask=text=>send({text});
+  const feedback=(stage,subject,label)=><CardFeedback key={[v.conversation_id,stage,subject].join('/')}
+    api={api} cid={v.conversation_id} stage={stage} subject={subject} label={label}/>;
   return <div className="order-panel"><a className="back-link" href="/"><ChevronLeft size={15}/> 我的店铺</a>
     {item&&<img className="order-product-image" src={item.option_images?.[option]||item.image} alt={item.title}/>}<small>{shopName[v.merchant]}</small><h2>{paid?v.label:item?.title||'原选商品已下架'}</h2>
     {v.shopping_brief?.basket&&<WiringReceipt quote={v.shopping_brief.basket}/>}
@@ -77,6 +108,8 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
       <button disabled={!addOption} onClick={addExtra}>加入本单</button></>}
     </fieldset>}
     {quote&&<WiringReceipt quote={quote}/>}
+    {quote?.available&&feedback('quote',quote.quote_id,'这份报价')}
+    {!extras.length&&stockLimit>0&&<><small>单价 {money(item.cents)}</small>{feedback('item_price',product,'这款商品的标价')}</>}
     <button className="primary order-pay" disabled={saving||qty>stockLimit||!!addSku||quote?.available===false} onClick={checkout}><CreditCard size={17}/>{saving?'正在提交…':qty>stockLimit?'库存不足':extras.length&&!quote?'核对同单价格与优惠':'确认支付 '+money(quote?.paid??qty*item.cents)}</button>
     </>:<p>请选择店内其他在售商品，或继续咨询原商品。</p>}
     <button disabled={busy} onClick={()=>ask('我有到货时间要求，这几款哪件能先到？')}>比较到货时间</button>
@@ -84,16 +117,19 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     <div className="order-summary"><strong>{v.fulfillment==='unshipped' && v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0)===(v.purchased_units??v.quantity)?'已撤单':stateName[v.fulfillment]}</strong><small>订单 {v.order_ref}</small><span>{v.purchased_units??v.quantity} 件 · 实付 {money(v.paid_cents??v.unit_cents*v.quantity)}</span>
     <FulfillmentQuantity visit={v}/>
     {v.package && <small>包裹 {v.package} · {v.carrier}</small>}</div>
-    {v.package&&<><button onClick={routeReview}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{v.package} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<DecisionCard decision={route}/>}</dialog></>}
+    {feedback('payment',v.order_ref,'这份付款明细')}
+    {v.package&&<><button onClick={routeReview}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{v.package} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<><DecisionCard decision={route}/>{feedback('shipment',v.package,'这份物流判断')}</>}</dialog></>}
     <button disabled={busy} onClick={()=>ask('查订单 '+v.order_ref+' 的物流')}>查这笔订单的物流</button>
     <button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 我想退货，应该怎么办？')}>核对退换条件</button>
     {v.fulfillment==='unshipped'&&!v.picking_at&&<button disabled={busy} onClick={()=>ask(v.order_ref+' 发货前能修改规格吗？')}>修改发货规格</button>}
     {v.fulfillment==='unshipped'&&<button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 帮我催发货')}>催发货</button>}
     {v.refunds.map(r=><div className="order-receipt" key={r.id}><b>{refundLabel(r)} · {money(r.amount)}</b><small>{r.reason && (r.reason+" · ")}{r.ref || '申请已登记'}</small>
+      {feedback('refund',r.id,'这份退款回执')}
       <a href={'/?view=profile#refund-'+r.id}>查看退款回执与办理选项</a>{r.return_parcel&&<small>退件 {r.return_parcel}{r.received_at?' · 商家已签收':''}</small>}
       {r.after==='awaiting_return'&&!r.return_parcel&&<button onClick={()=>api('/v1/store/visits/'+v.conversation_id+'/returns/'+r.id,{}).then(onUpdate).catch(e=>setError(e.message))}>寄回商品</button>}</div>)}
     <OrderEvents visit={v}/></>}
     {v.tickets.map(t=><div key={t.id} className="order-receipt"><b>{t.phase==='resolved'?'工单已办结':'人工工单'} · {t.ref}</b>{t.result && <p>{t.result}</p>}
+      {feedback('complaint',t.ref,'这份工单记录')}
 </div>)}
     {error&&<p role="alert">{error}</p>}</div>;
 }

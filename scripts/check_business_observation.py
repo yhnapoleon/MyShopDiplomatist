@@ -20,7 +20,7 @@ from psycopg.rows import dict_row
 import uvicorn
 
 import check_m1
-from observe_conversation import cohort, observe, windowed_conversion
+from observe_conversation import cohort, observe, windowed_conversion, conversion_windows
 from datetime import timedelta
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,6 +362,45 @@ def run(dsn, options):
                     check=True,
                     timeout=90,
                 )
+                result_ids = subprocess.check_output(
+                    ["node", "scripts/check_trust_conversion.mjs", check_m1.ORIGIN, cid3],
+                    cwd=ROOT, timeout=150, encoding="utf8",
+                )
+                ids = json.loads(result_ids)
+                with psycopg.connect(dsn, row_factory=dict_row) as db:
+                    baskets = [observe(db, item) for item in ids["baskets"]]
+                    guided = observe(db, cid3)
+                    no_sale = observe(db, ids["noSale"])
+                    singles = [observe(db, item) for item in ids["singles"]]
+                assert not no_sale["quotes"] and not no_sale["order_paid"]
+                assert all(not r["quotes"] for r in singles)
+                combined = [*tracked[:-1], guided, *baskets, no_sale, *singles]
+                extended = cohort(combined)
+                end = baskets[-1]["quotes"][0]["recorded_at"] + timedelta(hours=25)
+                mature = windowed_conversion(combined, 24, end)
+                windows = conversion_windows(combined, 24, end)
+                assert windows["window_from_basket_card_view"]["conversion_pct"] == 50
+                assert all(w["conversion_pct"] == 50 for w in windows["window_by_first_quote_source"].values())
+                assert extended["first_quote_by_source"] == {"wiring": 2, "basket": 2}
+                assert mature["mature"] == 4 and mature["conversion_pct"] == 50
+                assert extended["paid_without_recorded_quote"] == 2
+                assert conversion_windows(singles,24,end)["window_from_item_price_view"]["conversion_pct"] == 50
+                assert extended["guided_requirements"]["quoted_after_input"] == 2
+                trust = extended["trust_by_stage"]
+                for stage, (eligible, rated, yes) in {
+                    "quote": (2,1,0), "refund": (1,1,1), "complaint": (1,1,0),
+                    "shipment": (1,1,0),
+                }.items():
+                    card = trust[stage]["viewed_cards"]
+                    assert (card["eligible"],card["rated"],card["trust"]) == (eligible,rated,yes), (stage, card)
+                assert trust["payment"]["viewed_cards"]["trust"] == 1
+                assert trust["clarification"]["published_replies"]["eligible"] > 0
+                assert trust["clarification"]["published_replies"]["verify"] == 1
+                assert trust["guidance"]["published_replies"]["trust"] == 1
+                eligible = [{key:r[key] for key in ("conversation","quotes","order_paid","checkout_at",
+                             "checkout_seq","order_cards","replies","feedback_count")} for r in combined]
+                for archived, row in zip(eligible, combined):
+                    archived["events"] = [{k:v for k,v in event.items() if k!="turn"} for event in row["events"]]
             print(
                 "PASS: real buyer HTTP, streamed first delta, one retry, exhaustion notice, idempotent replay, "
                 "feedback isolation and reload, unknown billing, paid/unpaid visits and repeated checkout."
@@ -387,8 +426,11 @@ def run(dsn, options):
                     ],
                     buyer_browser_checked=options.browser,
                 )
+                if options.browser:
+                    evidence["trust_conversion"] = dict(cohort=extended, windows=windows, visits=eligible,
+                        sample="scripted buyers; Edge UI and local order ledger; maturity clock advanced for verification")
                 options.result.write_text(
-                    json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", "utf8"
+                    json.dumps(evidence, ensure_ascii=False, indent=2, default=str) + "\n", "utf8"
                 )
         finally:
             release.set()
