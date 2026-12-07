@@ -81,7 +81,7 @@ def controlled():
             dispatch = customer_agent.operate
             def delayed_dispatch(store,cur,conv,job,case,name,*args,**kwargs):
                 if name=="get_shipment":
-                    time.sleep(5 if os.getenv("STREAM_TOOL_SCREENSHOT") else 1.6)
+                    time.sleep(1.6)
                 return dispatch(store,cur,conv,job,case,name,*args,**kwargs)
             with patch.dict(os.environ, env), patch.object(customer_model,"urlopen",provider), patch("service.app.prewarm"), patch.object(customer_agent,"operate",delayed_dispatch):
                 thread = threading.Thread(target=server.run,daemon=True)
