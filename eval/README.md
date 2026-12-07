@@ -60,3 +60,7 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 [补寄履约回放](history/replacement-resolution.json)以同一买家购买的两根同款 HDMI 线作对照，依次复查坐席承诺、原运单、另一订单的有效运单、未登记号码和买家重开。运行 `python scripts/check_replacement_resolution.py --result .local/replacement-resolution.json`。配置模型后加 `--live-intake` 可复测口语投诉和受损商品对照题。[真实模型修订前](history/replacement-intake-before.json) · [真实模型同题复验](history/replacement-intake-live.json) · [规则入口原始回执](history/replacement-intake-rules-before.json)。
 
 试用期间可给 `observe_conversation.py` 加 `--replacement-goals goals.json`。JSON 列表中，每个对象填写 `case_id`、`ticket_ref`、`order`、`line`、`buyer_request`（原话）和 `original_packages`（投诉时冻结的原包裹号列表）。复查时把本工单办结结果写明的新单号填入 `reported_tracking`，缺号时省略。导出的 `replacement_check` 保留号码及承运签收依据。可参照回放文件的 `goal` 与各阶段的 `reported_tracking`。
+
+[已签收的补寄回放](history/replacement-delivery.json)覆盖坐席选中原商品、预留库存、仓库重试、新包裹分站扫描、签收和买家重开；其中 `browser` 保留买家在 Edge 看到的待发货、在途、地图、签收文字。构建网页后运行 `python scripts/check_replacement_resolution.py --browser --result .local/replacement-delivery.json`。当前版本对通过坐席入口登记的补寄自动读取工单、原商品与承运扫描；历史文字承诺仍可用人工冻结的目标复核。
+
+[按需工具同题实测](history/replacement-intake-scoped.json)可用 `SERVICE_CUSTOMER_TOOL_SCOPE=adaptive` 配合 `--live-intake` 复现。模型有随机性，已登记工单、查原单和查包裹均成立的运行可与[原完整工具回执](history/replacement-intake-live.json)比较 token 和固定价格下的估算费用。

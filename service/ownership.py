@@ -103,6 +103,11 @@ def change(store, cid, case_id, actor, key, body, *, staff=False):
                 text = "坐席已领取该事项。"
             elif owner != actor_id:
                 raise HTTPException(403, "请先领取此事项")
+            elif op == "replace_item":
+                from .replacements import authorize
+                if phase == "resolved":
+                    raise HTTPException(409, "请先重开工单。")
+                text = authorize(cur, case, ticket, actor, conv["buyer"], body.get("line"))
             elif op == "resolve":
                 if phase == "resolved":
                     raise HTTPException(409, "该工单已经办结")

@@ -87,9 +87,10 @@ export function Desk({api,account}) {
     await load(who,caseLink);setIdentity(who);
   }
   useEffect(()=>{run(login);},[]);
-  async function change(action) {
+  async function change(action,line) {
     const c=detail.case;
     const body={action,expected_version:c.version,client_event_id:crypto.randomUUID()};
+    if(action==='replace_item')body.line=line;
     if (['reply','note','correct','resolve','reassign'].includes(action)) body.text=draft.trim();
     if(action==='resolve' && emptyCase===c.id)body.confirmed_empty=true;
     if (action==='correct') body.source_seq=Number(source);
@@ -123,6 +124,9 @@ export function Desk({api,account}) {
     {(owned || agent==='supervisor' && c.phase!=='resolved') && <label>答复、处理结果或内部说明<textarea value={draft} maxLength={2000} onChange={e=>setDraft(e.target.value)}/></label>}
     {owned&&c.kind==='complaint'&&c.state.complaint_target?.package&&<label><input type="checkbox" checked={emptyCase===c.id} onChange={e=>setEmptyCase(e.target.checked?c.id:'')}/>经核实该包裹为空包，可免寄回</label>}
     {owned && [['reply','公开答复'],['note','保存内部备注'],['resolve','办结并告知买家']].map(([k,n])=><button key={k} disabled={busy || !draft.trim()} onClick={()=>run(()=>change(k))}>{n}</button>)}
+    {t.replacement ? <p>补寄商品行 {t.replacement.line} · {t.replacement.package || '等待仓库发货'}{t.replacement.delivered?' · 已签收':''}</p>
+      : owned && t.replacement_options?.map(item=><button key={item.line} disabled={busy}
+        onClick={()=>run(()=>change('replace_item',item.line))}>补寄一件 · {item.label}</button>)}
     {owned && <details><summary>纠正交接摘要</summary><label>来源消息<select value={source} onChange={e=>setSource(e.target.value)}>
       <option value="">选择本事项原话或依据</option>{detail.timeline.map(r=><option key={r.seq} value={r.seq}>{r.seq} · {r.text.slice(0,50)}</option>)}
       </select></label><button disabled={busy || !draft.trim() || !detail.timeline.some(r=>r.seq===Number(source))} onClick={()=>run(()=>change('correct'))}>保存摘要纠正</button></details>}

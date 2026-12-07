@@ -18,6 +18,10 @@ class Selection(BaseModel):
     option: str
     quantity: int = Field(ge=1, le=5)
 
+class ReplacementStep(BaseModel):
+    action: Literal["ship","scan"]
+    expected_step: int = Field(ge=0)
+
 class Checkout(Selection):
     extras: list[Selection] = Field(default_factory=list, max_length=12)
     quote_id: str | None = None
@@ -107,7 +111,14 @@ SELECT v.*,COALESCE((SELECT sum(t2.purchased_quantity)::int FROM refund_line_ter
          'closed_at',(SELECT max(happened_at) FROM ticket_event te WHERE te.case_id=cv.id AND te.action='resolve'),
          'phase',cv.phase,'result',st.result)
          ORDER BY cv.created_seq) FROM case_view cv JOIN service_ticket st ON st.case_id=cv.id
-         WHERE cv.conversation_id=c.id),'[]'::jsonb) AS tickets
+         WHERE cv.conversation_id=c.id),'[]'::jsonb) AS tickets,
+       COALESCE((SELECT jsonb_agg(jsonb_build_object('ref',st.ref,'line',r.line,'label',ol.label,
+         'original_package',r.original_package,'package',r.package,'step',r.step,'delivered',r.delivered,
+         'status',COALESCE(rp.status,'等待仓库发货')) ORDER BY st.ref)
+         FROM complaint_replacement r JOIN service_ticket st USING(case_id)
+         JOIN order_line ol USING(merchant,buyer,order_ref,line) LEFT JOIN parcel rp ON
+         (rp.merchant,rp.package)=(r.merchant,r.package)
+         WHERE (r.merchant,r.buyer,r.order_ref)=(c.merchant,c.buyer,v.order_ref)),'[]'::jsonb) AS replacements
 FROM store_visit v JOIN conversation c ON c.id=v.conversation_id
 LEFT JOIN LATERAL (SELECT * FROM order_line ln WHERE (ln.merchant,ln.buyer,ln.order_ref)=(c.merchant,c.buyer,v.order_ref) ORDER BY (ln.package IS NULL),ln.line LIMIT 1) l ON true
 LEFT JOIN refund_line_terms t ON (t.merchant,t.buyer,t.order_ref,t.line)=(l.merchant,l.buyer,l.order_ref,l.line)
@@ -296,13 +307,18 @@ def register(app, identity):
             return read(cur,cid)
 
     @app.get("/v1/store/visits/{cid}/route")
-    def route_review(cid:UUID,actor=Depends(identity)):
+    def route_review(cid:UUID,actor=Depends(identity),package:str | None=None):
         from .parcel_advisor import diagnose
         with transaction() as cur:
             conv=owned(cur,cid,actor)
             visit=read(cur,cid)
             if not visit or not visit['order_ref']:raise HTTPException(404,"尚无订单")
-            return diagnose(cur,conv,visit["order_ref"],"",register_followup=False)["decision"]
+            if package:
+                cur.execute("""SELECT 1 FROM tracked_order_parcel WHERE merchant=%s AND buyer=%s AND
+                    order_ref=%s AND package=%s""",(conv["merchant"],conv["buyer"],visit["order_ref"],package))
+                if not cur.fetchone():
+                    raise HTTPException(404,"该包裹不属于本订单。")
+            return diagnose(cur,conv,visit["order_ref"],package or "",register_followup=False)["decision"]
 
     @app.get("/v1/store/visits/{cid}")
     def visit(cid:UUID,actor=Depends(identity)):
@@ -378,7 +394,8 @@ def register(app, identity):
                     raise HTTPException(404, "购物记录不存在")
                 subjects = {
                     "item_price": [body.subject] if CATALOG.get(body.subject, {}).get("shop")==actor["merchant"] and not visit["order_ref"] else [],
-                    "payment": [visit["order_ref"]], "shipment": [visit["package"]],
+                    "payment": [visit["order_ref"]],
+                    "shipment": [visit["package"], *(r["package"] for r in visit["replacements"] if r["package"])],
                     "refund": [str(r["id"]) for r in visit["refunds"]],
                     "complaint": [r["ref"] for r in visit["tickets"]],
                 }
@@ -473,4 +490,9 @@ def register(app, identity):
             return {"messages":messages,"sources":eligible}
 
     app.post("/v1/merchant/store/orders/{order}/fulfillment")(fulfill)
+    @app.post("/v1/merchant/store/orders/{order}/replacements/{ref}")
+    def replacement_step(order:str,ref:str,body:ReplacementStep,actor:Operator):
+        from .replacements import advance
+        with transaction() as cur:
+            return advance(cur,actor["merchant"],order,ref,body.action,body.expected_step)
     app.post("/v1/merchant/store/orders/{order}/refunds/{op}")(review)

@@ -337,6 +337,9 @@ def lookup(cur, conv, ref):
         (str(row["conversation_id"]), str(row["case_id"])),
     )
     latest = cur.fetchone()
+    cur.execute("""SELECT order_ref,line,original_package,package,delivered FROM complaint_replacement
+                   WHERE case_id=%s""", (str(row["case_id"]),))
+    replacement = cur.fetchone()
     status = (
         "已办结"
         if row["phase"] == "resolved"
@@ -354,6 +357,7 @@ def lookup(cur, conv, ref):
         status=status,
         next_step=following,
         last_reply=latest,
+        replacement=replacement,
         service_hours=f"模拟服务时间 {row['opens']}–{row['closes']}（北京时间）",
     )
 

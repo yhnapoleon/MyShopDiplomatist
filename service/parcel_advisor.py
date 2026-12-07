@@ -77,7 +77,7 @@ def station_time(node,next_node,target):
 def diagnose(cur, conv, order, text, *, register_followup=True):
     cur.execute(
         """SELECT DISTINCT l.order_ref,c.package,p.status FROM order_line l
-      LEFT JOIN shipment_component c USING(merchant,buyer,order_ref,line)
+      LEFT JOIN tracked_order_parcel c USING(merchant,buyer,order_ref,line)
       LEFT JOIN parcel p ON p.package=c.package AND p.merchant=c.merchant
       WHERE l.merchant=%s AND l.buyer=%s AND l.order_ref=%s ORDER BY c.package""",
         (conv["merchant"], conv["buyer"], order),
@@ -99,14 +99,14 @@ def diagnose(cur, conv, order, text, *, register_followup=True):
     notices = []
     all_packs = packs
     checked_objects = {}
-    mentioned = {m.upper() for m in re.findall(r"(?<![A-Z0-9])(?:P|E)-\d+",text,re.I)} - {order}
+    mentioned = {m.upper() for m in re.findall(r"(?<![A-Z0-9])(?:RP|P|E)-\d+",text,re.I)} - {order}
     if mentioned:
         packs = [p for p in packs if p["package"] in mentioned]
         if {p["package"] for p in packs} != mentioned:
             from .scope_trace import unresolved_parcel
             msg="请求中有包裹不在所选订单中，请核对单号。"
             return {"text":msg,"decision":unresolved_parcel(order,all_packs,msg)}
-    cur.execute("""SELECT x.package,l.label,x.quantity FROM shipment_component x JOIN order_line l USING(merchant,buyer,order_ref,line)
+    cur.execute("""SELECT x.package,l.label,x.quantity FROM tracked_order_parcel x JOIN order_line l USING(merchant,buyer,order_ref,line)
         WHERE x.merchant=%s AND x.buyer=%s AND x.order_ref=%s ORDER BY x.package,l.line""",(conv["merchant"],conv["buyer"],order))
     contents={}
     for item in cur.fetchall():

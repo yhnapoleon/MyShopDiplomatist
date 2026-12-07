@@ -13,8 +13,9 @@ def replacement_outcome(ticket, shipment, goal, tracking):
     if (shipment["order_ref"], shipment["line"]) != (goal["order"], goal["line"]):
         raise ValueError("Shipment belongs to another order line")
     original = goal["original_packages"]
+    booking = ticket.get("replacement")
     if (
-        shipment["quantity"] != 1
+        (not booking and shipment["quantity"] != 1)
         or len(original) != 1
         or not any(
             p["package"] == original[0] and p["delivery_scan"]
@@ -26,9 +27,19 @@ def replacement_outcome(ticket, shipment, goal, tracking):
         )
     if ticket["status"] != "已办结":
         return "case_open"
-    if not tracking:
+    if booking:
+        if (booking["order_ref"], booking["line"], booking["original_package"]) != (
+            goal["order"],
+            goal["line"],
+            original[0],
+        ):
+            raise ValueError("Replacement reservation belongs to another item")
+        tracking = booking["package"]
+        if not tracking:
+            return "awaiting_replacement_shipment"
+    elif not tracking:
         return "no_replacement_tracking"
-    if not re.search(
+    if not booking and not re.search(
         r"(?<![A-Za-z0-9_-])" + re.escape(tracking) + r"(?![A-Za-z0-9_-])",
         ticket["result"] or "",
     ):
@@ -38,6 +49,10 @@ def replacement_outcome(ticket, shipment, goal, tracking):
     parcel = next((p for p in shipment["packages"] if p["package"] == tracking), None)
     if not parcel:
         return "not_on_order_line"
+    if (booking or parcel.get("replacement_ticket")) and parcel.get(
+        "replacement_ticket"
+    ) != ticket["ref"]:
+        return "unconfirmed_tracking_reference"
     # This probe covers a single-unit order already fully delivered before the complaint.
     # A new number must be visible on the same line, with a carrier scan after the complaint.
     scan = parcel["delivery_scan"]
@@ -77,7 +92,9 @@ def case_outcome(case):
             if basis == "carrier_delivery_verified":
                 return "assisted", basis
             return (
-                "pending" if basis == "awaiting_delivery_scan" else "unobserved"
+                "pending"
+                if basis in ("awaiting_replacement_shipment", "awaiting_delivery_scan")
+                else "unobserved"
             ), basis
         return "assisted", "public_ticket_result"
     if refunds:
@@ -93,6 +110,8 @@ def observe_cases(db, cid, replacement_goals=None):
     cases = db.execute(
         """
         SELECT v.id::text AS id,v.kind,v.phase,v.owner,t.ref,t.result,t.created_at,t.claimed_at,
+          CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('order_ref',r.order_ref,
+            'line',r.line,'original_package',r.original_package) END AS booking,
           (SELECT max(e.seq) FROM conversation_event e JOIN ticket_event h
              ON h.case_id=v.id AND h.action='resolve' AND h.version=(e.payload->>'version')::int
            WHERE e.conversation_id=v.conversation_id AND e.payload->>'case_id'=v.id::text
@@ -105,7 +124,8 @@ def observe_cases(db, cid, replacement_goals=None):
                  AND c.body->>'action'='reopen') AS buyer_reopened,
           (SELECT count(*) FROM ticket_event e WHERE e.case_id=v.id AND e.action='reopen') AS ticket_reopens
         FROM case_view v JOIN conversation s ON s.id=v.conversation_id
-        LEFT JOIN service_ticket t ON t.case_id=v.id WHERE v.conversation_id=%s ORDER BY v.id
+        LEFT JOIN service_ticket t ON t.case_id=v.id LEFT JOIN complaint_replacement r ON r.case_id=v.id
+        WHERE v.conversation_id=%s ORDER BY v.id
     """,
         (cid,),
     ).fetchall()
@@ -140,6 +160,15 @@ def observe_cases(db, cid, replacement_goals=None):
         )
         row["refunds"] = by_case[row["id"]]
         goal = (replacement_goals or {}).get(row["id"])
+        booking = row.pop("booking")
+        if booking and not goal:
+            goal = dict(
+                case_id=row["id"],
+                ticket_ref=ref,
+                order=booking["order_ref"],
+                line=booking["line"],
+                original_packages=[booking["original_package"]],
+            )
         if goal:
             # Reuse the buyer portal's tenant, order-line and scan selection rules.
             import sys
@@ -162,6 +191,16 @@ def observe_cases(db, cid, replacement_goals=None):
                 attached = cur.fetchone() or {}
                 target = attached.get("target") or {}
                 order = target.get("order_ref")
+                if booking and (booking["order_ref"], booking["line"]) == (
+                    goal["order"],
+                    goal["line"],
+                ):
+                    target = dict(
+                        order_ref=booking["order_ref"],
+                        line=booking["line"],
+                        package=booking["original_package"],
+                    )
+                    order = booking["order_ref"]
                 if not order:
                     # Some support queues bind the complaint via the frozen buyer statement.
                     statement = attached.get("statement") or ""
@@ -209,7 +248,9 @@ def observe_cases(db, cid, replacement_goals=None):
                     None,
                     gateway.Shipment(order_ref=goal["order"], line=goal["line"]),
                 )
-            tracking = goal.get("reported_tracking")
+            tracking = (ticket.get("replacement") or {}).get("package") or goal.get(
+                "reported_tracking"
+            )
             basis = replacement_outcome(ticket, shipment, goal, tracking)
             row["replacement_check"] = dict(
                 basis=basis,

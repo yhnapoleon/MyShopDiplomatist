@@ -149,7 +149,8 @@ class BuyerChange(Create):
 class DeskChange(Create):
     confirmed_empty: bool | None = None
     expected_version: int = Field(ge=1)
-    action: Literal["claim", "reply", "note", "correct", "resolve", "reassign"]
+    action: Literal["claim", "reply", "note", "correct", "resolve", "reassign", "replace_item"]
+    line: str | None = Field(default=None, max_length=40)
     source_seq: int | None = Field(default=None, ge=1)
     assignee: Literal["agent-1", "agent-2", "specialist", "supervisor"] | None = None
     text: str | None = Field(default=None, max_length=2000)
@@ -484,6 +485,10 @@ WHERE v.id=%s AND c.merchant=%s AND (v.owner IN ('queue',%s) OR %s='supervisor')
         cited = [*cited, *ticket["evidence"].get("use_guide", {}).get("sources", [])]
         sources = [open_segment(cur,actor["merchant"],ref["segment_id"]) for ref in cited if ref.get("segment_id")]
         ticket["sources"] = [s for s in sources if s]
+        from . import replacements
+        ticket["replacement_options"] = replacements.options(cur, case_id, ticket) if case["kind"] == "complaint" else []
+        cur.execute("SELECT line,package,delivered FROM complaint_replacement WHERE case_id=%s",(str(case_id),))
+        ticket["replacement"] = cur.fetchone()
         cur.execute("SELECT * FROM ticket_event WHERE case_id=%s ORDER BY version,happened_at",(str(case_id),))
         return {"case":case,"ticket":ticket,"timeline":timeline,"notes":notes,"audit":cur.fetchall(),"identity":actor}
 

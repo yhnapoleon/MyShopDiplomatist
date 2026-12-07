@@ -9,7 +9,7 @@ from check_m1 import buyer, request
 from resolution_metrics import replacement_outcome
 
 
-def run(dsn, live_intake=False):
+def run(dsn, live_intake=False, browser=False):
     import psycopg
     from psycopg.rows import dict_row
     from check_module2 import key
@@ -130,7 +130,7 @@ def run(dsn, live_intake=False):
     )
     probes = {}
 
-    def act(action, text=""):
+    def act(action, text="", expected=200, **fields):
         case = request(desk, "/v1/desk/cases/" + case_id)["case"]
         packet = key(action=action, expected_version=case["version"])
         if action == "reopen":
@@ -138,7 +138,8 @@ def run(dsn, live_intake=False):
         return request(
             desk,
             "/v1/desk/conversations/" + cid + "/cases/" + case_id + "/commands",
-            dict(packet, text=text),
+            dict(packet, text=text, **fields),
+            expected,
         )
 
     def record(label, tracking=None):
@@ -221,8 +222,87 @@ def run(dsn, live_intake=False):
     missing = lookup(cid, order, "RS-DEMO-90001", 404)
     act("reopen")
     record("buyer_reopened")
+    act("replace_item", expected=403, line="1")
+    act("claim")
+
+    def stock():
+        return request(customer, "/v1/store")["products"][sku]["stock"][
+            selection["option"]
+        ]
+
+    stock_before = stock()
+    act("replace_item", expected=409, line="2")
+    act("replace_item", line="1")
+    act("replace_item", expected=409, line="1")
+    assert stock() == stock_before - 1
+    act("resolve", "已为原订单登记同款补寄，请在订单页查看进度。")
+    record("replacement_reserved")
+    visit_path = "/v1/store/visits/" + cid
+    warehouse = "/v1/merchant/store/orders/" + order + "/replacements/" + ref
+
+    def buyer_receipt():
+        visit = request(customer, visit_path)
+        assert visit["package"] == original and visit["purchased_units"] == 1
+        assert len(visit["replacements"]) == 1
+        return visit["replacements"][0]
+
+    reserved = buyer_receipt()
+    first_step = dict(action="ship", expected_step=0)
+    request(desk, warehouse.replace(order, other_order), first_step, 404)
+    request(desk, warehouse, first_step)
+    request(desk, warehouse, first_step, 409)
+    shipped = buyer_receipt()
+    new_number = shipped["package"]
+    order_facts = request(customer, path + "/tools/get_order", dict(order_ref=order))[
+        "items"
+    ]
+    assert order_facts[0]["replacements"][0]["package"] == new_number
+    assert (
+        new_number != original
+        and lookup(cid, order, new_number)["unassigned_quantity"] == 0
+    )
+    lookup(other_cid, other_order, new_number, 404)
+    record("replacement_in_transit")
+    route_path = visit_path + "/route?package=" + new_number
+    request(customer, visit_path + "/route?package=" + foreign, status=404)
+    observation = dict(stage="shipment", subject=new_number, choice="trust")
+    request(customer, visit_path + "/observation", observation)
+    request(customer, "/v1/store/visits/" + other_cid + "/observation", observation, 404)
+    stages = [shipped]
+    for _ in range(8):
+        if stages[-1]["delivered"]:
+            break
+        request(desk, warehouse, dict(action="scan", expected_step=stages[-1]["step"]))
+        stages.append(buyer_receipt())
+    route = request(customer, route_path)
+    assert [r["parcel"] for r in route["routes"]] == [new_number]
+    record("replacement_signed")
+    act("reopen")
+    record("reopened_after_replacement")
     # Preserve the initial, more colloquial intake check separately from the completed ticket.
     intake = natural_intake(other_cid, other_order)
+    browser_result = None
+    if browser:
+        import subprocess
+        from check_m1 import ORIGIN
+
+        state = request(
+            customer, "/v1/conversations/" + other_cid + "/current?view=instances"
+        )
+        browser_result = json.loads(
+            subprocess.check_output(
+                [
+                    "node",
+                    str(Path(__file__).with_name("check_replacement_browser.mjs")),
+                    ORIGIN,
+                    other_cid,
+                    other_order,
+                    state["active_case_id"],
+                    intake["ticket"],
+                ],
+                encoding="utf8",
+            )
+        )
     return dict(
         mode="controlled isolated shop; buyer, desk, warehouse and carrier APIs",
         product=products[sku]["title"],
@@ -235,6 +315,14 @@ def run(dsn, live_intake=False):
         ),
         lookup_rejections={"other_order": wrong, "unregistered": missing},
         probes=probes,
+        fulfillment_test=dict(
+            reserved=reserved,
+            stages=stages,
+            route=route,
+            stock_before=stock_before,
+            stock_after=stock_before - 1,
+        ),
+        browser=browser_result,
     )
 
 
@@ -283,6 +371,25 @@ def verify(data):
         assert p[stage]["case_snapshot"]["ticket"]["public_close_seq"]
         assert p[stage]["qualified_outcome"] == "unobserved"
     assert p["buyer_reopened"]["case_snapshot"]["outcome"] == "pending"
+    if "fulfillment_test" in data:
+        for stage, expected in [
+            ("replacement_reserved", "pending"),
+            ("replacement_in_transit", "pending"),
+            ("replacement_signed", "assisted"),
+            ("reopened_after_replacement", "pending"),
+        ]:
+            assert (
+                p[stage]["qualified_outcome"]
+                == p[stage]["case_snapshot"]["outcome"]
+                == expected
+            )
+        f = data["fulfillment_test"]
+        assert f["reserved"]["package"] is None and f["stages"][-1]["delivered"]
+        assert (
+            p["replacement_signed"]["replacement_outcome"]
+            == "carrier_delivery_verified"
+        )
+        assert len({r["package"] for r in f["stages"]}) == 1
     assert (
         data["lookup_rejections"]["other_order"]["detail"]
         and data["lookup_rejections"]["unregistered"]["detail"]
@@ -308,6 +415,9 @@ def verify(data):
     assert score() == "scan_predates_complaint"
     parcel["delivery_scan"]["scanned_at"] = (issued + timedelta(days=1)).isoformat()
     assert score() == "carrier_delivery_verified"
+    parcel["replacement_ticket"] = "TK-OTHER"
+    assert score() == "unconfirmed_tracking_reference"
+    del parcel["replacement_ticket"]
     parcel["delivery_scan"]["scanned_at"] = issued.isoformat()
     assert score() == "scan_predates_complaint"
     sample["ticket"]["result"] = f"补寄运单号 {number}-OLD"
@@ -323,7 +433,9 @@ def verify_live(data):
     assert intake["ticket"] in intake["answer"] and "补寄" in intake["answer"]
     assert any(c["tool"] == "handoff" and not c["failed"] for c in intake["checks"])
     control = data["damage_control"]
-    assert any(c["tool"] == "inspect_return" and not c["failed"] for c in control["checks"])
+    assert any(
+        c["tool"] == "inspect_return" and not c["failed"] for c in control["checks"]
+    )
     for row in (intake, control):
         usage = calculate(row["calls"])
         assert usage["total_tokens"] and not usage["missing"]
@@ -335,6 +447,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result", type=Path, required=True)
     parser.add_argument(
+        "--browser",
+        action="store_true",
+        help="Exercise the buyer, desk and warehouse pages in Edge",
+    )
+    parser.add_argument(
         "--live-intake",
         action="store_true",
         help="Test the colloquial request with the configured model",
@@ -344,9 +461,9 @@ if __name__ == "__main__":
         dict(flow_model="deepseek", agent_mode="live") if args.live_intake else {}
     )
     with stack(**stack_args) as (_, dsn):
-        data = run(dsn, args.live_intake)
-        (verify_live if args.live_intake else verify)(data)
+        data = run(dsn, args.live_intake, args.browser)
     args.result.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
     )
+    (verify_live if args.live_intake else verify)(data)
     print(data["mode"], data["intake"]["ticket"])

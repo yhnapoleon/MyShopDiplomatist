@@ -75,6 +75,9 @@ def run(store,stop):
             check_due(store)
             from .freight import settle
             settle(store)
+            from .replacements import scan_due
+            with transaction() as cur:
+                scan_due(cur)
             with transaction() as cur:
                 cur.execute(READY)
                 ready=cur.fetchall()

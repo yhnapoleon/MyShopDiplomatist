@@ -1,0 +1,219 @@
+{
+  "mode": "live model; isolated simulated shop",
+  "intake": {
+    "prompt": "我要投诉。订单 E-70001 这根线收到了，插头是弯的。请给我补寄一根好的，麻烦转给店员。",
+    "kind": "complaint",
+    "ticket": "TK-1",
+    "ticket_ledger": [
+      {
+        "ref": "TK-1"
+      }
+    ],
+    "answer": "已为您登记转交店员处理，工单号 TK-1（争议专席，目前状态：已登记，待坐席领取）。\n\n核对到的订单信息：\n- 订单 E-70001：全尺寸 HDMI 显示线 · 标准款（黑色，2 米），1 件，实付 79 元\n- 包裹 P-70001：承运商轨迹显示 2026-12-07 已签收\n\n您反馈的是收到时插头弯曲、属于到货损坏，要求补寄一根完好的。为便于店员尽快核实，麻烦您补充两点：\n1. 拍一张插头弯曲处的照片（能看清接口和线身）；\n2. 外包装是否完好、有无挤压痕迹。\n\n照片和说明可以直接回复在这里，我会一并补到 TK-1 上。补寄是否可行及具体安排需由店员核实后确认，我这边不能先行承诺。",
+    "checks": [
+      {
+        "note": "E-70001 · 1 行商品",
+        "tool": "get_order",
+        "label": "核对商品与实付",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001"
+      },
+      {
+        "note": "已取得回执",
+        "tool": "open_service_tools",
+        "label": "展开店铺服务工具",
+        "state": "done",
+        "failed": false,
+        "subject": "展开店铺服务工具"
+      },
+      {
+        "note": "P-70001 · 已签收 · 收件人 · 2026-12-07 12:06:58",
+        "tool": "get_shipment",
+        "label": "查询包裹扫描",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001 · 商品行 1 · 包裹 P-70001"
+      },
+      {
+        "note": "工单 TK-1",
+        "tool": "handoff",
+        "label": "交接工单",
+        "state": "done",
+        "failed": false,
+        "subject": "订单 E-70001 · 商品行 1 · 包裹 P-70001"
+      }
+    ],
+    "calls": [
+      {
+        "request_id": "c939d88d-1198-4bb1-b4cc-921fc09596e0",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 5005,
+          "prompt_tokens": 4942,
+          "completion_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 4096
+          },
+          "prompt_cache_hit_tokens": 4096,
+          "prompt_cache_miss_tokens": 846
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "194f2e8f-c9e9-42e9-be37-8afb1c861e56",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 11487,
+          "prompt_tokens": 11409,
+          "completion_tokens": 78,
+          "prompt_tokens_details": {
+            "cached_tokens": 10112
+          },
+          "prompt_cache_hit_tokens": 10112,
+          "prompt_cache_miss_tokens": 1297
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "b51f1ceb-64b2-415d-a0dc-656f1a703503",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 12080,
+          "prompt_tokens": 11910,
+          "completion_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 11392
+          },
+          "prompt_cache_hit_tokens": 11392,
+          "prompt_cache_miss_tokens": 518
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "721f0158-9087-4138-b4a5-ebfd10646e03",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 1846,
+          "prompt_tokens": 1778,
+          "completion_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1394
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "c93be237-7142-4226-8744-fbd97f5ff068",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 12311,
+          "prompt_tokens": 12117,
+          "completion_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 11904
+          },
+          "prompt_cache_hit_tokens": 11904,
+          "prompt_cache_miss_tokens": 213
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "a1a869f0-c8f3-4f22-823b-4446688dafa6",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 807,
+          "prompt_tokens": 704,
+          "completion_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 448
+        },
+        "outcome": "stop"
+      }
+    ]
+  },
+  "damage_control": {
+    "prompt": "这根线的插头拿出来就是歪的，我想投诉。",
+    "kind": "refund",
+    "ticket": null,
+    "ticket_ledger": [],
+    "answer": "找到这单里的全尺寸 HDMI 显示线 · 标准款了。先核对签收、成交和物品状况，您可以把插头和外包装的照片一起交给专席复核。",
+    "checks": [
+      {
+        "note": "已取得回执",
+        "tool": "inspect_return",
+        "label": "定位退货商品与购前证据",
+        "state": "done",
+        "failed": false,
+        "subject": "商品行 hdmicable"
+      }
+    ],
+    "calls": [
+      {
+        "request_id": "0fe90f50-09a0-4c59-9e68-1211b38ca244",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2882,
+          "prompt_tokens": 2847,
+          "completion_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 799
+        },
+        "outcome": "tool_calls"
+      },
+      {
+        "request_id": "e109fcb5-24c1-417e-8ecd-6ba9bde1d64d",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2671,
+          "prompt_tokens": 2630,
+          "completion_tokens": 41,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 966
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "18648d62-9eaa-4d20-af46-04c6f1a4a33e",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 2861,
+          "prompt_tokens": 2737,
+          "completion_tokens": 124,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560
+          },
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 177
+        },
+        "outcome": "stop"
+      },
+      {
+        "request_id": "446428f5-596d-49fd-a40a-7f22c670e013",
+        "model": "deepseek-flash",
+        "usage": {
+          "total_tokens": 466,
+          "prompt_tokens": 455,
+          "completion_tokens": 11,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 327
+        },
+        "outcome": "stop"
+      }
+    ]
+  }
+}

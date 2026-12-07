@@ -191,6 +191,11 @@ def get_order(cur, conv, case, args):
         raise HTTPException(404, "订单不可用。")
     cur.execute(
         """SELECT l.line,l.purchased_attributes,t.unit_cents,t.currency,c.activity,c.region,
+                  (SELECT jsonb_agg(jsonb_build_object('ticket',st.ref,'package',r.package,
+                          'status',COALESCE(p.status,'等待仓库发货')) ORDER BY st.ref)
+                   FROM complaint_replacement r JOIN service_ticket st USING(case_id)
+                   LEFT JOIN parcel p ON (p.merchant,p.package)=(r.merchant,r.package)
+                   WHERE (r.merchant,r.buyer,r.order_ref,r.line)=(l.merchant,l.buyer,l.order_ref,l.line)) AS replacements,
                   COALESCE(l.purchased_attributes->>'sku', (SELECT v.product FROM store_visit v JOIN conversation owner ON owner.id=v.conversation_id
                    WHERE v.order_ref=l.order_ref AND l.line='1' AND (owner.merchant,owner.buyer)=(l.merchant,l.buyer))) AS catalog_sku,
                   (SELECT sum(cent) FROM unnest(t.unit_cents) cent) AS paid_cents,
@@ -205,6 +210,8 @@ def get_order(cur, conv, case, args):
     amounts = [r["paid_cents"] for r in facts.values()]
     for row in rows:
         row.update(facts[row["line"]])
+        if not row["replacements"]:
+            del row["replacements"]
         row["order_paid_cents"] = sum(amounts) if None not in amounts else None
     return {"order_ref": args.order_ref, "items": rows}
 
@@ -224,14 +231,14 @@ def get_shipment(cur, conv, case, args):
                ON c.id=v.conversation_id WHERE v.order_ref=selected.order_ref AND c.merchant=%(merchant)s AND c.buyer=%(buyer)s),0)
                AS canceled_before_ship,COALESCE((SELECT jsonb_agg(to_jsonb(observation) ORDER BY observation.package)
         FROM (
-        SELECT c.package,c.quantity,p.status,p.scanned_at,'模拟承运商轨迹'::text AS source,
+        SELECT c.package,c.quantity,c.replacement_ticket,p.status,p.scanned_at,'模拟承运商轨迹'::text AS source,
                (SELECT jsonb_agg(jsonb_build_object('scanned_at',s.scanned_at,'status',s.status,
                                                     'source',s.source) ORDER BY s.scanned_at,s.status)
                 FROM shipment_scan s WHERE (s.merchant,s.package)=(c.merchant,c.package)) AS scans,
                (SELECT jsonb_object_agg(d.kind,jsonb_build_object('arrival_at',d.arrival_at::text,
                             'reported_at',d.reported_at::text,'source',d.source))
                 FROM shipment_delivery_time d WHERE (d.merchant,d.package)=(c.merchant,c.package)) AS times
-        FROM shipment_component c JOIN parcel p USING(merchant,package)
+        FROM tracked_order_parcel c JOIN parcel p USING(merchant,package)
         WHERE c.merchant=%(merchant)s AND c.buyer=%(buyer)s AND c.order_ref=%(order_ref)s AND c.line=%(line)s
         AND (%(package)s::text IS NULL OR c.package=%(package)s)
         ) observation),'[]'::jsonb) AS observations FROM selected""",

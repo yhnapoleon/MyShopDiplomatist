@@ -205,3 +205,17 @@ if __name__ == "__main__":
     assert before["prompt"] == live["intake"]["prompt"] and before["ticket_ledger"] == []
     assert before["kind"] == "refund" and calculate(before["calls"])["total_tokens"] == 8482
     print("Replacement promises, original parcel, unrelated and unregistered numbers checked against carrier receipts.")
+    delivered = load("eval/history/replacement-delivery.json")
+    verify_replacement(delivered)
+    browser = delivered["browser"]
+    assert "等待仓库发货" in browser["reserved"] and "运输中" in browser["transit"]
+    assert "已签收" in browser["delivered"] and "南山站" in browser["map"]
+    trial = load("eval/history/replacement-intake-scoped.json")
+    verify_live(trial)
+    assert trial["intake"]["prompt"] == live["intake"]["prompt"]
+    for evidence in (live,trial):
+        assert {"get_order","get_shipment","handoff"} <= {x["tool"] for x in evidence["intake"]["checks"] if not x["failed"]}
+    baseline, scoped = (calculate(r["intake"]["calls"]) for r in (live,trial))
+    assert round(100*(1-scoped["total_tokens"]/baseline["total_tokens"]),2) == 11.45
+    assert round(100*(peak_usd(scoped)/peak_usd(baseline)-1),2) == 18.17
+    print("Complaint replacement, buyer tracking and comparable intake token receipts verified.")

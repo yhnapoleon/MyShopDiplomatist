@@ -85,6 +85,7 @@ export function BuyerHome({api,page}){
 }
 function Empty({icon:Icon,children}){return <div className="quiet-empty"><Icon size={27}/><span>{children}</span></div>;}
 export function merchantTask(v) {
+  if(v.replacements?.some(r=>!r.package))return '待发货';
   if(v.refunds.some(r=>r.after==='under_review' || (r.after==='awaiting_return' && r.received_at)))return '待审核';
   if(v.refunds.some(r=>r.after==='awaiting_return'&&r.return_parcel))return '待验收';
   if(v.fulfillment==='unshipped'&&(v.purchased_units??v.quantity)>v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0)

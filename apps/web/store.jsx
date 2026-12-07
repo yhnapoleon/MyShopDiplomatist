@@ -58,7 +58,7 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
   }
   const routeDialog=useRef(null);
   const [route,setRoute]=useState(null);
-  async function routeReview(){try{setRoute(await api('/v1/store/visits/'+v.conversation_id+'/route'));routeDialog.current.showModal()}catch(e){setError(e.message)}}
+  async function routeReview(parcel){try{const decision=await api('/v1/store/visits/'+v.conversation_id+'/route?package='+encodeURIComponent(parcel));setRoute({parcel,decision});routeDialog.current.showModal()}catch(e){setError(e.message)}}
   const item=products?.[product], paid=!!v.order_ref;
   const stockLimit=Math.min(5,item?.stock?.[option]??0);
   const pending=useRef(Promise.resolve());
@@ -118,7 +118,8 @@ export function OrderPanel({api,visit:v,products,suggested,onUpdate,send,busy,sa
     <FulfillmentQuantity visit={v}/>
     {v.package && <small>包裹 {v.package} · {v.carrier}</small>}</div>
     {feedback('payment',v.order_ref,'这份付款明细')}
-    {v.package&&<><button onClick={routeReview}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{v.package} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<><DecisionCard decision={route}/>{feedback('shipment',v.package,'这份物流判断')}</>}</dialog></>}
+    {v.package&&<><button onClick={()=>routeReview(v.package)}>查看各站停留与时效</button><dialog className="buyer-route-dialog" ref={routeDialog} aria-label="包裹各站时效"><header><b>{route?.parcel} · 各站时效复核</b><button onClick={()=>routeDialog.current.close()}>关闭线路详情</button></header>{route&&<><DecisionCard decision={route.decision}/>{feedback('shipment',route.parcel,'这份物流判断')}</>}</dialog></>}
+    {v.replacements?.map(r=><div className="order-receipt" key={r.ref}><b>售后补寄 · {r.status}</b><small>{r.label} × 1 · 工单 {r.ref}</small>{r.package&&<button onClick={()=>routeReview(r.package)}>追踪补寄包裹 {r.package}</button>}</div>)}
     <button disabled={busy} onClick={()=>ask('查订单 '+v.order_ref+' 的物流')}>查这笔订单的物流</button>
     <button disabled={busy} onClick={()=>ask('订单 '+v.order_ref+' 我想退货，应该怎么办？')}>核对退换条件</button>
     {v.fulfillment==='unshipped'&&!v.picking_at&&<button disabled={busy} onClick={()=>ask(v.order_ref+' 发货前能修改规格吗？')}>修改发货规格</button>}
@@ -155,8 +156,8 @@ export function OrderOperations({api}){
   useEffect(()=>{setHistory(null);},[v?.order_ref,shop]);
   useEffect(()=>{if(rows===null)return;
     const timer=setInterval(()=>refresh().catch(e=>setError(e.message)),2400);return ()=>clearInterval(timer);},[shop,rows===null]);
-  async function act(path,action){setBusy(true);setError('');
-    try{await request('/v1/merchant/store/orders/'+v.order_ref+'/'+path,{action});await refresh();}
+  async function act(path,action,step){setBusy(true);setError('');
+    try{await request('/v1/merchant/store/orders/'+v.order_ref+'/'+path,{action,expected_step:step});await refresh();}
     catch(e){setError(e.message);}finally{setBusy(false);}}
   return <main className="store-page"><div className="store-header"><div><small>商户工作台</small><h1>订单与售后</h1></div>
     <span>{shopName[shop]}</span></div>
@@ -168,6 +169,8 @@ export function OrderOperations({api}){
     {v.fulfillment==='unshipped'&&!v.picking_at&&!v.refunds.length&&<button disabled={busy} onClick={()=>act('fulfillment','pick')}>开始拣货</button>}{v.picking_at&&v.fulfillment==='unshipped'&&<p>仓库正在拣货</p>}
     {v.fulfillment==='unshipped' && !v.refunds.some(r=>r.after!=='rejected'&&r.status!=='rejected'&&r.funds!=='completed') && (v.purchased_units??v.quantity)>v.refunds.filter(r=>r.funds==='completed').reduce((n,r)=>n+r.quantity,0) && <button disabled={busy} className="primary" onClick={()=>act('fulfillment','ship')}>确认发货</button>}
     <h3>售后申请</h3>{!v.refunds.length && <p>买家确认申请后，金额和审核操作会出现在这里。</p>}
+    {v.replacements?.map(r=><div className="order-receipt" key={r.ref}><b>补寄 · {r.label} × 1</b><small>{r.ref} · {r.status} {r.package}</small>
+      {!r.delivered&&<button disabled={busy} onClick={()=>act('replacements/'+r.ref,r.package?'scan':'ship',r.step)}>{r.package?'模拟下一站承运扫描':'发出补寄商品'}</button>}</div>)}
     {v.refunds.map(r=><div className="order-receipt" key={r.id}><b>{refundLabel(r)} · {money(r.amount)}</b><small>{r.reason && (r.reason+" · ")}{r.ref || '正在获取渠道回执'}</small>
     {r.after==='under_review'&&<>{r.method==='return_refund'&&<button disabled={busy} onClick={()=>act('refunds/'+r.id,'awaiting_return')}>要求寄回商品</button>}{r.method!=='return_refund'&&<button disabled={busy} onClick={()=>act('refunds/'+r.id,'approved')}>同意退款</button>}<button disabled={busy} onClick={()=>act('refunds/'+r.id,'rejected')}>拒绝退款</button></>}
     {r.return_parcel&&<small>退件 {r.return_parcel}{r.received_at?' · 已签收':''}</small>}
