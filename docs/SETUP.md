@@ -59,7 +59,7 @@ $out = "output/llm-service/refund-recheck-$(Get-Date -Format yyyyMMdd-HHmmss)"
 
 在仓库根目录直接运行 `python scripts/business_metrics.py --details per-turn.json`，从保存的供应商回执和固定场景账本重算，不需要模型密钥。
 
-在具有本店数据读取权限的本地运维环境，将 `SERVICE_DATABASE_URL` 指向应用数据库，用 `python scripts/observe_conversation.py 会话UUID [更多会话UUID ...]` 导出同一快照内的逐轮记录及合计。去重后的会话构成所选观察组。报价成交仅计客服发出可购双屏报价后有付款记录的会话；旧数据缺少付款顺序时，该组比例显示为空。未收到反馈的回复保留在覆盖率分母。 加 `--window-hours 24` 可按首次可购报价起算一天，只统计观察窗已经结束的会话，分别报告尚未到期和时间未知的数量。
+在有本店读取权限的环境，将 `SERVICE_DATABASE_URL` 指向应用数据库。运行 `python scripts/observe_conversation.py 会话UUID [更多会话UUID ...] --window-hours 24`，按去重后的会话名单导出逐轮信号与业务回执。首次可购报价可以来自普通同单核价或聊天中的双屏方案。到期且先后顺序可核对的报价会话进入分母，其中在窗口内有支付回执的会话进入分子。未到期与时间不明的会话单列。单品标价进入视口后付款另算。信任观测分别报告评价覆盖率和作答者中的自报信任比例，无人评价时后者为空。[各环节定义、字段与回访命令](BUYER_METRICS.md)
 
 本机 PostgreSQL 已启动后，在已安装项目依赖的 Python 环境运行 `python scripts/check_business_observation.py`。测试创建并清理独立测试库，使用可控模型流，无需供应商额度；已有数据库可通过 `MODULE2_TEST_ADMIN_DSN` 指向有测试建库权限的连接。已安装 Edge 时先运行 `npm.cmd run build`，再加 `--browser` 检查买家实际看到的进度和评价入口。
 

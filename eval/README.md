@@ -36,6 +36,33 @@
 
 以固定组 R08 为例，客服先试算 72.19 元，再按买家确认登记。按同一档历史高峰价逐轮核算，出预览这一轮占本会话模型费用的 65.80%，确认轮占 34.20%。在 `per-turn.json` 的 `sessions` 里取 R08，逐轮将缓存命中输入、未命中输入与输出 token 分别乘以 0.006、0.30 和 1.20 美元／百万 token，再求和。这个样例定位了预览环节的成本，退款组其他会话可用同一方法复核。[逐请求用量](history/business-usage.json) · [买家原话及两轮账本](history/panel/R.json)
 
+**核对图中的三种用量及数码店的首轮费用。** 在仓库根目录运行上面的 `--details per-turn.json` 命令，再在 PowerShell 执行以下代码。第一组按固定组整批回执求占比，第二组把数码店同一次前端实测的用量和等待时间逐行配对。日期与计价范围见[导师反馈专项报告](https://github.com/yhnapoleon/MyShopDiplomatist/blob/main/docs/MENTOR_FEEDBACK.md)。
+
+```powershell
+@'
+import json
+from pathlib import Path
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf8"))
+
+rates = {"prompt_cache_hit_tokens": 0.006, "prompt_cache_miss_tokens": 0.30, "completion_tokens": 1.20}
+
+def peak_usd(usage):
+    return sum(usage[field] * price for field, price in rates.items()) / 1_000_000
+
+fixed = read("per-turn.json")["summary"]["all"]["service"]
+for field, price in rates.items():
+    volume = fixed[field] / fixed["total_tokens"]
+    spend = fixed[field] * price / 1_000_000 / peak_usd(fixed)
+    print(field, f"{volume:.2%} of tokens, {spend:.2%} of estimated cost")
+
+for trial in read("eval/history/stream-live.json")["rows"]:
+    usage = trial["known_usage"]
+    print(trial["scenario"], usage["total_tokens"], f"USD {peak_usd(usage):.7f}", trial["final_ms"], "ms")
+'@ | python -
+```
+
 退款成本同题实验覆盖只询价、确认、撤回与改退另一件。[主比较](history/refund-context)按用例保存两版买家对话、卡片、逐轮账本和供应商用量；[R08 反序复验](history/refund-context/reverse)单独统计。从源码仓库运行 `python scripts/refund_context_results.py` 即可按原始回执复算。需要重新调用模型时，配置 `MODULE2_TEST_ADMIN_DSN`、DeepSeek 凭据和项目依赖，运行 `python scripts/compare_refund_context.py R08 R10 R01 change --out .local/refund-main`，再运行 `python scripts/compare_refund_context.py R08 --reverse --out .local/refund-main/reverse`。
 
 [撤销退款后改问尺码](history/refund-context/boundary)单列两版回复及尺码工具的原始查询结果。复现实跑沿用上面的配置，并准备配置说明中的本地 BGE-M3 权重，运行 `python scripts/compare_refund_context.py switch --out .local/refund-main/boundary`。旧订单规格与商品推荐分别检查，推荐需要当前商品的尺码依据。以上实跑命令均会调用模型；离线复算直接使用已保存的回执。
