@@ -18,6 +18,7 @@ from . import (
     shopping_finder,
     customer_actions,
     customer_model,
+    customer_tool_scope,
     gateway,
     handoff_dialogue,
     merchant_releases,
@@ -26,7 +27,7 @@ from . import (
     tickets,
 )
 from .buyer_progress import public_steps
-from .advisor_catalog import PRODUCTS, body_fit_receipt, preference
+from .advisor_catalog import PRODUCTS, body_fit_receipt, catalog_product_id, preference
 from .case_store import ServiceCase, instances, load_case
 
 
@@ -583,11 +584,11 @@ def operate(store, cur, conv, job, case, name, args, work, design="baseline", *,
         return {"saved": p.field, "value": p.value}, case
     if name == "check_body_fit":
         query = BodyFit.model_validate(args)
-        product = PRODUCTS.get(query.sku)
-        if not product or product["shop"] != conv["merchant"] or "measurements" not in product:
+        sku = catalog_product_id(conv["merchant"], query.sku)
+        if not sku or "measurements" not in PRODUCTS[sku]:
             raise HTTPException(422, "请选择本店服饰商品核对尺码")
-        result = body_fit_receipt(query.sku, query.height_cm, query.weight_kg)
-        work.setdefault("surface", {}).setdefault("body_fits", {})[query.sku] = result
+        result = body_fit_receipt(sku, query.height_cm, query.weight_kg)
+        work.setdefault("surface", {}).setdefault("body_fits", {})[sku] = result
         return result, case
     if name == "show_products":
         options = Picks.model_validate(args)
@@ -723,6 +724,10 @@ def operate(store, cur, conv, job, case, name, args, work, design="baseline", *,
         return result, case
     if name == "browse_catalog":
         sku=CatalogQuery.model_validate(args).sku
+        if sku is not None:
+            sku = catalog_product_id(conv["merchant"], sku)
+            if sku is None:
+                raise HTTPException(404, "本店没有这个在售商品，请先查本店目录。")
         result=catalog(cur,conv,sku)
         if not sku and len(result["products"])>60:
             # The full stockroom stays queryable. Send a compact model index first.
@@ -1066,6 +1071,8 @@ def process(store, job):
             if (work.get("preview_intent") or {}).get("action") in ("confirm", "cancel", "unclear"):
                 blocked.update({"manage_case", "preview_refund", "prepare_refund_group"})
             specs = [s for s in specs if s["function"]["name"] not in blocked]
+            if os.environ.get("SERVICE_CUSTOMER_TOOL_SCOPE", "full") == "adaptive":
+                specs = customer_tool_scope.select(specs, job["input"]["text"], work, required_tool)
             current = dict(case_id=str(case.id), operation_id=case.state.get("operation_id"),
                            pending_preview=case.state.get("shown_preview"))
             cur.execute(
@@ -1170,11 +1177,17 @@ def process(store, job):
                         raise ValueError("本次无此工具")
                     if name in EXTRA:
                         EXTRA[name][0].model_validate(args)
-                    with cur.connection.transaction():
-                        result, case = operate(
-                            store, cur, conv, job, case, name, args, work, design,
-                            handoff_basis=handoffs.get(call["id"]),
-                        )
+                    if name == customer_tool_scope.OPEN_TOOLS:
+                        if args != {}:
+                            raise ValueError("展开工具无需参数")
+                        work["service_tools_open"] = True
+                        result = {"available_next_step": "本轮店铺授权工具已展开，请查询后答复买家"}
+                    else:
+                        with cur.connection.transaction():
+                            result, case = operate(
+                                store, cur, conv, job, case, name, args, work, design,
+                                handoff_basis=handoffs.get(call["id"]),
+                            )
                     result = compact(result)
                 except (HTTPException, ValidationError, ValueError) as exc:
                     result = {"error": str(getattr(exc, "detail", exc))[:600]}

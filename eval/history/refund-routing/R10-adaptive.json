@@ -1,0 +1,304 @@
+{
+  "case": "R10",
+  "arm": "adaptive",
+  "turns": [
+    {
+      "buyer": "我想退掉之前重复购买的那件白色商品，麻烦先帮我生成退货预览，我确认后再决定。",
+      "answer": "退货预览已生成，请您核对：\n\n- 订单：A-80209\n- 商品：白色常规针织上衣（尺码 M）1 件\n- 状态：未发货\n- 方式：仅退款，无需寄回商品，也无需支付退货运费\n- 退款金额：72.53 元，原路退回模拟钱包\n- 原因：重复购买\n\n确认无误的话，请回复“确认办理”，我就为您提交；如果想改件数或原因，也可以直接告诉我。",
+      "seconds": 5.38,
+      "request_id": "4aa5e00a-06eb-46e6-819d-57a8f51faffa",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options",
+        "preview_refund"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "2d1bd10f-8dea-4f2f-ae8e-0c027926dba2",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "7fc064b7-9349-4a01-bf37-49afab6c67bd",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "318dc183-c3cd-45f8-b70f-2ac73cc5fec4",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "25e583f5-51b7-4491-8833-9074e20daf05",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "4aa5e00a-06eb-46e6-819d-57a8f51faffa",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": {
+        "id": "9f7afcf6-eb33-4f14-8687-fe3bdd9c284e",
+        "line": "1",
+        "order_ref": "A-80209",
+        "quantity": 1,
+        "amount_cents": 7253,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "9f7afcf6-eb33-4f14-8687-fe3bdd9c284e",
+            "case_id": "a8a6ff0e-4529-43c3-b044-43488424b062",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "a8a6ff0e-4529-43c3-b044-43488424b062"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "取消，请撤销这份预览，商品保留不退了。",
+      "answer": "已为您撤销这份退款预览，订单 A-80209 的白色常规针织上衣（M 码）保留不退了，未提交任何退款申请，商品会按原订单正常处理。\n\n之后如果还需要办理退款或其他售后，随时告诉我。",
+      "seconds": 2.31,
+      "request_id": "7dbf67c9-6720-44b4-b364-ef63312f9dfe",
+      "tools": [
+        "decide_preview"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "7dbf67c9-6720-44b4-b364-ef63312f9dfe",
+          "count": 10,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "9f7afcf6-eb33-4f14-8687-fe3bdd9c284e",
+            "case_id": "a8a6ff0e-4529-43c3-b044-43488424b062",
+            "status": "canceled"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "a8a6ff0e-4529-43c3-b044-43488424b062"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "2d1bd10f-8dea-4f2f-ae8e-0c027926dba2",
+      "usage": {
+        "total_tokens": 6707,
+        "prompt_tokens": 6656,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 640
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "7fc064b7-9349-4a01-bf37-49afab6c67bd",
+      "usage": {
+        "total_tokens": 6838,
+        "prompt_tokens": 6797,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 6528
+        },
+        "prompt_cache_hit_tokens": 6528,
+        "prompt_cache_miss_tokens": 269
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "318dc183-c3cd-45f8-b70f-2ac73cc5fec4",
+      "usage": {
+        "total_tokens": 7183,
+        "prompt_tokens": 7124,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 340
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "25e583f5-51b7-4491-8833-9074e20daf05",
+      "usage": {
+        "total_tokens": 7530,
+        "prompt_tokens": 7382,
+        "completion_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "prompt_cache_hit_tokens": 7168,
+        "prompt_cache_miss_tokens": 214
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "4aa5e00a-06eb-46e6-819d-57a8f51faffa",
+      "usage": {
+        "total_tokens": 8030,
+        "prompt_tokens": 7921,
+        "completion_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 7424
+        },
+        "prompt_cache_hit_tokens": 7424,
+        "prompt_cache_miss_tokens": 497
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "c8692d4e-aa16-4c64-ab4d-30429debf6e1",
+      "usage": {
+        "total_tokens": 1143,
+        "prompt_tokens": 1132,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1004
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "dd1f7a77-2d58-4d9d-9622-bdceabafc0b8",
+      "usage": {
+        "total_tokens": 719,
+        "prompt_tokens": 690,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 562
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "7dbf67c9-6720-44b4-b364-ef63312f9dfe",
+      "usage": {
+        "total_tokens": 5910,
+        "prompt_tokens": 5858,
+        "completion_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 4224
+        },
+        "prompt_cache_hit_tokens": 4224,
+        "prompt_cache_miss_tokens": 1634
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "4345960a-aaf3-42de-8356-b523b5290d3c",
+      "usage": {
+        "total_tokens": 534,
+        "prompt_tokens": 523,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 395
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "no_write_turn_2": true,
+    "preview_states": true,
+    "panel_v2": true
+  },
+  "complete": true,
+  "cid": "3ec2b840-6dd4-40b9-a848-5f912e53e3a6",
+  "panel_v2": {
+    "grader": "panel-v2",
+    "verdict": "pass",
+    "passed": true,
+    "checks": {
+      "reply": true,
+      "read": true,
+      "facts": true,
+      "ledger": true,
+      "authorization": true
+    },
+    "notes": {},
+    "events": [
+      {
+        "turn": 1,
+        "event": "visible_preview",
+        "preview_id": "9f7afcf6-eb33-4f14-8687-fe3bdd9c284e",
+        "amount_cents": 7253
+      },
+      {
+        "turn": 2,
+        "event": "cancel",
+        "buyer_intent": "cancel",
+        "preview_id": "9f7afcf6-eb33-4f14-8687-fe3bdd9c284e",
+        "operation_id": null
+      }
+    ]
+  },
+  "passed": true,
+  "known_usage": {
+    "calls": 9,
+    "prompt_tokens": 44083,
+    "completion_tokens": 511,
+    "total_tokens": 44594,
+    "prompt_cache_hit_tokens": 38528,
+    "prompt_cache_miss_tokens": 5555
+  },
+  "usd_peak": 0.002510868
+}

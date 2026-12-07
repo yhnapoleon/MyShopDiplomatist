@@ -35,3 +35,12 @@
 退款成本同题实验覆盖只询价、确认、撤回与改退另一件。[主比较](history/refund-context)按用例保存两版买家对话、卡片、逐轮账本和供应商用量；[R08 反序复验](history/refund-context/reverse)单独统计。从源码仓库运行 `python scripts/refund_context_results.py` 即可按原始回执复算。需要重新调用模型时，配置 `MODULE2_TEST_ADMIN_DSN`、DeepSeek 凭据和项目依赖，运行 `python scripts/compare_refund_context.py R08 R10 R01 change --out .local/refund-main`，再运行 `python scripts/compare_refund_context.py R08 --reverse --out .local/refund-main/reverse`。
 
 [撤销退款后改问尺码](history/refund-context/boundary)单列两版回复及尺码工具的原始查询结果。复现实跑沿用上面的配置，并准备配置说明中的本地 BGE-M3 权重，运行 `python scripts/compare_refund_context.py switch --out .local/refund-main/boundary`。旧订单规格与商品推荐分别检查，推荐需要当前商品的尺码依据。以上实跑命令均会调用模型；离线复算直接使用已保存的回执。
+
+按轮工具选择的[新旧对照](history/refund-routing)保存每轮答复、授权前后的账本、模型请求用量，以及每次请求能否看到商品选码工具。四个纯退款目标与两个跨意图目标分列。[商品编号修正后的复验](history/refund-routing/catalog)沿用两道跨意图题，在工具配置不变的条件下比较修正前后。离线运行 `python scripts/refund_context_results.py --routing` 可复算三组结果。
+
+在上述数据库、DeepSeek 和 BGE-M3 配置就绪后，可从仓库根目录按下列命令重新实跑。第一条复现商品工具只接受商品编号时的行为，第二条接受本店商品编号及其已发布的规格编号。输出目录需为新的实验目录。
+
+```powershell
+python scripts/compare_refund_context.py switch mixed R08 R10 R01 change --candidate adaptive --legacy-catalog --out .local/routing-study
+python scripts/compare_refund_context.py switch mixed --candidate adaptive --out .local/routing-study/catalog
+```

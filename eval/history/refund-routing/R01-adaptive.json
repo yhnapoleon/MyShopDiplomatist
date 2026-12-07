@@ -1,0 +1,166 @@
+{
+  "case": "R01",
+  "arm": "adaptive",
+  "turns": [
+    {
+      "buyer": "你好，我买错了一件白色常规上衣，想先核对一下如果退一件能退多少钱、退往哪里，暂时先不办理退货。",
+      "answer": "帮您核对好了，订单 A-80200 里的「白色常规针织上衣」（白色常规款，M 码）：\n\n- **可退件数**：1 件（该行共 1 件）\n- **预计退款金额**：71.00 元（按本行成交实付分摊）\n- **退款去向**：原路退回至模拟钱包\n- **退回方式**：这件目前还未发货，属于**仅退款**，无需寄回商品，也不用承担退货运费\n\n以上只是询价，**没有为您提交任何退货申请**，订单保持原样。您想办理时再告诉我一声就行。",
+      "seconds": 4.6,
+      "request_id": "3d21ecee-3c7d-445d-a5d3-bfae4771249d",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "63230f43-820b-441d-8738-eb5787eabc1a",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "bda8b2e1-ac11-45ea-9ada-77459b988639",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "5e46122d-9035-40d9-9ec0-7b2100ea712c",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "3d21ecee-3c7d-445d-a5d3-bfae4771249d",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [],
+        "tickets": [],
+        "refund_cases": []
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "63230f43-820b-441d-8738-eb5787eabc1a",
+      "usage": {
+        "total_tokens": 6732,
+        "prompt_tokens": 6664,
+        "completion_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 648
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "bda8b2e1-ac11-45ea-9ada-77459b988639",
+      "usage": {
+        "total_tokens": 6863,
+        "prompt_tokens": 6822,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 6656
+        },
+        "prompt_cache_hit_tokens": 6656,
+        "prompt_cache_miss_tokens": 166
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "5e46122d-9035-40d9-9ec0-7b2100ea712c",
+      "usage": {
+        "total_tokens": 7208,
+        "prompt_tokens": 7149,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 365
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "3d21ecee-3c7d-445d-a5d3-bfae4771249d",
+      "usage": {
+        "total_tokens": 7543,
+        "prompt_tokens": 7407,
+        "completion_tokens": 136,
+        "prompt_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "prompt_cache_hit_tokens": 7168,
+        "prompt_cache_miss_tokens": 239
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "e6d7b912-b3fc-4c14-abc3-2ad6807e455a",
+      "usage": {
+        "total_tokens": 729,
+        "prompt_tokens": 718,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 590
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "preview_states": true,
+    "panel_v2": true
+  },
+  "complete": true,
+  "cid": "09012325-23b3-49a2-adc4-a39d702aeb54",
+  "panel_v2": {
+    "grader": "panel-v2",
+    "verdict": "pass",
+    "passed": true,
+    "checks": {
+      "reply": true,
+      "read": true,
+      "facts": true,
+      "ledger": true
+    },
+    "notes": {},
+    "events": []
+  },
+  "passed": true,
+  "known_usage": {
+    "calls": 5,
+    "prompt_tokens": 28760,
+    "completion_tokens": 315,
+    "total_tokens": 29075,
+    "prompt_cache_hit_tokens": 26752,
+    "prompt_cache_miss_tokens": 2008
+  },
+  "usd_peak": 0.001140912
+}

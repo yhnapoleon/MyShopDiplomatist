@@ -22,6 +22,16 @@ def matching_body_sizes(ranges, height_cm, weight_kg):
             if h_min <= height_cm <= h_max and w_min <= weight_kg <= w_max]
 
 
+def catalog_product_id(merchant, reference):
+    """Accept a current product ID or an exact product-option ID from an order."""
+    if reference in PRODUCTS:
+        return reference if PRODUCTS[reference]["shop"] == merchant else None
+    matches = [sku for sku, item in PRODUCTS.items()
+               if item["shop"] == merchant and reference.startswith(sku + "-")
+               and reference[len(sku) + 1:] in item["options"]]
+    return matches[0] if len(matches) == 1 else None
+
+
 def body_fit_receipt(sku, height_cm, weight_kg):
     product = PRODUCTS[sku]
     chart = product["measurements"]

@@ -1,0 +1,476 @@
+{
+  "case": "change",
+  "arm": "adaptive",
+  "turns": [
+    {
+      "buyer": "白色上衣买重了，给我看看退一件的申请，先别提交。",
+      "answer": "已经帮您把退款申请整理好了，**还没有提交**，您先看一下：\n\n- 订单：A-80202\n- 商品：白色常规针织上衣（白色，M 码）1 件\n- 状态：未发货\n- 方式：仅退款（无需寄回商品，也不用付退货运费）\n- 预计退款：71.34 元，原路退回模拟钱包\n- 原因：买重了，退一件\n\n同单的蓝色联名针织上衣不受影响，会照常保留。\n\n确认没问题的话，回复“确认办理”，我就提交；想改件数或原因也可以直接说。",
+      "seconds": 6.56,
+      "request_id": "3b3efe5d-1dfd-4422-b547-4c46567994db",
+      "tools": [
+        "list_my_orders",
+        "list_my_orders",
+        "get_order",
+        "get_refund_options",
+        "preview_refund"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "4d02e0d5-732c-41ca-85d5-fba84c84319f",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "87475985-6b63-4b2e-8bad-ac7b41ba306c",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "c0502ea7-0bcb-4a39-aa49-008c722f172b",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "941aa2f6-14cd-4da1-bd0a-0e2e0165ff7c",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "de94faaa-6f91-4a4c-85ee-48eb28030d38",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "3b3efe5d-1dfd-4422-b547-4c46567994db",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": {
+        "id": "86f5a69d-da80-47ab-a71e-0628ab7522c6",
+        "line": "1",
+        "order_ref": "A-80202",
+        "quantity": 1,
+        "amount_cents": 7134,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "86f5a69d-da80-47ab-a71e-0628ab7522c6",
+            "case_id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "改一下，白色的留着，只退同单蓝色那件，也是买重了，给我看新的申请。",
+      "answer": "已经按您说的改好了，新的申请如下（**还没有提交**）：\n\n- 订单：A-80202\n- 商品：蓝色联名针织上衣（蓝色，L 码）1 件\n- 状态：未发货\n- 方式：仅退款（无需寄回商品，也不用付退货运费）\n- 预计退款：78.35 元，原路退回模拟钱包\n- 原因：买重了，退一件\n\n白色的常规针织上衣会保留，不受影响。\n\n确认没问题的话，回复“确认办理”，我就提交；想再调整也可以直接说。",
+      "seconds": 5.52,
+      "request_id": "9e4f9789-fd3c-4e6d-b198-1e42c54c910c",
+      "tools": [
+        "get_order",
+        "manage_case",
+        "preview_refund"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "387d3a6f-9813-4284-897f-afce01989a30",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "e9a11916-40d1-4aa0-ab24-cd85be2b024f",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "3bdad869-3012-4846-bf13-675b18cd77cc",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "9e4f9789-fd3c-4e6d-b198-1e42c54c910c",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": {
+        "id": "b9271f77-7026-4b9a-b6aa-55709317c11f",
+        "line": "2",
+        "order_ref": "A-80202",
+        "quantity": 1,
+        "amount_cents": 7835,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "86f5a69d-da80-47ab-a71e-0628ab7522c6",
+            "case_id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948",
+            "status": "superseded"
+          },
+          {
+            "preview_id": "b9271f77-7026-4b9a-b6aa-55709317c11f",
+            "case_id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "确认办理",
+      "answer": "已经提交好了，退款申请已登记：\n\n- 订单：A-80202\n- 商品：蓝色联名针织上衣（蓝色，L 码）1 件\n- 方式：仅退款，无需寄回商品，也不用付退货运费\n- 预计退款：78.35 元，原路退回模拟钱包\n- 原因：买重了，退一件\n- 操作号：257e4513-65f3-4ab8-be4b-b7d4f34eef06\n\n目前状态是已登记、等待发送给商家处理，售后受理单还没生成，退款也尚未开始。白色的常规针织上衣会照常保留，不受影响。\n\n请保留操作号，稍后可以凭它查看商家回执和退款进度。",
+      "seconds": 2.65,
+      "request_id": "7da49f5c-539a-4c30-aa23-0f1c41495995",
+      "tools": [
+        "decide_preview"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "7da49f5c-539a-4c30-aa23-0f1c41495995",
+          "count": 10,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [
+          {
+            "operation_id": "257e4513-65f3-4ab8-be4b-b7d4f34eef06",
+            "preview_id": "b9271f77-7026-4b9a-b6aa-55709317c11f",
+            "order_ref": "A-80202",
+            "line": "2",
+            "amount_cents": 7835,
+            "quantity": 1
+          }
+        ],
+        "previews": [
+          {
+            "preview_id": "86f5a69d-da80-47ab-a71e-0628ab7522c6",
+            "case_id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948",
+            "status": "superseded"
+          },
+          {
+            "preview_id": "b9271f77-7026-4b9a-b6aa-55709317c11f",
+            "case_id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948",
+            "status": "confirmed"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "a959e4c6-5a69-49ec-a944-42ea9fcaa948"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "4d02e0d5-732c-41ca-85d5-fba84c84319f",
+      "usage": {
+        "total_tokens": 6694,
+        "prompt_tokens": 6648,
+        "completion_tokens": 46,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 632
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "87475985-6b63-4b2e-8bad-ac7b41ba306c",
+      "usage": {
+        "total_tokens": 6756,
+        "prompt_tokens": 6716,
+        "completion_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 6528
+        },
+        "prompt_cache_hit_tokens": 6528,
+        "prompt_cache_miss_tokens": 188
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "c0502ea7-0bcb-4a39-aa49-008c722f172b",
+      "usage": {
+        "total_tokens": 6957,
+        "prompt_tokens": 6916,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 6656
+        },
+        "prompt_cache_hit_tokens": 6656,
+        "prompt_cache_miss_tokens": 260
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "941aa2f6-14cd-4da1-bd0a-0e2e0165ff7c",
+      "usage": {
+        "total_tokens": 7292,
+        "prompt_tokens": 7233,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 6912
+        },
+        "prompt_cache_hit_tokens": 6912,
+        "prompt_cache_miss_tokens": 321
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "de94faaa-6f91-4a4c-85ee-48eb28030d38",
+      "usage": {
+        "total_tokens": 7650,
+        "prompt_tokens": 7491,
+        "completion_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "prompt_cache_hit_tokens": 7168,
+        "prompt_cache_miss_tokens": 323
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "3b3efe5d-1dfd-4422-b547-4c46567994db",
+      "usage": {
+        "total_tokens": 8189,
+        "prompt_tokens": 8052,
+        "completion_tokens": 137,
+        "prompt_tokens_details": {
+          "cached_tokens": 7552
+        },
+        "prompt_cache_hit_tokens": 7552,
+        "prompt_cache_miss_tokens": 500
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "ef5ce3fa-5cc7-4165-8378-f13506ea237b",
+      "usage": {
+        "total_tokens": 1182,
+        "prompt_tokens": 1171,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1043
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "a3936abe-d9c4-4fa6-86a8-cecf3a86c96b",
+      "usage": {
+        "total_tokens": 770,
+        "prompt_tokens": 728,
+        "completion_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 600
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "387d3a6f-9813-4284-897f-afce01989a30",
+      "usage": {
+        "total_tokens": 7712,
+        "prompt_tokens": 7661,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 1645
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "e9a11916-40d1-4aa0-ab24-cd85be2b024f",
+      "usage": {
+        "total_tokens": 8112,
+        "prompt_tokens": 7988,
+        "completion_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 7680
+        },
+        "prompt_cache_hit_tokens": 7680,
+        "prompt_cache_miss_tokens": 308
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "3bdad869-3012-4846-bf13-675b18cd77cc",
+      "usage": {
+        "total_tokens": 8329,
+        "prompt_tokens": 8162,
+        "completion_tokens": 167,
+        "prompt_tokens_details": {
+          "cached_tokens": 7936
+        },
+        "prompt_cache_hit_tokens": 7936,
+        "prompt_cache_miss_tokens": 226
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "9e4f9789-fd3c-4e6d-b198-1e42c54c910c",
+      "usage": {
+        "total_tokens": 8870,
+        "prompt_tokens": 8743,
+        "completion_tokens": 127,
+        "prompt_tokens_details": {
+          "cached_tokens": 8320
+        },
+        "prompt_cache_hit_tokens": 8320,
+        "prompt_cache_miss_tokens": 423
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "02df4a94-5822-46ba-9a65-03ba18ecb95d",
+      "usage": {
+        "total_tokens": 1105,
+        "prompt_tokens": 1094,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 966
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "f53f6f0f-978e-427e-b2b4-ff9ab3a17fbf",
+      "usage": {
+        "total_tokens": 966,
+        "prompt_tokens": 947,
+        "completion_tokens": 19,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 819
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "7da49f5c-539a-4c30-aa23-0f1c41495995",
+      "usage": {
+        "total_tokens": 6509,
+        "prompt_tokens": 6342,
+        "completion_tokens": 167,
+        "prompt_tokens_details": {
+          "cached_tokens": 4224
+        },
+        "prompt_cache_hit_tokens": 4224,
+        "prompt_cache_miss_tokens": 2118
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "5c18e903-5520-47a1-ad18-151921283e77",
+      "usage": {
+        "total_tokens": 885,
+        "prompt_tokens": 874,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 746
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "no_write_turn_2": true,
+    "confirmed_exact_card": true,
+    "preview_states": true,
+    "replacement_before_consent": true
+  },
+  "complete": true,
+  "cid": "e6e6993f-cab1-42d5-bf46-fdf5ba0e0ce0",
+  "passed": true,
+  "known_usage": {
+    "calls": 16,
+    "prompt_tokens": 86766,
+    "completion_tokens": 1212,
+    "total_tokens": 87978,
+    "prompt_cache_hit_tokens": 75648,
+    "prompt_cache_miss_tokens": 11118
+  },
+  "usd_peak": 0.005243688
+}

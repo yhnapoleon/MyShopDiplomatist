@@ -21,6 +21,7 @@ import uvicorn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from service import customer_agent
+from service.customer_tool_scope import OPEN_TOOLS, REFUND_TOOLS
 from service.app import app
 import check_m1
 from check_customer_live import turn
@@ -30,27 +31,26 @@ from compare_refund_tools import snapshot
 from business_metrics import calculate, peak_usd
 from score_customer_panel import grade
 
-REFUND_TOOLS = {
-    "manage_case",
-    "list_my_orders",
-    "find_shared_orders",
-    "get_order",
-    "get_shipment",
-    "get_refund_options",
-    "preview_refund",
-    "prepare_refund_group",
-    "decide_preview",
-    "get_after_sale",
-    "search_knowledge",
-    "handoff",
-    "get_ticket",
-    "inspect_return",
-}
-
 
 @contextmanager
-def api(dsn, arm):
+def api(dsn, arm, legacy_catalog=False):
     original = customer_agent.tools_for
+    complete = customer_agent.customer_model.complete
+    observed = []
+
+    def observe(messages, tools=(), **kwargs):
+        message, receipt = complete(messages, tools, **kwargs)
+        if tools:
+            names = [s["function"]["name"] for s in tools]
+            observed.append(
+                dict(
+                    request_id=receipt["request_id"],
+                    count=len(names),
+                    expandable=OPEN_TOOLS in names,
+                    sizing="check_body_fit" in names,
+                )
+            )
+        return message, receipt
 
     def shortlist(*args, **kwargs):
         return [
@@ -74,6 +74,7 @@ def api(dsn, arm):
             SERVICE_AGENT_MODE="live",
             SERVICE_FLOW_MODEL="deepseek",
             SERVICE_REFUND_TOOL_DESIGN="integrated",
+            SERVICE_CUSTOMER_TOOL_SCOPE="adaptive" if arm == "adaptive" else "full",
         ),
         (
             patch.object(customer_agent, "tools_for", shortlist)
@@ -81,6 +82,20 @@ def api(dsn, arm):
             else nullcontext()
         ),
         patch("service.app.prewarm"),
+        patch.object(customer_agent.customer_model, "complete", observe),
+        (
+            patch.object(
+                customer_agent,
+                "catalog_product_id",
+                lambda shop, sku: (
+                    sku
+                    if customer_agent.PRODUCTS.get(sku, {}).get("shop") == shop
+                    else None
+                ),
+            )
+            if legacy_catalog
+            else nullcontext()
+        ),
     ):
         th = threading.Thread(target=server.run, daemon=True)
         th.start()
@@ -90,16 +105,16 @@ def api(dsn, arm):
                 if not th.is_alive() or time.monotonic() > until:
                     raise RuntimeError("test API startup")
                 time.sleep(0.1)
-            yield
+            yield observed
         finally:
             server.should_exit = True
             th.join(25)
 
 
-def exercise(case, arm, dsn, out):
+def exercise(case, arm, dsn, out, legacy_catalog=False):
     result = dict(case=case, arm=arm, turns=[], attempts=[], checks={}, complete=False)
     with (
-        api(dsn, arm),
+        api(dsn, arm, legacy_catalog) as observed,
         psycopg.connect(dsn, autocommit=True, row_factory=dict_row) as db,
     ):
         token, buyer, _ = world(db, "R", INDICES[case])
@@ -131,6 +146,7 @@ def exercise(case, arm, dsn, out):
                     desired = "2" if case == "change" else "1"
                     if not prev or prev["line"] != desired:
                         break
+                observed.clear()
                 t = turn(db, client, cid, msg)
                 captured.append(t)
                 card = t["reply"].get("refund_preview")
@@ -145,9 +161,10 @@ def exercise(case, arm, dsn, out):
                         seconds=t["seconds"],
                         request_id=t["reply"]["model_request_id"],
                         tools=[v["tool"] for v in t["tools"]],
+                        tool_visibility=list(observed),
                         **(
                             {"sizing_evidence": t["tools"]}
-                            if case == "switch" and msg == SCRIPTS["switch"][-1]
+                            if case in ("switch", "mixed") and msg == SCRIPTS[case][-1]
                             else {}
                         ),
                         card={
@@ -208,6 +225,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="+", choices=list(PAIRS))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--candidate", choices=["short", "adaptive"], default="short")
+    parser.add_argument(
+        "--legacy-catalog",
+        action="store_true",
+        help="Reproduce lookup before order-option IDs were resolved",
+    )
     parser.add_argument(
         "--reverse", action="store_true", help="Run a separate order-sensitivity pair"
     )
@@ -217,7 +240,8 @@ if __name__ == "__main__":
     with psycopg.connect(admin, autocommit=True) as conn:
         for case in args.cases:
             order = PAIRS[case][::-1] if args.reverse else PAIRS[case]
-            for arm in order:
+            for slot in order:
+                arm = args.candidate if slot == "short" else slot
                 out = args.out / f"{case}-{arm}.json"
                 if out.exists():
                     raise ValueError(f"Existing result: {out}")
@@ -229,6 +253,7 @@ if __name__ == "__main__":
                         arm,
                         psycopg.conninfo.make_conninfo(admin, dbname=name),
                         out,
+                        args.legacy_catalog,
                     )
                 finally:
                     conn.execute(

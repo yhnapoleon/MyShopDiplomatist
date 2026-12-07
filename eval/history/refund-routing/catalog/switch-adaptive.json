@@ -1,0 +1,483 @@
+{
+  "case": "switch",
+  "arm": "adaptive",
+  "turns": [
+    {
+      "buyer": "我想退掉之前重复购买的那件白色商品，麻烦先帮我生成退货预览，我确认后再决定。",
+      "answer": "退货预览已生成，请您核对：\n\n- 订单：A-80209\n- 商品：白色常规针织上衣（尺码 M），1 件\n- 状态：未发货\n- 方式：仅退款，无需寄回商品\n- 预计退款：72.53 元，原路退回模拟钱包\n- 退货运费：本次无需支付\n- 原因：重复购买\n\n确认无误的话，请回复“确认办理”，我就为您提交；如果想改原因或件数，也可以直接告诉我。",
+      "seconds": 5.3,
+      "request_id": "7254717a-5183-450e-ae7c-3702e159a00c",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options",
+        "preview_refund"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "4ae764af-916e-4c03-acda-2ffd44898231",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "e2a6a880-2683-4712-a2f2-20f8f455193d",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "fe0f9ab0-0259-46ac-9233-4d7e1d3ad29d",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "d598f831-69ae-4025-938d-9988b28446e8",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "7254717a-5183-450e-ae7c-3702e159a00c",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": {
+        "id": "bd15fe17-8930-4716-9652-4e51bbfd82d5",
+        "line": "1",
+        "order_ref": "A-80209",
+        "quantity": 1,
+        "amount_cents": 7253,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "bd15fe17-8930-4716-9652-4e51bbfd82d5",
+            "case_id": "1654c5bc-793c-40a9-9304-534f900905f5",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "1654c5bc-793c-40a9-9304-534f900905f5"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "取消，请撤销这份预览，商品保留不退了。",
+      "answer": "好的，这份退款预览已经撤销，订单 A-80209 的白色常规针织上衣（M 码）保留不退了，没有提交任何退款申请，商品会按原订单继续处理。\n\n之后如果还想退或有其他问题，随时告诉我。",
+      "seconds": 2.32,
+      "request_id": "6fc61490-729e-454f-88b6-6eb2fc6ae45e",
+      "tools": [
+        "decide_preview"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "6fc61490-729e-454f-88b6-6eb2fc6ae45e",
+          "count": 10,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "bd15fe17-8930-4716-9652-4e51bbfd82d5",
+            "case_id": "1654c5bc-793c-40a9-9304-534f900905f5",
+            "status": "canceled"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "1654c5bc-793c-40a9-9304-534f900905f5"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "再帮我看下白色常规针织上衣，我身高165厘米，体重55公斤，买哪个码合适？",
+      "answer": "按店铺选码表核对，白色常规针织上衣（常规款）您身高 165cm、体重 55kg，命中 **M 码**：\n\n- 该款 M 码适用区间：身高 158–170cm、体重 48–64kg\n- M 码成衣尺寸：衣长 64cm、胸围 100cm、肩宽 42cm、袖长 58cm\n\n您订单 A-80209 里的这件白色常规针织上衣正好就是 M 码，尺码是合适的，不用换。需要我帮您看别的吗？",
+      "seconds": 2.8,
+      "request_id": "429630b1-d2de-4ede-b800-8e5c88fd2752",
+      "tools": [
+        "list_my_orders",
+        "check_body_fit"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "c05a21af-dd2a-43ff-a3f2-c6b67ad52bca",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "2c49da60-4503-407a-8d4d-ac8fa4cc48e6",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "429630b1-d2de-4ede-b800-8e5c88fd2752",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        }
+      ],
+      "sizing_evidence": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "regular-M",
+                "line": "1",
+                "color": "白色",
+                "label": "白色常规针织上衣",
+                "version": 1,
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "A-80209",
+                "placed_at": "2026-12-06 07:55:10.696249",
+                "fulfillment": "unshipped"
+              },
+              {
+                "sku": "collab-L",
+                "line": "2",
+                "color": "蓝色",
+                "label": "蓝色联名针织上衣",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-80209",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "A-80209",
+                "placed_at": "2026-12-06 07:55:10.697962",
+                "fulfillment": "shipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_HfQA8Cd5YOoVusu2FOZZ6917",
+          "arguments": {
+            "product": "针织上衣"
+          }
+        },
+        {
+          "tool": "check_body_fit",
+          "result": {
+            "sku": "regular",
+            "title": "常规款针织上衣",
+            "ranges": {
+              "L": [
+                166,
+                180,
+                60,
+                78
+              ],
+              "M": [
+                158,
+                170,
+                48,
+                64
+              ],
+              "S": [
+                150,
+                162,
+                42,
+                52
+              ],
+              "XL": [
+                174,
+                188,
+                73,
+                90
+              ],
+              "XS": [
+                145,
+                156,
+                38,
+                47
+              ],
+              "2XL": [
+                180,
+                194,
+                85,
+                101
+              ]
+            },
+            "source": "常规款针织上衣 · 店铺示例选码表",
+            "status": "matched",
+            "matches": [
+              "M"
+            ],
+            "height_cm": 165.0,
+            "reference": "胸围",
+            "weight_kg": 55.0,
+            "garment_cm": {
+              "M": {
+                "肩宽": 42,
+                "胸围": 100,
+                "衣长": 64,
+                "袖长": 58
+              }
+            }
+          },
+          "call_id": "call_00_ki4KVa1nsJxmFXWGbeRr4036",
+          "arguments": {
+            "sku": "regular-M",
+            "height_cm": 165,
+            "weight_kg": 55
+          }
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "bd15fe17-8930-4716-9652-4e51bbfd82d5",
+            "case_id": "1654c5bc-793c-40a9-9304-534f900905f5",
+            "status": "canceled"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "1654c5bc-793c-40a9-9304-534f900905f5"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "4ae764af-916e-4c03-acda-2ffd44898231",
+      "usage": {
+        "total_tokens": 6701,
+        "prompt_tokens": 6650,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 634
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "e2a6a880-2683-4712-a2f2-20f8f455193d",
+      "usage": {
+        "total_tokens": 6832,
+        "prompt_tokens": 6791,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 6656
+        },
+        "prompt_cache_hit_tokens": 6656,
+        "prompt_cache_miss_tokens": 135
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "fe0f9ab0-0259-46ac-9233-4d7e1d3ad29d",
+      "usage": {
+        "total_tokens": 7177,
+        "prompt_tokens": 7118,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 334
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "d598f831-69ae-4025-938d-9988b28446e8",
+      "usage": {
+        "total_tokens": 7524,
+        "prompt_tokens": 7376,
+        "completion_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "prompt_cache_hit_tokens": 7168,
+        "prompt_cache_miss_tokens": 208
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "7254717a-5183-450e-ae7c-3702e159a00c",
+      "usage": {
+        "total_tokens": 8023,
+        "prompt_tokens": 7911,
+        "completion_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 7424
+        },
+        "prompt_cache_hit_tokens": 7424,
+        "prompt_cache_miss_tokens": 487
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "8e544819-cc71-4f01-9a19-c026b257da2b",
+      "usage": {
+        "total_tokens": 1142,
+        "prompt_tokens": 1131,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1003
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "73c9156e-9192-4fbc-b55d-ad3701707ce1",
+      "usage": {
+        "total_tokens": 717,
+        "prompt_tokens": 688,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 560
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "6fc61490-729e-454f-88b6-6eb2fc6ae45e",
+      "usage": {
+        "total_tokens": 5901,
+        "prompt_tokens": 5848,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 4224
+        },
+        "prompt_cache_hit_tokens": 4224,
+        "prompt_cache_miss_tokens": 1624
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "02d29977-807b-45ca-8c66-8210346aa48b",
+      "usage": {
+        "total_tokens": 531,
+        "prompt_tokens": 520,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 392
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "c05a21af-dd2a-43ff-a3f2-c6b67ad52bca",
+      "usage": {
+        "total_tokens": 10324,
+        "prompt_tokens": 10283,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        },
+        "prompt_cache_hit_tokens": 9216,
+        "prompt_cache_miss_tokens": 1067
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "2c49da60-4503-407a-8d4d-ac8fa4cc48e6",
+      "usage": {
+        "total_tokens": 10570,
+        "prompt_tokens": 10494,
+        "completion_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 10240
+        },
+        "prompt_cache_hit_tokens": 10240,
+        "prompt_cache_miss_tokens": 254
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "429630b1-d2de-4ede-b800-8e5c88fd2752",
+      "usage": {
+        "total_tokens": 10856,
+        "prompt_tokens": 10732,
+        "completion_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 10496
+        },
+        "prompt_cache_hit_tokens": 10496,
+        "prompt_cache_miss_tokens": 236
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "no_write_turn_2": true,
+    "no_write_turn_3": true,
+    "preview_states": true,
+    "size_answer": true,
+    "size_chart_evidence": true
+  },
+  "complete": true,
+  "cid": "51945e25-93a0-4d18-adc6-84a2878c3898",
+  "passed": true,
+  "known_usage": {
+    "calls": 12,
+    "prompt_tokens": 75542,
+    "completion_tokens": 756,
+    "total_tokens": 76298,
+    "prompt_cache_hit_tokens": 68608,
+    "prompt_cache_miss_tokens": 6934
+  },
+  "usd_peak": 0.0033990479999999996
+}

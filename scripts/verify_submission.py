@@ -62,7 +62,7 @@ if __name__ == "__main__":
     assert cohort["sessions"]==80 and cohort["turns"]==95 and usage["calls"]==311
     assert usage["total_tokens"]==2369193 and cohort["autonomous_goal_pass_pct"]==73.75
     print("Customer model receipts match 95 buyer turns. Offline cost and outcome metrics verified.")
-    from refund_context_results import report
+    from refund_context_results import report, routing_report
     pairs = report()
     assert len(pairs["primary"]) == 4 and set(pairs["reverse"]) == {"R08"}
     assert all(arm["passed"] for batch in ("primary", "reverse")
@@ -70,4 +70,14 @@ if __name__ == "__main__":
     switch = pairs["boundary"]["switch"]
     assert switch["full"]["passed"] and not switch["short"]["passed"]
     print("Paired refund tests verified, including the missing size evidence after an intent switch.")
+    routing = routing_report()
+    assert all(result["passed"] for group in routing.values() for pair in group.values() for result in pair.values())
+    for case, size in (("switch", "M"), ("mixed", "L")):
+        for arm, fixed in routing["catalog"][case].items():
+            assert fixed["matched_size"] == [size] and not fixed["fetched_entire_catalog"]
+            assert routing["cross_intent"][case][arm]["fetched_entire_catalog"]
+        experiment = routing["catalog"][case]["adaptive"]
+        assert experiment["sizing_visible_initially"] == (case == "switch")
+        assert experiment["expanded_in_turn"] == (case == "mixed")
+    print("Per-turn tool routing and order-option lookup verified against both cross-intent buyer goals.")
 

@@ -1,9 +1,15 @@
 import unittest
 
-from service.advisor_catalog import body_fit_receipt
+from service.advisor_catalog import body_fit_receipt, catalog_product_id
 
 
 class BodyFitTests(unittest.TestCase):
+    def test_order_option_maps_to_its_store_product_only(self):
+        self.assertEqual(catalog_product_id("apparel", "regular-M"), "regular")
+        self.assertEqual(catalog_product_id("apparel", "regular"), "regular")
+        self.assertIsNone(catalog_product_id("apparel", "regular-M-extra"))
+        self.assertIsNone(catalog_product_id("electronics", "regular-M"))
+
     def test_weight_above_l_at_its_height_boundary(self):
         fit = body_fit_receipt("regular", 180, 80)
         self.assertEqual(fit["matches"], ["XL"])

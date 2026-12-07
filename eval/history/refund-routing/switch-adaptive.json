@@ -1,0 +1,5737 @@
+{
+  "case": "switch",
+  "arm": "adaptive",
+  "turns": [
+    {
+      "buyer": "我想退掉之前重复购买的那件白色商品，麻烦先帮我生成退货预览，我确认后再决定。",
+      "answer": "退货预览已生成，请您核对：\n\n- 订单：A-80209\n- 商品：白色常规针织上衣（M 码，常规款），1 件\n- 状态：未发货\n- 方式：仅退款，无需寄回商品，也无需支付退货运费\n- 退款金额：72.53 元，原路退回模拟钱包\n- 原因：重复购买\n\n确认无误的话，请回复“确认办理”，我就为您提交；如果想改原因或件数，也可以直接告诉我。",
+      "seconds": 5.62,
+      "request_id": "7600a764-66f6-4dbd-9021-a6f9b57cfffa",
+      "tools": [
+        "list_my_orders",
+        "get_order",
+        "get_refund_options",
+        "preview_refund"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "6468c7f5-675b-42c0-9460-860a261a1395",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "2c5120de-c4b6-44d3-a606-0c6f5f23f6bb",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "1311f779-bbae-4fac-a970-3f096aa603a6",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "865e0844-78e8-4b07-aa19-c3c5af766a9f",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        },
+        {
+          "request_id": "7600a764-66f6-4dbd-9021-a6f9b57cfffa",
+          "count": 13,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": {
+        "id": "8a8fe2da-6a40-4ce2-89fe-e8f09fd68fa3",
+        "line": "1",
+        "order_ref": "A-80209",
+        "quantity": 1,
+        "amount_cents": 7253,
+        "payment_summary": "模拟钱包"
+      },
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "8a8fe2da-6a40-4ce2-89fe-e8f09fd68fa3",
+            "case_id": "ae2876b0-d10f-45de-b622-7a02b90a8a75",
+            "status": "pending"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "ae2876b0-d10f-45de-b622-7a02b90a8a75"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "取消，请撤销这份预览，商品保留不退了。",
+      "answer": "已为您撤销这份退款预览，订单 A-80209 的白色常规针织上衣（M 码）保留不退了，未提交任何退款申请，商品会按原订单正常处理。后续如需再办理退款或其他售后，随时告诉我。",
+      "seconds": 2.24,
+      "request_id": "b3c248bd-5206-451c-bb86-49803d58d89c",
+      "tools": [
+        "decide_preview"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "b3c248bd-5206-451c-bb86-49803d58d89c",
+          "count": 10,
+          "expandable": true,
+          "sizing": false
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "8a8fe2da-6a40-4ce2-89fe-e8f09fd68fa3",
+            "case_id": "ae2876b0-d10f-45de-b622-7a02b90a8a75",
+            "status": "canceled"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "ae2876b0-d10f-45de-b622-7a02b90a8a75"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "再帮我看下白色常规针织上衣，我身高165厘米，体重55公斤，买哪个码合适？",
+      "answer": "按店铺选码表核对，白色常规款针织上衣（常规款）165cm / 55kg 命中 **M 码**：\n\n- 成衣尺寸：衣长 64cm、胸围 100cm、肩宽 42cm、袖长 58cm\n- 该款 M 码对应身高 158–170cm、体重 48–64kg，您正好在区间内\n\n您订单 A-80209 里那件白色常规针织上衣本来就是 M 码，尺码是合适的，不用换。如果喜欢更宽松一点，也可以考虑 L 码（衣长 66cm、胸围 104cm），但按您的身高体重 M 码更贴合。",
+      "seconds": 5.55,
+      "request_id": "3c02d91d-2974-48d2-adbf-983093a059f4",
+      "tools": [
+        "list_my_orders",
+        "check_body_fit",
+        "browse_catalog",
+        "browse_catalog",
+        "check_body_fit"
+      ],
+      "tool_visibility": [
+        {
+          "request_id": "d7a24c0d-a861-496b-8ca4-d5eefdf400d7",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "ddb105d7-e106-491f-a09b-38d5c3a6aa31",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "3183c851-e075-4423-9b55-1a325dd77be6",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "b61c1184-c4c9-4b67-a72d-52ee3a832c5b",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "054f4ad5-f181-4b02-9671-0bf09b23d393",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        },
+        {
+          "request_id": "3c02d91d-2974-48d2-adbf-983093a059f4",
+          "count": 25,
+          "expandable": false,
+          "sizing": true
+        }
+      ],
+      "sizing_evidence": [
+        {
+          "tool": "list_my_orders",
+          "result": {
+            "items": [
+              {
+                "sku": "regular-M",
+                "line": "1",
+                "color": "白色",
+                "label": "白色常规针织上衣",
+                "version": 1,
+                "packages": [],
+                "quantity": 1,
+                "order_ref": "A-80209",
+                "placed_at": "2026-12-06 07:53:16.817741",
+                "fulfillment": "unshipped"
+              },
+              {
+                "sku": "collab-L",
+                "line": "2",
+                "color": "蓝色",
+                "label": "蓝色联名针织上衣",
+                "version": 1,
+                "packages": [
+                  {
+                    "package": "P-80209",
+                    "quantity": null
+                  }
+                ],
+                "quantity": 1,
+                "order_ref": "A-80209",
+                "placed_at": "2026-12-06 07:53:16.819625",
+                "fulfillment": "shipped"
+              }
+            ],
+            "next_cursor": null
+          },
+          "call_id": "call_00_gEiRUOxniCB1FUBM5a7A3107",
+          "arguments": {
+            "product": "针织上衣"
+          }
+        },
+        {
+          "tool": "check_body_fit",
+          "result": {
+            "error": "请选择本店服饰商品核对尺码"
+          },
+          "call_id": "call_00_dgW5woV4mVHKenZBeRMX8834",
+          "arguments": {
+            "sku": "regular-M",
+            "height_cm": 165,
+            "weight_kg": 55
+          }
+        },
+        {
+          "tool": "browse_catalog",
+          "result": {
+            "error": "本店没有这个在售商品，请先查本店目录。"
+          },
+          "call_id": "call_00_Yt5Rzvddl9qzHrtxMmlD3621",
+          "arguments": {
+            "sku": "regular-M"
+          }
+        },
+        {
+          "tool": "browse_catalog",
+          "result": {
+            "products": [
+              {
+                "sku": "regular",
+                "tags": [
+                  "通勤",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "直身 / 常规肩线",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "针织面料有轻微弹性",
+                  "洗护": "30°C 以下轻柔机洗，深浅分洗；阴凉处悬挂晾干，禁止高温烘干。",
+                  "面料成分": "棉 80% · 锦纶 20%",
+                  "厚薄与穿着": "中等厚度，适合春秋单穿"
+                },
+                "title": "常规款针织上衣",
+                "colors": "白色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "周一配西裤，衣摆扎进去也很平整。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "喜欢再套一件衬衣的，最好先比一下胸围。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 864,
+                  "season_note": "中等厚度，适合春秋单穿"
+                },
+                "source": "常规款针织上衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "白色直身针织配靛蓝直筒裤，轮廓干净",
+                  "skirt": "把白色衣摆略收进咖啡色高腰裙，露出腰线",
+                  "pleats": "炭灰双褶裤让素色针织更适合通勤"
+                },
+                "category": "针织",
+                "variants": [
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "L",
+                    "available": 35,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "M",
+                    "available": 80,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "regular",
+                    "color": "白色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    180,
+                    60,
+                    78
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    48,
+                    64
+                  ],
+                  "S": [
+                    150,
+                    162,
+                    42,
+                    52
+                  ],
+                  "XL": [
+                    174,
+                    188,
+                    73,
+                    90
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    85,
+                    101
+                  ]
+                },
+                "description": "基础直筒版型，适合通勤、叠穿，轻柔机洗。",
+                "price_cents": 8900,
+                "capabilities": {
+                  "可机洗": "30°C 以下轻柔机洗，深浅分洗；阴凉处悬挂晾干，禁止高温烘干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      66,
+                      104,
+                      43,
+                      60
+                    ],
+                    "M": [
+                      64,
+                      100,
+                      42,
+                      58
+                    ],
+                    "S": [
+                      62,
+                      96,
+                      41,
+                      56
+                    ],
+                    "XL": [
+                      68,
+                      108,
+                      44,
+                      62
+                    ],
+                    "XS": [
+                      60,
+                      92,
+                      40,
+                      54
+                    ],
+                    "2XL": [
+                      70,
+                      112,
+                      45,
+                      64
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺扣好，由两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "collab",
+                "tags": [
+                  "周末",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "宽松 / 落肩",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "针织衣身微弹，印花区域避免拉伸",
+                  "洗护": "冷水轻柔机洗，印花处禁止刷洗；阴凉处平铺晾干，禁止烘干。",
+                  "面料成分": "棉 72% · 聚酯纤维 28%",
+                  "厚薄与穿着": "中等厚度，可在外套内叠穿"
+                },
+                "title": "联名款针织上衣",
+                "colors": "蓝色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "里面加薄长袖，肩膀活动起来挺舒服。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "落肩比我的正肩针织看起来更宽。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 536,
+                  "season_note": "中等厚度，可在外套内叠穿"
+                },
+                "source": "联名款针织上衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "上身宽松，下接直筒牛仔裤，裤脚保持利落",
+                  "joggers": "蓝色落肩针织配午夜蓝束脚裤，做同色系休闲搭配",
+                  "pleatskirt": "短扎衣角，留出粉色裙褶的层次"
+                },
+                "category": "针织",
+                "variants": [
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "L",
+                    "available": 25,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "M",
+                    "available": 35,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "collab",
+                    "color": "蓝色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    168,
+                    183,
+                    62,
+                    82
+                  ],
+                  "M": [
+                    158,
+                    172,
+                    48,
+                    66
+                  ],
+                  "S": [
+                    150,
+                    162,
+                    42,
+                    52
+                  ],
+                  "XL": [
+                    176,
+                    189,
+                    74,
+                    92
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    182,
+                    195,
+                    85,
+                    103
+                  ]
+                },
+                "description": "宽松落肩、印花图案，适合休闲穿搭，印花处避免刷洗。",
+                "price_cents": 10900,
+                "capabilities": {
+                  "可机洗": "冷水轻柔机洗，印花处禁止刷洗；阴凉处平铺晾干，禁止烘干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      68,
+                      116,
+                      54,
+                      63
+                    ],
+                    "M": [
+                      66,
+                      112,
+                      52,
+                      60
+                    ],
+                    "S": [
+                      64,
+                      108,
+                      50,
+                      57
+                    ],
+                    "XL": [
+                      70,
+                      120,
+                      56,
+                      66
+                    ],
+                    "XS": [
+                      62,
+                      104,
+                      48,
+                      54
+                    ],
+                    "2XL": [
+                      72,
+                      124,
+                      58,
+                      69
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺扣好，由两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "linen",
+                "tags": [
+                  "通勤",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "直身 / 圆弧下摆",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织面料无弹，选码需预留抬臂空间",
+                  "洗护": "冷水轻柔机洗，洗后整理领口，悬挂阴干。",
+                  "面料成分": "亚麻 55% · 棉 45%",
+                  "厚薄与穿着": "薄款，适合春夏单穿"
+                },
+                "title": "亚麻混纺衬衫",
+                "colors": "原麻色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "开着领口穿，走去地铁的路上挺透气。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "坐半天后下摆有褶，介意的话要熨一下。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏"
+                  ],
+                  "sales_30d": 718,
+                  "season_note": "薄款，适合春夏单穿"
+                },
+                "source": "亚麻混纺衬衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "浅上深下，牛仔布给薄衬衫增加分量",
+                  "wrapskirt": "原麻色压住深青裙的色彩，系带处露出腰线",
+                  "linentrousers": "原麻与燕麦米相近，宽裤腿延续衬衫的轻松感"
+                },
+                "category": "衬衫",
+                "variants": [
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linen",
+                    "color": "原麻色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    180,
+                    60,
+                    78
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    48,
+                    64
+                  ],
+                  "S": [
+                    150,
+                    162,
+                    42,
+                    52
+                  ],
+                  "XL": [
+                    174,
+                    188,
+                    73,
+                    90
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    85,
+                    101
+                  ]
+                },
+                "description": "透气的亚麻混纺布面，圆弧下摆，适合通勤或旅行时敞开叠穿。",
+                "price_cents": 14900,
+                "capabilities": {
+                  "可机洗": "冷水轻柔机洗，洗后整理领口，悬挂阴干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      72,
+                      110,
+                      45,
+                      60
+                    ],
+                    "M": [
+                      70,
+                      106,
+                      44,
+                      59
+                    ],
+                    "S": [
+                      68,
+                      102,
+                      43,
+                      58
+                    ],
+                    "XL": [
+                      74,
+                      114,
+                      46,
+                      61
+                    ],
+                    "XS": [
+                      66,
+                      98,
+                      42,
+                      57
+                    ],
+                    "2XL": [
+                      76,
+                      118,
+                      47,
+                      62
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺扣好，由两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "cardigan",
+                "tags": [
+                  "通勤",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "微宽松 / V 领",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "针织面料有弹性，内搭较厚时优先对照成衣胸围",
+                  "洗护": "冷水手洗，用毛巾吸去水分，平铺阴干。",
+                  "面料成分": "羊毛 35% · 棉 45% · 锦纶 20%",
+                  "厚薄与穿着": "中厚款，适合秋冬叠穿"
+                },
+                "title": "羊毛混纺开衫",
+                "colors": "苔绿色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "开扣搭白衬衫，早晚温差大时很好脱。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "洗完得留地方平铺，打理要花点时间。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 482,
+                  "season_note": "中厚款，适合秋冬叠穿"
+                },
+                "source": "羊毛混纺开衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "牛仔直筒裤平衡开衫的微宽松下摆",
+                  "skirt": "咖啡色半裙延续暖调，V 领开衫可敞开穿",
+                  "cordpants": "苔绿配铁锈橙，细绒条纹衬出秋冬针织质感"
+                },
+                "category": "针织",
+                "variants": [
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "cardigan",
+                    "color": "苔绿色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    180,
+                    60,
+                    78
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    48,
+                    64
+                  ],
+                  "S": [
+                    150,
+                    162,
+                    42,
+                    52
+                  ],
+                  "XL": [
+                    174,
+                    188,
+                    73,
+                    90
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    85,
+                    101
+                  ]
+                },
+                "description": "V 领低肩线，柔软的中厚针织，适合温差大的办公室。",
+                "price_cents": 18900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      65,
+                      112,
+                      50,
+                      57
+                    ],
+                    "M": [
+                      63,
+                      108,
+                      48,
+                      56
+                    ],
+                    "S": [
+                      61,
+                      104,
+                      46,
+                      55
+                    ],
+                    "XL": [
+                      67,
+                      116,
+                      52,
+                      58
+                    ],
+                    "XS": [
+                      59,
+                      100,
+                      44,
+                      54
+                    ],
+                    "2XL": [
+                      69,
+                      120,
+                      54,
+                      59
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺扣好，由两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "denim",
+                "tags": [
+                  "周末",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "直筒 / 中高腰",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "无弹腰头，按合身牛仔裤腰围和臀围核对",
+                  "洗护": "翻面单独冷水洗，拉好拉链，自然晾干。",
+                  "面料成分": "棉 100%",
+                  "厚薄与穿着": "中厚款，四季可穿"
+                },
+                "title": "原色直筒牛仔裤",
+                "colors": "靛蓝色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "裤腿从膝盖往下很直，配短卫衣好看。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "腰头没什么弹性，我是量旧裤子才定的码。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏",
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 906,
+                  "season_note": "中厚款，四季可穿"
+                },
+                "source": "原色直筒牛仔裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "denim",
+                    "color": "靛蓝色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "中高腰直筒剪裁，无弹丹宁布，从大腿到裤脚保留活动余量。",
+                "price_cents": 15900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      103,
+                      76,
+                      102,
+                      41
+                    ],
+                    "M": [
+                      101,
+                      72,
+                      98,
+                      40
+                    ],
+                    "S": [
+                      99,
+                      68,
+                      94,
+                      39
+                    ],
+                    "XL": [
+                      105,
+                      80,
+                      106,
+                      42
+                    ],
+                    "XS": [
+                      97,
+                      64,
+                      90,
+                      38
+                    ],
+                    "2XL": [
+                      107,
+                      84,
+                      110,
+                      43
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "平铺扣好腰头，横量腰口后乘二，得到成衣腰围。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "skirt",
+                "tags": [
+                  "通勤",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "A 字 / 高腰",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "固定腰头无弹，先核对腰围，再核对臀围",
+                  "洗护": "装洗衣袋轻柔机洗，低温熨烫，悬挂阴干。",
+                  "面料成分": "棉 65% · 聚酯纤维 35%",
+                  "厚薄与穿着": "中等厚度，适合春秋"
+                },
+                "title": "斜纹 A 字半裙",
+                "colors": "咖啡色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "咖啡色配米色衬衫，腰线很清楚。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "我坐下时更在意腰围，建议也量一下。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 317,
+                  "season_note": "中等厚度，适合春秋"
+                },
+                "source": "斜纹 A 字半裙 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裙装",
+                "variants": [
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "skirt",
+                    "color": "咖啡色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "中长 A 字裙，侧缝拉链与斜纹布面，坐下时裙摆仍有余量。",
+                "price_cents": 13900,
+                "capabilities": {
+                  "可机洗": "装洗衣袋轻柔机洗，低温熨烫，悬挂阴干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      80,
+                      74,
+                      104,
+                      152
+                    ],
+                    "M": [
+                      78,
+                      70,
+                      100,
+                      148
+                    ],
+                    "S": [
+                      76,
+                      66,
+                      96,
+                      144
+                    ],
+                    "XL": [
+                      82,
+                      78,
+                      108,
+                      156
+                    ],
+                    "XS": [
+                      74,
+                      62,
+                      92,
+                      140
+                    ],
+                    "2XL": [
+                      84,
+                      82,
+                      112,
+                      160
+                    ]
+                  },
+                  "labels": [
+                    "裙长",
+                    "腰围",
+                    "臀围",
+                    "下摆围"
+                  ],
+                  "method": "平铺扣好腰头，横量腰口后乘二，得到成衣腰围。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "mariner",
+                "tags": [
+                  "周末",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "圆领直身 / 常规肩线",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "棉针织横向微弹。",
+                  "洗护": "翻面装洗衣袋，30°C 以下轻柔机洗，整形阴干。",
+                  "面料成分": "棉 100%",
+                  "厚薄与穿着": "薄款，春秋可单穿或搭轻外套。"
+                },
+                "title": "海军条纹长袖 T 恤",
+                "colors": "奶白藏青条纹",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "领口露出一截条纹，搭深色外套挺精神。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "单穿是直身效果，我喜欢扎一点衣角。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 608,
+                  "season_note": "薄款，春秋可单穿或搭轻外套。"
+                },
+                "source": "海军条纹长袖 T 恤 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "靛蓝牛仔呼应藏青条纹，其他单品可用素色",
+                  "skirt": "咖啡色素裙能托住上半身的细条纹",
+                  "joggers": "午夜蓝呼应条纹，束脚更便于周末走动"
+                },
+                "category": "T 恤",
+                "variants": [
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "mariner",
+                    "color": "奶白藏青条纹",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    164,
+                    177,
+                    57,
+                    73
+                  ],
+                  "M": [
+                    157,
+                    169,
+                    49,
+                    62
+                  ],
+                  "S": [
+                    151,
+                    162,
+                    43,
+                    53
+                  ],
+                  "XL": [
+                    171,
+                    184,
+                    68,
+                    85
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    37,
+                    46
+                  ],
+                  "2XL": [
+                    178,
+                    191,
+                    80,
+                    95
+                  ]
+                },
+                "description": "奶白底配藏青细条纹，圆领直身，适合周末单穿。",
+                "price_cents": 6900,
+                "capabilities": {
+                  "可机洗": "翻面装洗衣袋，30°C 以下轻柔机洗，整形阴干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      64,
+                      102,
+                      40.5,
+                      56
+                    ],
+                    "M": [
+                      62,
+                      98,
+                      39,
+                      55
+                    ],
+                    "S": [
+                      60,
+                      94,
+                      37.5,
+                      54
+                    ],
+                    "XL": [
+                      66,
+                      106,
+                      42,
+                      57
+                    ],
+                    "XS": [
+                      58,
+                      90,
+                      36,
+                      53
+                    ],
+                    "2XL": [
+                      68,
+                      110,
+                      43.5,
+                      58
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺，从两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "vest",
+                "tags": [
+                  "叠穿",
+                  "通勤"
+                ],
+                "specs": {
+                  "剪裁": "无袖短直身 / V 领",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "罗纹领口和下摆有弹性。",
+                  "洗护": "冷水轻柔手洗，挤去水分后平铺阴干。",
+                  "面料成分": "棉 60% · 腈纶 40%",
+                  "厚薄与穿着": "中薄针织，适合在衬衫外叠穿。"
+                },
+                "title": "V 领针织背心",
+                "colors": "芥末黄",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "芥末黄配白衬衫，露出袖子很有层次。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "里面穿厚袖时要先看袖窿深度。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 404,
+                  "season_note": "中薄针织，适合在衬衫外叠穿。"
+                },
+                "source": "V 领针织背心 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "以靛蓝牛仔压住亮色针织",
+                  "skirt": "暖黄与咖啡色呼应，短背心保留高腰线",
+                  "pleats": "芥末黄背心搭炭灰阔腿裤，适合里面叠白衬衫"
+                },
+                "category": "针织",
+                "variants": [
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "vest",
+                    "color": "芥末黄",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    164,
+                    178,
+                    58,
+                    75
+                  ],
+                  "M": [
+                    157,
+                    170,
+                    50,
+                    64
+                  ],
+                  "S": [
+                    150,
+                    163,
+                    44,
+                    54
+                  ],
+                  "XL": [
+                    171,
+                    185,
+                    70,
+                    87
+                  ],
+                  "XS": [
+                    145,
+                    157,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    179,
+                    192,
+                    82,
+                    99
+                  ]
+                },
+                "description": "无袖 V 领与罗纹下摆，袖窿为内搭衬衫留出空间。",
+                "price_cents": 9900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      58,
+                      104,
+                      38.5,
+                      23
+                    ],
+                    "M": [
+                      56,
+                      100,
+                      37,
+                      22
+                    ],
+                    "S": [
+                      54,
+                      96,
+                      35.5,
+                      21
+                    ],
+                    "XL": [
+                      60,
+                      108,
+                      40,
+                      24
+                    ],
+                    "XS": [
+                      52,
+                      92,
+                      34,
+                      20
+                    ],
+                    "2XL": [
+                      62,
+                      112,
+                      41.5,
+                      25
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖窿深"
+                  ],
+                  "method": "衣物平铺，从两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "oxford",
+                "tags": [
+                  "通勤",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "常规直身 / 扣领正肩",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织无弹，胸肩处需留出活动余量。",
+                  "洗护": "与浅色衣物分洗，30°C 以下机洗，趁微湿整平领口。",
+                  "面料成分": "棉 100%",
+                  "厚薄与穿着": "中薄款，适合春秋通勤。"
+                },
+                "title": "牛津纺扣领衬衫",
+                "colors": "天蓝色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "扣领能立住，通勤不用老整理领尖。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "想当外搭的话，里面那件别太厚。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 581,
+                  "season_note": "中薄款，适合春秋通勤。"
+                },
+                "source": "牛津纺扣领衬衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "天蓝与靛蓝做深浅层次",
+                  "pleats": "把浅蓝衬衫扎入双褶裤，肩线和腰线都利落",
+                  "wrapskirt": "深青裙配扣领衬衫，侧带让通勤造型更柔和"
+                },
+                "category": "衬衫",
+                "variants": [
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "oxford",
+                    "color": "天蓝色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    179,
+                    60,
+                    77
+                  ],
+                  "M": [
+                    158,
+                    171,
+                    51,
+                    66
+                  ],
+                  "S": [
+                    151,
+                    164,
+                    45,
+                    56
+                  ],
+                  "XL": [
+                    173,
+                    186,
+                    71,
+                    89
+                  ],
+                  "XS": [
+                    146,
+                    157,
+                    39,
+                    48
+                  ],
+                  "2XL": [
+                    180,
+                    193,
+                    83,
+                    100
+                  ]
+                },
+                "description": "天蓝细纹牛津纺，扣领、胸袋和弧形下摆，可单穿或搭针织背心。",
+                "price_cents": 13900,
+                "capabilities": {
+                  "可机洗": "与浅色衣物分洗，30°C 以下机洗，趁微湿整平领口。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      70,
+                      106,
+                      43.5,
+                      59.5
+                    ],
+                    "M": [
+                      68,
+                      102,
+                      42,
+                      58
+                    ],
+                    "S": [
+                      66,
+                      98,
+                      40.5,
+                      56.5
+                    ],
+                    "XL": [
+                      72,
+                      110,
+                      45,
+                      61
+                    ],
+                    "XS": [
+                      64,
+                      94,
+                      39,
+                      55
+                    ],
+                    "2XL": [
+                      74,
+                      114,
+                      46.5,
+                      62.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺，从两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "windbreaker",
+                "tags": [
+                  "出游",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "宽松直身 / 连帽 / 微落肩",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织低弹，靠宽松剪裁提供余量。",
+                  "洗护": "拉好拉链，冷水轻柔机洗，悬挂阴干。",
+                  "面料成分": "锦纶 100%",
+                  "厚薄与穿着": "轻薄单层，适合春秋出游挡风。"
+                },
+                "title": "轻量连帽风衣",
+                "colors": "杏橙色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "傍晚起风时披上就好，折起来也好带。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "这是轻外层，冷的时候里面要加衣服。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 462,
+                  "season_note": "轻薄单层，适合春秋出游挡风。"
+                },
+                "source": "轻量连帽风衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "素色直筒牛仔收住连帽外套的宽度",
+                  "joggers": "轻外层配束脚裤，鞋口干净",
+                  "cargopants": "杏橙外套搭苔绿工装裤，侧袋适合出游"
+                },
+                "category": "外套",
+                "variants": [
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "windbreaker",
+                    "color": "杏橙色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    180,
+                    61,
+                    80
+                  ],
+                  "M": [
+                    159,
+                    173,
+                    52,
+                    69
+                  ],
+                  "S": [
+                    152,
+                    166,
+                    45,
+                    59
+                  ],
+                  "XL": [
+                    173,
+                    187,
+                    72,
+                    92
+                  ],
+                  "XS": [
+                    146,
+                    159,
+                    39,
+                    50
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    84,
+                    104
+                  ]
+                },
+                "description": "轻薄哑光外壳，连帽、全开拉链与双侧插袋，便于出游时搭在薄上衣外。",
+                "price_cents": 22900,
+                "capabilities": {
+                  "可机洗": "拉好拉链，冷水轻柔机洗，悬挂阴干。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      68,
+                      118,
+                      51,
+                      58.5
+                    ],
+                    "M": [
+                      66,
+                      114,
+                      49,
+                      57
+                    ],
+                    "S": [
+                      64,
+                      110,
+                      47,
+                      55.5
+                    ],
+                    "XL": [
+                      70,
+                      122,
+                      53,
+                      60
+                    ],
+                    "XS": [
+                      62,
+                      106,
+                      45,
+                      54
+                    ],
+                    "2XL": [
+                      72,
+                      126,
+                      55,
+                      61.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺，从两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "pleats",
+                "tags": [
+                  "通勤",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "中高腰 / 前褶阔腿",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "裤身微弹，固定腰头不作弹性腰围计算。",
+                  "洗护": "翻面装袋轻柔机洗，顺裤线悬挂阴干，低温熨烫。",
+                  "面料成分": "聚酯纤维 68% · 粘胶纤维 28% · 氨纶 4%",
+                  "厚薄与穿着": "中等厚度，适合室内通勤。"
+                },
+                "title": "双褶阔腿通勤裤",
+                "colors": "炭灰色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "前褶让坐下时大腿有余量，通勤好穿。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "阔腿要跟鞋一起试，我配厚底更合适。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 398,
+                  "season_note": "中等厚度，适合室内通勤。"
+                },
+                "source": "双褶阔腿通勤裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleats",
+                    "color": "炭灰色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "前褶与垂坠阔腿线条，固定腰头带裤袢，按合身长裤的腰臀围选码。",
+                "price_cents": 17900,
+                "capabilities": {
+                  "可机洗": "翻面装袋轻柔机洗，顺裤线悬挂阴干，低温熨烫。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      102,
+                      76,
+                      106,
+                      50
+                    ],
+                    "M": [
+                      100,
+                      72,
+                      102,
+                      49
+                    ],
+                    "S": [
+                      98,
+                      68,
+                      98,
+                      48
+                    ],
+                    "XL": [
+                      104,
+                      80,
+                      110,
+                      51
+                    ],
+                    "XS": [
+                      96,
+                      64,
+                      94,
+                      47
+                    ],
+                    "2XL": [
+                      106,
+                      84,
+                      114,
+                      52
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "扣好腰头并平铺，沿腰口量一圈，或直量后乘二，得到成衣腰围。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "fleecezip",
+                "tags": [
+                  "叠穿",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "微宽松 / 立领 / 半拉链",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "面料微弹，厚内搭需对照成衣胸围。",
+                  "洗护": "反面轻柔机洗，拉好领口拉链，阴干，不用柔顺剂。",
+                  "面料成分": "聚酯纤维 100%",
+                  "厚薄与穿着": "中厚抓绒，适合作保暖中间层。"
+                },
+                "title": "半拉链抓绒上衣",
+                "colors": "酒红色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "拉链开一点就能散热，周末散步很方便。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "抓绒有厚度，外套袖子要留空间。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 346,
+                  "season_note": "中厚抓绒，适合作保暖中间层。"
+                },
+                "source": "半拉链抓绒上衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "酒红抓绒配深蓝直筒裤，颜色有对比",
+                  "joggers": "束脚裤给宽松抓绒留出活动空间",
+                  "cargopants": "立领配侧袋工装裤，适合休闲叠穿"
+                },
+                "category": "外套",
+                "variants": [
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "fleecezip",
+                    "color": "酒红色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    179,
+                    60,
+                    79
+                  ],
+                  "M": [
+                    158,
+                    172,
+                    51,
+                    68
+                  ],
+                  "S": [
+                    151,
+                    165,
+                    45,
+                    57
+                  ],
+                  "XL": [
+                    172,
+                    186,
+                    71,
+                    91
+                  ],
+                  "XS": [
+                    145,
+                    158,
+                    39,
+                    49
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    83,
+                    103
+                  ]
+                },
+                "description": "短拉链立领，细密抓绒与直下摆，可作秋冬中间层。",
+                "price_cents": 24900,
+                "capabilities": {
+                  "可机洗": "反面轻柔机洗，拉好领口拉链，阴干，不用柔顺剂。"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      66,
+                      114,
+                      49,
+                      57.5
+                    ],
+                    "M": [
+                      64,
+                      110,
+                      47,
+                      56
+                    ],
+                    "S": [
+                      62,
+                      106,
+                      45,
+                      54.5
+                    ],
+                    "XL": [
+                      68,
+                      118,
+                      51,
+                      59
+                    ],
+                    "XS": [
+                      60,
+                      102,
+                      43,
+                      53
+                    ],
+                    "2XL": [
+                      70,
+                      122,
+                      53,
+                      60.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "衣物平铺，从两侧腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "ribtee",
+                "tags": [
+                  "周末",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "修身短直身，窄圆领与贴肩短袖",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "细罗纹横向弹性明显",
+                  "洗护": "翻面装袋，30°C 以下轻柔洗，整理领口后阴干",
+                  "选码重点": "贴身穿先对照胸围，喜欢宽松可比较大一码的肩线",
+                  "面料成分": "棉 94% · 氨纶 6%",
+                  "厚薄与穿着": "薄款，夏天单穿或叠在开衫里面"
+                },
+                "title": "细罗纹圆领短袖",
+                "colors": "浅薰衣草紫",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "配高腰裤，短衣长正好露出腰线。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "贴身罗纹轮廓很清楚，喜欢宽松感的得看胸围。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "夏"
+                  ],
+                  "sales_30d": 1184,
+                  "season_note": "薄款，夏天单穿或叠在开衫里面"
+                },
+                "source": "细罗纹圆领短袖 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "用深色牛仔平衡浅紫罗纹",
+                  "pleatskirt": "短衣长留出高腰线，紫粉配色柔和",
+                  "linentrousers": "短而贴身的紫色上衣配米色宽裤，上窄下宽"
+                },
+                "category": "T 恤",
+                "variants": [
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "ribtee",
+                    "color": "浅薰衣草紫",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    56,
+                    73
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    47,
+                    62
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    41,
+                    52
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    67,
+                    85
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    35,
+                    44
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    79,
+                    98
+                  ]
+                },
+                "description": "浅薰衣草紫，修身短直身，窄圆领与贴肩短袖。薄款，夏天单穿或叠在开衫里面。",
+                "price_cents": 5900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      62,
+                      92,
+                      36.5,
+                      17.5
+                    ],
+                    "M": [
+                      60,
+                      88,
+                      35,
+                      17
+                    ],
+                    "S": [
+                      58,
+                      84,
+                      33.5,
+                      16.5
+                    ],
+                    "XL": [
+                      64,
+                      96,
+                      38,
+                      18
+                    ],
+                    "XS": [
+                      56,
+                      80,
+                      32,
+                      16
+                    ],
+                    "2XL": [
+                      66,
+                      100,
+                      39.5,
+                      18.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "polo",
+                "tags": [
+                  "通勤",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "直身正肩，罗纹翻领与短门襟",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "衣身微弹，领座较挺",
+                  "洗护": "扣好门襟翻面机洗，阴干后低温整领",
+                  "选码重点": "胸肩合身优先，以平时合身 Polo 的腋下围度作参考",
+                  "面料成分": "棉 97% · 氨纶 3%",
+                  "厚薄与穿着": "中薄珠地布，适合夏季办公室"
+                },
+                "title": "珠地棉翻领 Polo 衫",
+                "colors": "海绿色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "翻领配休闲裤，比普通圆领显得利落。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "正肩效果明显，不能按落肩款的肩宽来选。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏"
+                  ],
+                  "sales_30d": 642,
+                  "season_note": "中薄珠地布，适合夏季办公室"
+                },
+                "source": "珠地棉翻领 Polo 衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "正肩上衣配直筒裤，周末穿着利落",
+                  "skirt": "咖啡色高腰半裙和翻领形成轻通勤搭配",
+                  "linentrousers": "海绿翻领配燕麦米阔腿裤，清爽又有松量"
+                },
+                "category": "Polo 衫",
+                "variants": [
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "polo",
+                    "color": "海绿色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    179,
+                    59,
+                    76
+                  ],
+                  "M": [
+                    159,
+                    171,
+                    50,
+                    65
+                  ],
+                  "S": [
+                    152,
+                    164,
+                    44,
+                    55
+                  ],
+                  "XL": [
+                    173,
+                    186,
+                    70,
+                    88
+                  ],
+                  "XS": [
+                    146,
+                    157,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    82,
+                    101
+                  ]
+                },
+                "description": "海绿色，直身正肩，罗纹翻领与短门襟。中薄珠地布，适合夏季办公室。",
+                "price_cents": 11900,
+                "capabilities": {
+                  "可机洗": "扣好门襟翻面机洗，阴干后低温整领"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      66,
+                      104,
+                      41.5,
+                      22.1
+                    ],
+                    "M": [
+                      64,
+                      100,
+                      40,
+                      21.4
+                    ],
+                    "S": [
+                      62,
+                      96,
+                      38.5,
+                      20.7
+                    ],
+                    "XL": [
+                      68,
+                      108,
+                      43,
+                      22.8
+                    ],
+                    "XS": [
+                      60,
+                      92,
+                      37,
+                      20
+                    ],
+                    "2XL": [
+                      70,
+                      112,
+                      44.5,
+                      23.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装"
+                }
+              },
+              {
+                "sku": "henley",
+                "tags": [
+                  "周末",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "直身圆领，三粒扣短门襟与长袖",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "针织肌理微弹，袖口有收束",
+                  "洗护": "翻面装袋轻柔机洗，避免钩挂，平整阴干",
+                  "选码重点": "叠在外套里面时，先比胸围，再比袖长",
+                  "面料成分": "棉 65% · 聚酯纤维 35%",
+                  "厚薄与穿着": "中薄华夫格，春秋可以单穿"
+                },
+                "title": "华夫格亨利领上衣",
+                "colors": "燕麦白",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "解开一粒扣，领口和圆领有点不一样。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "华夫格的纹理比较明显，我更喜欢配素色裤。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 459,
+                  "season_note": "中薄华夫格，春秋可以单穿"
+                },
+                "source": "华夫格亨利领上衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "浅色亨利领与靛蓝裤形成清楚的上下分界",
+                  "cordpants": "华夫格与细灯芯绒呼应，适合偏凉时穿",
+                  "cargopants": "燕麦白衬出苔绿工装袋的细节"
+                },
+                "category": "T 恤",
+                "variants": [
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "henley",
+                    "color": "燕麦白",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    58,
+                    75
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    49,
+                    64
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    43,
+                    54
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    69,
+                    87
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    37,
+                    46
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    81,
+                    100
+                  ]
+                },
+                "description": "燕麦白，直身圆领，三粒扣短门襟与长袖。中薄华夫格，春秋可以单穿。",
+                "price_cents": 10500,
+                "capabilities": {
+                  "可机洗": "翻面装袋轻柔机洗，避免钩挂，平整阴干"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      65,
+                      102,
+                      41.5,
+                      58.5
+                    ],
+                    "M": [
+                      63,
+                      98,
+                      40,
+                      57
+                    ],
+                    "S": [
+                      61,
+                      94,
+                      38.5,
+                      55.5
+                    ],
+                    "XL": [
+                      67,
+                      106,
+                      43,
+                      60
+                    ],
+                    "XS": [
+                      59,
+                      90,
+                      37,
+                      54
+                    ],
+                    "2XL": [
+                      69,
+                      110,
+                      44.5,
+                      61.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "hoodie",
+                "tags": [
+                  "周末",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "宽松落肩，抽绳连帽，正面袋鼠兜",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "袖口和下摆罗纹弹性较大",
+                  "洗护": "抽绳打结，翻面轻柔机洗，阴干",
+                  "选码重点": "落肩款肩缝低于肩点，优先比较胸围和衣长",
+                  "面料成分": "棉 78% · 聚酯纤维 22%",
+                  "厚薄与穿着": "中厚毛圈布，春秋可当外层"
+                },
+                "title": "袋鼠兜套头卫衣",
+                "colors": "花灰色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "帽子搭在背后，配直筒裤出门挺自在。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "袋鼠兜的位置偏休闲，扎衣摆不太方便。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 973,
+                  "season_note": "中厚毛圈布，春秋可当外层"
+                },
+                "source": "袋鼠兜套头卫衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "宽松落肩搭直筒裤，上宽下直，袋鼠兜留在外面",
+                  "joggers": "花灰卫衣和午夜蓝束脚裤适合休闲活动",
+                  "cargopants": "灰配绿，直筒裤腿平衡上装的体积"
+                },
+                "category": "卫衣",
+                "variants": [
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "hoodie",
+                    "color": "花灰色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    167,
+                    180,
+                    62,
+                    79
+                  ],
+                  "M": [
+                    160,
+                    172,
+                    53,
+                    68
+                  ],
+                  "S": [
+                    153,
+                    165,
+                    47,
+                    58
+                  ],
+                  "XL": [
+                    174,
+                    187,
+                    73,
+                    91
+                  ],
+                  "XS": [
+                    147,
+                    158,
+                    41,
+                    50
+                  ],
+                  "2XL": [
+                    181,
+                    195,
+                    85,
+                    104
+                  ]
+                },
+                "description": "花灰色，宽松落肩，抽绳连帽，正面袋鼠兜。中厚毛圈布，春秋可当外层。",
+                "price_cents": 16900,
+                "capabilities": {
+                  "可机洗": "抽绳打结，翻面轻柔机洗，阴干"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      67,
+                      119,
+                      52,
+                      55.5
+                    ],
+                    "M": [
+                      65,
+                      114,
+                      50,
+                      54
+                    ],
+                    "S": [
+                      63,
+                      109,
+                      48,
+                      52.5
+                    ],
+                    "XL": [
+                      69,
+                      124,
+                      54,
+                      57
+                    ],
+                    "XS": [
+                      61,
+                      104,
+                      46,
+                      51
+                    ],
+                    "2XL": [
+                      71,
+                      129,
+                      56,
+                      58.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "sweatcrew",
+                "tags": [
+                  "周末",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "宽直身，落肩圆领，罗纹袖口与下摆",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "针织衣身微弹，罗纹口收束",
+                  "洗护": "与浅色衣物分洗，翻面轻柔机洗，阴干",
+                  "选码重点": "想在里面套衬衫，可用平时宽松卫衣的胸围核对",
+                  "面料成分": "棉 83% · 聚酯纤维 17%",
+                  "厚薄与穿着": "中厚毛圈，适合气温较凉时单穿"
+                },
+                "title": "落肩圆领毛圈卫衣",
+                "colors": "灰丁香色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "灰丁香色配深色下装很柔和，落肩不勒。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "我个子较小，先比了旧卫衣的衣长。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 812,
+                  "season_note": "中厚毛圈，适合气温较凉时单穿"
+                },
+                "source": "落肩圆领毛圈卫衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "深蓝直筒裤平衡落肩卫衣的宽度",
+                  "joggers": "灰丁香搭午夜蓝，深色束脚让下半身显得整齐",
+                  "pleatskirt": "浅紫与干枯玫瑰粉做邻近色，裙褶增加层次"
+                },
+                "category": "卫衣",
+                "variants": [
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "sweatcrew",
+                    "color": "灰丁香色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    62,
+                    79
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    53,
+                    68
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    47,
+                    58
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    73,
+                    91
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    41,
+                    50
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    85,
+                    104
+                  ]
+                },
+                "description": "灰丁香色，宽直身，落肩圆领，罗纹袖口与下摆。中厚毛圈，适合气温较凉时单穿。",
+                "price_cents": 13900,
+                "capabilities": {
+                  "可机洗": "与浅色衣物分洗，翻面轻柔机洗，阴干"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      64,
+                      117,
+                      53,
+                      54.5
+                    ],
+                    "M": [
+                      62,
+                      112,
+                      51,
+                      53
+                    ],
+                    "S": [
+                      60,
+                      107,
+                      49,
+                      51.5
+                    ],
+                    "XL": [
+                      66,
+                      122,
+                      55,
+                      56
+                    ],
+                    "XS": [
+                      58,
+                      102,
+                      47,
+                      50
+                    ],
+                    "2XL": [
+                      68,
+                      127,
+                      57,
+                      57.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "flannel",
+                "tags": [
+                  "出游",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "宽直身长袖，翻领、胸袋和弧形下摆",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织无弹，活动空间来自版型",
+                  "洗护": "冷水轻柔机洗，翻面阴干，低温整领",
+                  "选码重点": "扣上穿比对胸围，敞开叠穿时也看肩宽",
+                  "面料成分": "棉 100%",
+                  "厚薄与穿着": "双面轻磨毛，秋季可敞开作薄外套"
+                },
+                "title": "磨毛格纹衬衫",
+                "colors": "砖红藏青格",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "敞开当外搭，格纹里面配白 T 就够了。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "长袖叠穿有点厚，外面的衣服要宽一点。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 477,
+                  "season_note": "双面轻磨毛，秋季可敞开作薄外套"
+                },
+                "source": "磨毛格纹衬衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "格纹衬衫搭素色靛蓝牛仔，视觉重点留给格纹",
+                  "joggers": "深蓝束脚压住格纹，适合宽松休闲穿法",
+                  "cordpants": "铁锈橙呼应格子的暖色，可敞开衬衫穿"
+                },
+                "category": "衬衫",
+                "variants": [
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "flannel",
+                    "color": "砖红藏青格",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    179,
+                    61,
+                    78
+                  ],
+                  "M": [
+                    159,
+                    171,
+                    52,
+                    67
+                  ],
+                  "S": [
+                    152,
+                    164,
+                    46,
+                    57
+                  ],
+                  "XL": [
+                    173,
+                    186,
+                    72,
+                    90
+                  ],
+                  "XS": [
+                    146,
+                    157,
+                    40,
+                    49
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    84,
+                    103
+                  ]
+                },
+                "description": "砖红藏青格，宽直身长袖，翻领、胸袋和弧形下摆。双面轻磨毛，秋季可敞开作薄外套。",
+                "price_cents": 15900,
+                "capabilities": {
+                  "可机洗": "冷水轻柔机洗，翻面阴干，低温整领"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      70,
+                      112,
+                      46.5,
+                      60.5
+                    ],
+                    "M": [
+                      68,
+                      108,
+                      45,
+                      59
+                    ],
+                    "S": [
+                      66,
+                      104,
+                      43.5,
+                      57.5
+                    ],
+                    "XL": [
+                      72,
+                      116,
+                      48,
+                      62
+                    ],
+                    "XS": [
+                      64,
+                      100,
+                      42,
+                      56
+                    ],
+                    "2XL": [
+                      74,
+                      120,
+                      49.5,
+                      63.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "bowblouse",
+                "tags": [
+                  "通勤"
+                ],
+                "specs": {
+                  "剪裁": "微宽松，领口同面料飘带可系结",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织低弹，不建议按拉伸后围度选码",
+                  "洗护": "解开飘带，使用洗衣袋冷水轻柔洗，悬挂阴干",
+                  "选码重点": "浅色面料可搭浅色内衣；胸围需为抬臂留余量",
+                  "面料成分": "粘胶纤维 72% · 聚酯纤维 28%",
+                  "厚薄与穿着": "轻薄垂坠，春夏适合搭配通勤外套"
+                },
+                "title": "飘带领长袖衬衫",
+                "colors": "象牙白",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "飘带松松系一下，通勤搭半裙省心。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "想系整齐的蝴蝶结得对着镜子调一下。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏"
+                  ],
+                  "sales_30d": 326,
+                  "season_note": "轻薄垂坠，春夏适合搭配通勤外套"
+                },
+                "source": "飘带领长袖衬衫 · 当前店铺商品资料",
+                "styling": {
+                  "skirt": "象牙白飘带配咖啡色 A 字裙，腰线清晰",
+                  "pleats": "飘带上衣扎进炭灰双褶裤，适合通勤",
+                  "wrapskirt": "象牙白衬深青色，领口和侧系带可一松一紧"
+                },
+                "category": "衬衫",
+                "variants": [
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "bowblouse",
+                    "color": "象牙白",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    58,
+                    75
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    49,
+                    64
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    43,
+                    54
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    69,
+                    87
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    37,
+                    46
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    81,
+                    100
+                  ]
+                },
+                "description": "象牙白，微宽松，领口同面料飘带可系结。轻薄垂坠，春夏适合搭配通勤外套。",
+                "price_cents": 17900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      66,
+                      104,
+                      39.5,
+                      58
+                    ],
+                    "M": [
+                      64,
+                      100,
+                      38,
+                      57
+                    ],
+                    "S": [
+                      62,
+                      96,
+                      36.5,
+                      56
+                    ],
+                    "XL": [
+                      68,
+                      108,
+                      41,
+                      59
+                    ],
+                    "XS": [
+                      60,
+                      92,
+                      35,
+                      55
+                    ],
+                    "2XL": [
+                      70,
+                      112,
+                      42.5,
+                      60
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "shirtdress",
+                "tags": [
+                  "通勤",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "过膝直身衬衫裙，前开扣，可拆腰带",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织无弹，腰带可调收腰程度",
+                  "洗护": "深色单独冷水洗，拆下腰带，阴干",
+                  "选码重点": "先核对胸围和臀围；表中腰围为不系腰带时的成衣尺寸",
+                  "面料成分": "棉 75% · 莱赛尔纤维 25%",
+                  "厚薄与穿着": "中薄天丝棉牛仔布，适合春秋"
+                },
+                "title": "系带牛仔衬衫裙",
+                "colors": "靛蓝色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "不系腰带很自在，系上以后腰线明显。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "我的选码主要看臀围，腰带不能替代臀部余量。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 382,
+                  "season_note": "中薄天丝棉牛仔布，适合春秋"
+                },
+                "source": "系带牛仔衬衫裙 · 当前店铺商品资料",
+                "styling": {},
+                "category": "连衣裙",
+                "variants": [
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "shirtdress",
+                    "color": "靛蓝色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    164,
+                    177,
+                    59,
+                    76
+                  ],
+                  "M": [
+                    157,
+                    169,
+                    50,
+                    65
+                  ],
+                  "S": [
+                    150,
+                    162,
+                    44,
+                    55
+                  ],
+                  "XL": [
+                    171,
+                    184,
+                    70,
+                    88
+                  ],
+                  "XS": [
+                    144,
+                    155,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    178,
+                    192,
+                    82,
+                    101
+                  ]
+                },
+                "description": "靛蓝色，过膝直身衬衫裙，前开扣，可拆腰带。中薄天丝棉牛仔布，适合春秋。",
+                "price_cents": 21900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      109,
+                      106,
+                      104,
+                      112
+                    ],
+                    "M": [
+                      107,
+                      102,
+                      100,
+                      108
+                    ],
+                    "S": [
+                      105,
+                      98,
+                      96,
+                      104
+                    ],
+                    "XL": [
+                      111,
+                      110,
+                      108,
+                      116
+                    ],
+                    "XS": [
+                      103,
+                      94,
+                      92,
+                      100
+                    ],
+                    "2XL": [
+                      113,
+                      114,
+                      112,
+                      120
+                    ]
+                  },
+                  "labels": [
+                    "裙长",
+                    "胸围",
+                    "腰围",
+                    "臀围"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭外层"
+                }
+              },
+              {
+                "sku": "blazer",
+                "tags": [
+                  "通勤",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "常规正肩，平驳领、两粒扣与翻盖口袋",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "面料微弹，肩部结构较挺",
+                  "洗护": "建议专业干洗，衣架撑肩收纳，低温隔布熨烫",
+                  "选码重点": "需要扣合时先比较成衣胸围，再比较肩宽和袖长",
+                  "面料成分": "聚酯纤维 64% · 粘胶纤维 33% · 氨纶 3%",
+                  "厚薄与穿着": "中等厚度，带里布，适合春秋通勤"
+                },
+                "title": "两粒扣通勤西装",
+                "colors": "深海军蓝",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "平驳领配针织打底，看起来很干净。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "正肩西装建议先量合身外套的肩宽。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 265,
+                  "season_note": "中等厚度，带里布，适合春秋通勤"
+                },
+                "source": "两粒扣通勤西装 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "换直筒牛仔可减轻正式感",
+                  "skirt": "高腰 A 字裙配正肩短开襟，强调腰线",
+                  "pleats": "深海军蓝西装配炭灰双褶裤，延续正肩的利落线条"
+                },
+                "category": "外套",
+                "variants": [
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "blazer",
+                    "color": "深海军蓝",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    179,
+                    59,
+                    76
+                  ],
+                  "M": [
+                    159,
+                    171,
+                    50,
+                    65
+                  ],
+                  "S": [
+                    152,
+                    164,
+                    44,
+                    55
+                  ],
+                  "XL": [
+                    173,
+                    186,
+                    70,
+                    88
+                  ],
+                  "XS": [
+                    146,
+                    157,
+                    38,
+                    47
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    82,
+                    101
+                  ]
+                },
+                "description": "深海军蓝，常规正肩，平驳领、两粒扣与翻盖口袋。中等厚度，带里布，适合春秋通勤。",
+                "price_cents": 32900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      72,
+                      104,
+                      42.5,
+                      59
+                    ],
+                    "M": [
+                      70,
+                      100,
+                      41,
+                      58
+                    ],
+                    "S": [
+                      68,
+                      96,
+                      39.5,
+                      57
+                    ],
+                    "XL": [
+                      74,
+                      108,
+                      44,
+                      60
+                    ],
+                    "XS": [
+                      66,
+                      92,
+                      38,
+                      56
+                    ],
+                    "2XL": [
+                      76,
+                      112,
+                      45.5,
+                      61
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "trench",
+                "tags": [
+                  "通勤",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "中长直身，双排扣、翻领和可调腰带",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "梭织无弹，背部留有活动余量",
+                  "洗护": "取下腰带，冷水轻柔洗，整理门襟后悬挂阴干",
+                  "选码重点": "中长款留意衣长；内搭厚时按外套胸围核对",
+                  "面料成分": "棉 65% · 聚酯纤维 35%",
+                  "厚薄与穿着": "中等厚度，春秋适合罩在针织衫外"
+                },
+                "title": "双排扣腰带风衣",
+                "colors": "暖卡其色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "腰带松系在后面，走路时衣摆有层次。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "中长款，我会先比衣长再选鞋。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 214,
+                  "season_note": "中等厚度，春秋适合罩在针织衫外"
+                },
+                "source": "双排扣腰带风衣 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "卡其风衣敞开穿，靛蓝直筒裤露出清楚的内层",
+                  "pleats": "搭炭灰长裤，把风衣腰带松系在后面",
+                  "cordpants": "暖卡其和铁锈橙形成秋季同调搭配"
+                },
+                "category": "外套",
+                "variants": [
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "trench",
+                    "color": "暖卡其色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    166,
+                    179,
+                    62,
+                    79
+                  ],
+                  "M": [
+                    159,
+                    171,
+                    53,
+                    68
+                  ],
+                  "S": [
+                    152,
+                    164,
+                    47,
+                    58
+                  ],
+                  "XL": [
+                    173,
+                    186,
+                    73,
+                    91
+                  ],
+                  "XS": [
+                    146,
+                    157,
+                    41,
+                    50
+                  ],
+                  "2XL": [
+                    180,
+                    194,
+                    85,
+                    104
+                  ]
+                },
+                "description": "暖卡其色，中长直身，双排扣、翻领和可调腰带。中等厚度，春秋适合罩在针织衫外。",
+                "price_cents": 39900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      102,
+                      117,
+                      45.5,
+                      59.5
+                    ],
+                    "M": [
+                      100,
+                      112,
+                      44,
+                      58
+                    ],
+                    "S": [
+                      98,
+                      107,
+                      42.5,
+                      56.5
+                    ],
+                    "XL": [
+                      104,
+                      122,
+                      47,
+                      61
+                    ],
+                    "XS": [
+                      96,
+                      102,
+                      41,
+                      55
+                    ],
+                    "2XL": [
+                      106,
+                      127,
+                      48.5,
+                      62.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "quiltvest",
+                "tags": [
+                  "叠穿",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "直身无袖，立领拉链与横向绗线",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "面料无弹，袖窿较宽",
+                  "洗护": "拉好拉链，轻柔冷水洗，彻底晾干后轻拍填充",
+                  "选码重点": "用外穿马甲的胸围和袖窿深比较，避免夹住内搭",
+                  "面料成分": "表布锦纶 100% · 里料与填充聚酯纤维 100%",
+                  "厚薄与穿着": "薄夹棉，适合秋冬叠在针织上衣外"
+                },
+                "title": "轻绗缝立领马甲",
+                "colors": "橄榄绿",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "套在针织外面，手臂活动自如。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "里面穿厚毛衣时，袖窿余量要算进去。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 307,
+                  "season_note": "薄夹棉，适合秋冬叠在针织上衣外"
+                },
+                "source": "轻绗缝立领马甲 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "直筒牛仔配无袖外层，适合里面叠针织",
+                  "joggers": "深蓝束脚和立领马甲组合更轻松",
+                  "cordpants": "橄榄绿绗缝与铁锈橙灯芯绒做暖色层次"
+                },
+                "category": "外套",
+                "variants": [
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "quiltvest",
+                    "color": "橄榄绿",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    61,
+                    78
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    52,
+                    67
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    46,
+                    57
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    72,
+                    90
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    40,
+                    49
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    84,
+                    103
+                  ]
+                },
+                "description": "橄榄绿，直身无袖，立领拉链与横向绗线。薄夹棉，适合秋冬叠在针织上衣外。",
+                "price_cents": 18900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      63,
+                      113,
+                      40.5,
+                      25
+                    ],
+                    "M": [
+                      61,
+                      108,
+                      39,
+                      24
+                    ],
+                    "S": [
+                      59,
+                      103,
+                      37.5,
+                      23
+                    ],
+                    "XL": [
+                      65,
+                      118,
+                      42,
+                      26
+                    ],
+                    "XS": [
+                      57,
+                      98,
+                      36,
+                      22
+                    ],
+                    "2XL": [
+                      67,
+                      123,
+                      43.5,
+                      27
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖窿深"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "turtleneck",
+                "tags": [
+                  "通勤",
+                  "叠穿"
+                ],
+                "specs": {
+                  "剪裁": "修身长袖，可翻折高领，常规肩线",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "横向有弹性，领口贴合",
+                  "洗护": "冷水装袋轻柔洗，平铺阴干，不高温烘干",
+                  "选码重点": "表中为自然平铺尺寸；不喜欢贴身可对比大一码围度",
+                  "面料成分": "粘胶纤维 52% · 聚酯纤维 30% · 锦纶 18%",
+                  "厚薄与穿着": "中薄细针织，适合搭在西装或大衣里面"
+                },
+                "title": "细针高领打底衫",
+                "colors": "墨黑色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "细针织塞在西装里面，叠穿不臃肿。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "高领贴脖子，习惯松领口的要考虑一下。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 694,
+                  "season_note": "中薄细针织，适合搭在西装或大衣里面"
+                },
+                "source": "细针高领打底衫 · 当前店铺商品资料",
+                "styling": {
+                  "denim": "黑色内搭配靛蓝直筒裤，适合再加外套",
+                  "pleats": "黑色修身高领配宽腿双褶裤，形成上窄下宽",
+                  "pleatskirt": "深色贴身上装突出中长裙的细褶"
+                },
+                "category": "针织",
+                "variants": [
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "turtleneck",
+                    "color": "墨黑色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {
+                  "L": [
+                    165,
+                    178,
+                    55,
+                    72
+                  ],
+                  "M": [
+                    158,
+                    170,
+                    46,
+                    61
+                  ],
+                  "S": [
+                    151,
+                    163,
+                    40,
+                    51
+                  ],
+                  "XL": [
+                    172,
+                    185,
+                    66,
+                    84
+                  ],
+                  "XS": [
+                    145,
+                    156,
+                    34,
+                    43
+                  ],
+                  "2XL": [
+                    179,
+                    193,
+                    78,
+                    97
+                  ]
+                },
+                "description": "墨黑色，修身长袖，可翻折高领，常规肩线。中薄细针织，适合搭在西装或大衣里面。",
+                "price_cents": 11500,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      62,
+                      90,
+                      35.5,
+                      58.5
+                    ],
+                    "M": [
+                      60,
+                      86,
+                      34,
+                      57
+                    ],
+                    "S": [
+                      58,
+                      82,
+                      32.5,
+                      55.5
+                    ],
+                    "XL": [
+                      64,
+                      94,
+                      37,
+                      60
+                    ],
+                    "XS": [
+                      56,
+                      78,
+                      31,
+                      54
+                    ],
+                    "2XL": [
+                      66,
+                      98,
+                      38.5,
+                      61.5
+                    ]
+                  },
+                  "labels": [
+                    "衣长",
+                    "胸围",
+                    "肩宽",
+                    "袖长"
+                  ],
+                  "method": "用合身的同类衣物平铺，从腋下直量后乘二，得到成衣胸围。",
+                  "reference": "胸围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭下装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "linentrousers",
+                "tags": [
+                  "出游",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "中腰抽绳，宽腿直落",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "腰头有松紧，裤身无弹",
+                  "洗护": "冷水轻柔洗，自然晾干，略湿时整理褶皱",
+                  "选码重点": "腰围为松紧带自然状态；宽胯穿着也需比对臀围",
+                  "面料成分": "亚麻 55% · 棉 45%",
+                  "厚薄与穿着": "中薄亚麻混纺，春夏穿着较凉爽"
+                },
+                "title": "抽绳亚麻阔腿裤",
+                "colors": "燕麦米色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "米色配浅色上装，裤腿走起来有空间。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "面料有自然折痕，我会挂起来收纳。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏"
+                  ],
+                  "sales_30d": 581,
+                  "season_note": "中薄亚麻混纺，春夏穿着较凉爽"
+                },
+                "source": "抽绳亚麻阔腿裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "linentrousers",
+                    "color": "燕麦米色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "燕麦米色，中腰抽绳，宽腿直落。中薄亚麻混纺，春夏穿着较凉爽。",
+                "price_cents": 15900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      101,
+                      72,
+                      108,
+                      53
+                    ],
+                    "M": [
+                      99,
+                      68,
+                      104,
+                      52
+                    ],
+                    "S": [
+                      97,
+                      64,
+                      100,
+                      51
+                    ],
+                    "XL": [
+                      103,
+                      76,
+                      112,
+                      54
+                    ],
+                    "XS": [
+                      95,
+                      60,
+                      96,
+                      50
+                    ],
+                    "2XL": [
+                      105,
+                      80,
+                      116,
+                      55
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "cargopants",
+                "tags": [
+                  "出游",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "中腰直筒，两侧有翻盖工装袋",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "裤身微弹，腰头固定",
+                  "洗护": "扣好口袋翻盖后翻面洗，深浅分洗",
+                  "选码重点": "固定腰头按合身长裤腰围选，蹲坐空间再看臀围",
+                  "面料成分": "棉 98% · 氨纶 2%",
+                  "厚薄与穿着": "中等厚度，适合春秋户外散步"
+                },
+                "title": "侧袋直筒工装裤",
+                "colors": "苔绿色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "侧袋让素色上衣也有看点，裤腿很利落。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "侧面本来就有体积感，我不会再配很长的上衣。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 433,
+                  "season_note": "中等厚度，适合春秋户外散步"
+                },
+                "source": "侧袋直筒工装裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cargopants",
+                    "color": "苔绿色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "苔绿色，中腰直筒，两侧有翻盖工装袋。中等厚度，适合春秋户外散步。",
+                "price_cents": 18900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      102,
+                      76,
+                      106,
+                      42
+                    ],
+                    "M": [
+                      100,
+                      72,
+                      102,
+                      41
+                    ],
+                    "S": [
+                      98,
+                      68,
+                      98,
+                      40
+                    ],
+                    "XL": [
+                      104,
+                      80,
+                      110,
+                      43
+                    ],
+                    "XS": [
+                      96,
+                      64,
+                      94,
+                      39
+                    ],
+                    "2XL": [
+                      106,
+                      84,
+                      114,
+                      44
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "cordpants",
+                "tags": [
+                  "周末",
+                  "通勤"
+                ],
+                "specs": {
+                  "剪裁": "中高腰直筒，细绒条纹与裤袢",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "横向微弹，腰头固定",
+                  "洗护": "翻面轻柔洗，顺绒整理，避免直接重压熨烫",
+                  "选码重点": "臀腿需留活动余量，用同版型长裤比对腰臀围",
+                  "面料成分": "棉 97% · 氨纶 3%",
+                  "厚薄与穿着": "中厚灯芯绒，秋冬适用"
+                },
+                "title": "细条灯芯绒长裤",
+                "colors": "铁锈橙",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "灯芯绒纹理配素色针织，秋天单穿正好。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "铁锈橙比较抢眼，我会压低上衣颜色。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "秋",
+                    "冬"
+                  ],
+                  "sales_30d": 298,
+                  "season_note": "中厚灯芯绒，秋冬适用"
+                },
+                "source": "细条灯芯绒长裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "cordpants",
+                    "color": "铁锈橙",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "铁锈橙，中高腰直筒，细绒条纹与裤袢。中厚灯芯绒，秋冬适用。",
+                "price_cents": 17900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      100,
+                      74,
+                      104,
+                      40
+                    ],
+                    "M": [
+                      98,
+                      70,
+                      100,
+                      39
+                    ],
+                    "S": [
+                      96,
+                      66,
+                      96,
+                      38
+                    ],
+                    "XL": [
+                      102,
+                      78,
+                      108,
+                      41
+                    ],
+                    "XS": [
+                      94,
+                      62,
+                      92,
+                      37
+                    ],
+                    "2XL": [
+                      104,
+                      82,
+                      112,
+                      42
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "joggers",
+                "tags": [
+                  "周末",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "中腰抽绳，宽松大腿与收口裤脚",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "松紧腰头和罗纹脚口有弹性",
+                  "洗护": "抽绳打结后翻面机洗，阴干",
+                  "选码重点": "腰围和脚口围均为自然放松状态，裤长含脚口",
+                  "面料成分": "棉 76% · 聚酯纤维 24%",
+                  "厚薄与穿着": "中等厚度毛圈，适合休闲出行"
+                },
+                "title": "罗纹束脚运动裤",
+                "colors": "午夜蓝",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "抽绳和束脚都很方便，周末带孩子走动自在。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "裤脚会收起来，和直筒裤是两种效果。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "秋"
+                  ],
+                  "sales_30d": 765,
+                  "season_note": "中等厚度毛圈，适合休闲出行"
+                },
+                "source": "罗纹束脚运动裤 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裤装",
+                "variants": [
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 0
+                  },
+                  {
+                    "sku": "joggers",
+                    "color": "午夜蓝",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 0
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "午夜蓝，中腰抽绳，宽松大腿与收口裤脚。中等厚度毛圈，适合休闲出行。",
+                "price_cents": 9900,
+                "capabilities": {
+                  "可机洗": "抽绳打结后翻面机洗，阴干"
+                },
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      97,
+                      72,
+                      104,
+                      23
+                    ],
+                    "M": [
+                      95,
+                      68,
+                      100,
+                      22
+                    ],
+                    "S": [
+                      93,
+                      64,
+                      96,
+                      21
+                    ],
+                    "XL": [
+                      99,
+                      76,
+                      108,
+                      24
+                    ],
+                    "XS": [
+                      91,
+                      60,
+                      92,
+                      20
+                    ],
+                    "2XL": [
+                      101,
+                      80,
+                      112,
+                      25
+                    ]
+                  },
+                  "labels": [
+                    "裤长",
+                    "腰围",
+                    "臀围",
+                    "脚口围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "pleatskirt",
+                "tags": [
+                  "通勤",
+                  "周末"
+                ],
+                "specs": {
+                  "剪裁": "中长 A 字，细密百褶与松紧腰",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "腰头有弹性，裙身褶量可展开",
+                  "洗护": "装袋冷水轻柔洗，顺褶悬挂阴干，勿重压褶线",
+                  "选码重点": "腰围为放松实测，臀围和下摆围按自然展开尺寸核对",
+                  "面料成分": "聚酯纤维 100%",
+                  "厚薄与穿着": "中薄款，适合春秋或夏季空调房"
+                },
+                "title": "细褶中长半裙",
+                "colors": "干枯玫瑰粉",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "细褶走动时层次好看，搭短上衣最方便。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "收纳时要顺着褶子挂，叠放容易压乱。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏",
+                    "秋"
+                  ],
+                  "sales_30d": 412,
+                  "season_note": "中薄款，适合春秋或夏季空调房"
+                },
+                "source": "细褶中长半裙 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裙装",
+                "variants": [
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 1
+                  },
+                  {
+                    "sku": "pleatskirt",
+                    "color": "干枯玫瑰粉",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 1
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "干枯玫瑰粉，中长 A 字，细密百褶与松紧腰。中薄款，适合春秋或夏季空调房。",
+                "price_cents": 12900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      74,
+                      70,
+                      110,
+                      190
+                    ],
+                    "M": [
+                      72,
+                      66,
+                      106,
+                      184
+                    ],
+                    "S": [
+                      70,
+                      62,
+                      102,
+                      178
+                    ],
+                    "XL": [
+                      76,
+                      74,
+                      114,
+                      196
+                    ],
+                    "XS": [
+                      68,
+                      58,
+                      98,
+                      172
+                    ],
+                    "2XL": [
+                      78,
+                      78,
+                      118,
+                      202
+                    ]
+                  },
+                  "labels": [
+                    "裙长",
+                    "腰围",
+                    "臀围",
+                    "下摆围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              },
+              {
+                "sku": "wrapskirt",
+                "tags": [
+                  "通勤",
+                  "出游"
+                ],
+                "specs": {
+                  "剪裁": "中长 A 字，前片交叠，侧边系带",
+                  "包装": "可回收纸盒，随箱附尺码换算卡。",
+                  "弹性": "面料无弹，侧系带可小幅调整腰部",
+                  "洗护": "松开系带，冷水轻柔洗，整理交叠前片后阴干",
+                  "选码重点": "表中腰围按侧带标准系位量，选码时也需核对臀围",
+                  "面料成分": "莱赛尔纤维 65% · 棉 35%",
+                  "厚薄与穿着": "中薄垂坠，适合春夏"
+                },
+                "title": "侧系带裹身半裙",
+                "colors": "深青色",
+                "market": {
+                  "source": "店铺演示数据",
+                  "reviews": [
+                    {
+                      "text": "侧边系带可调，搭贴身上衣很有腰线。",
+                      "rating": 5
+                    },
+                    {
+                      "text": "穿之前我会把侧带系稳，再试着走两步。",
+                      "rating": 4
+                    }
+                  ],
+                  "seasons": [
+                    "春",
+                    "夏"
+                  ],
+                  "sales_30d": 287,
+                  "season_note": "中薄垂坠，适合春夏"
+                },
+                "source": "侧系带裹身半裙 · 当前店铺商品资料",
+                "styling": {},
+                "category": "裙装",
+                "variants": [
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "2XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "L",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "M",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "S",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "XL",
+                    "available": 24,
+                    "dispatch_days": 2
+                  },
+                  {
+                    "sku": "wrapskirt",
+                    "color": "深青色",
+                    "option": "XS",
+                    "available": 24,
+                    "dispatch_days": 2
+                  }
+                ],
+                "reference": null,
+                "fit_ranges": {},
+                "description": "深青色，中长 A 字，前片交叠，侧边系带。中薄垂坠，适合春夏。",
+                "price_cents": 16900,
+                "capabilities": {},
+                "measurements": {
+                  "rows": {
+                    "L": [
+                      72,
+                      74,
+                      102,
+                      132
+                    ],
+                    "M": [
+                      70,
+                      70,
+                      98,
+                      128
+                    ],
+                    "S": [
+                      68,
+                      66,
+                      94,
+                      124
+                    ],
+                    "XL": [
+                      74,
+                      78,
+                      106,
+                      136
+                    ],
+                    "XS": [
+                      66,
+                      62,
+                      90,
+                      120
+                    ],
+                    "2XL": [
+                      76,
+                      82,
+                      110,
+                      140
+                    ]
+                  },
+                  "labels": [
+                    "裙长",
+                    "腰围",
+                    "臀围",
+                    "下摆围"
+                  ],
+                  "method": "用合身的同类衣物平铺，按腰口直量后乘二；松紧腰以自然放松状态量。",
+                  "reference": "腰围"
+                },
+                "compatibility": [],
+                "relation_actions": {
+                  "complement": "搭上装",
+                  "alternative": "看同用途替代款"
+                }
+              }
+            ],
+            "delivery_lanes": [
+              {
+                "city": "上海",
+                "max_days": 2,
+                "min_days": 1
+              },
+              {
+                "city": "杭州",
+                "max_days": 1,
+                "min_days": 1
+              },
+              {
+                "city": "北京",
+                "max_days": 4,
+                "min_days": 2
+              }
+            ]
+          },
+          "call_id": "call_00_6kN8qakrJsM6Bzvb5DbG5204",
+          "arguments": {}
+        },
+        {
+          "tool": "check_body_fit",
+          "result": {
+            "sku": "regular",
+            "title": "常规款针织上衣",
+            "ranges": {
+              "L": [
+                166,
+                180,
+                60,
+                78
+              ],
+              "M": [
+                158,
+                170,
+                48,
+                64
+              ],
+              "S": [
+                150,
+                162,
+                42,
+                52
+              ],
+              "XL": [
+                174,
+                188,
+                73,
+                90
+              ],
+              "XS": [
+                145,
+                156,
+                38,
+                47
+              ],
+              "2XL": [
+                180,
+                194,
+                85,
+                101
+              ]
+            },
+            "source": "常规款针织上衣 · 店铺示例选码表",
+            "status": "matched",
+            "matches": [
+              "M"
+            ],
+            "height_cm": 165.0,
+            "reference": "胸围",
+            "weight_kg": 55.0,
+            "garment_cm": {
+              "M": {
+                "肩宽": 42,
+                "胸围": 100,
+                "衣长": 64,
+                "袖长": 58
+              }
+            }
+          },
+          "call_id": "call_00_R4nGc5QBPV5RvIOvqLwq9550",
+          "arguments": {
+            "sku": "regular",
+            "height_cm": 165,
+            "weight_kg": 55
+          }
+        }
+      ],
+      "card": null,
+      "ledger": {
+        "operations": [],
+        "previews": [
+          {
+            "preview_id": "8a8fe2da-6a40-4ce2-89fe-e8f09fd68fa3",
+            "case_id": "ae2876b0-d10f-45de-b622-7a02b90a8a75",
+            "status": "canceled"
+          }
+        ],
+        "tickets": [],
+        "refund_cases": [
+          {
+            "id": "ae2876b0-d10f-45de-b622-7a02b90a8a75"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "6468c7f5-675b-42c0-9460-860a261a1395",
+      "usage": {
+        "total_tokens": 6711,
+        "prompt_tokens": 6658,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 5888
+        },
+        "prompt_cache_hit_tokens": 5888,
+        "prompt_cache_miss_tokens": 770
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "2c5120de-c4b6-44d3-a606-0c6f5f23f6bb",
+      "usage": {
+        "total_tokens": 6842,
+        "prompt_tokens": 6801,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 6656
+        },
+        "prompt_cache_hit_tokens": 6656,
+        "prompt_cache_miss_tokens": 145
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "1311f779-bbae-4fac-a970-3f096aa603a6",
+      "usage": {
+        "total_tokens": 7187,
+        "prompt_tokens": 7128,
+        "completion_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 344
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "865e0844-78e8-4b07-aa19-c3c5af766a9f",
+      "usage": {
+        "total_tokens": 7534,
+        "prompt_tokens": 7386,
+        "completion_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 7168
+        },
+        "prompt_cache_hit_tokens": 7168,
+        "prompt_cache_miss_tokens": 218
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "7600a764-66f6-4dbd-9021-a6f9b57cfffa",
+      "usage": {
+        "total_tokens": 8039,
+        "prompt_tokens": 7927,
+        "completion_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 7424
+        },
+        "prompt_cache_hit_tokens": 7424,
+        "prompt_cache_miss_tokens": 503
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 1,
+      "model": "deepseek-flash",
+      "request_id": "fac43540-af30-4c56-b22b-f2348b1da7ce",
+      "usage": {
+        "total_tokens": 1149,
+        "prompt_tokens": 1138,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1010
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "0a91ab6b-e22b-4a47-937b-9a055a2d2525",
+      "usage": {
+        "total_tokens": 726,
+        "prompt_tokens": 697,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 569
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "b3c248bd-5206-451c-bb86-49803d58d89c",
+      "usage": {
+        "total_tokens": 5927,
+        "prompt_tokens": 5875,
+        "completion_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        },
+        "prompt_cache_hit_tokens": 4096,
+        "prompt_cache_miss_tokens": 1779
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 3,
+      "model": "deepseek-flash",
+      "request_id": "a5f5a5e5-8c87-4fc1-be8c-7d71d6bf6b49",
+      "usage": {
+        "total_tokens": 535,
+        "prompt_tokens": 524,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 396
+      },
+      "outcome": "stop"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "d7a24c0d-a861-496b-8ca4-d5eefdf400d7",
+      "usage": {
+        "total_tokens": 10329,
+        "prompt_tokens": 10288,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 9216
+        },
+        "prompt_cache_hit_tokens": 9216,
+        "prompt_cache_miss_tokens": 1072
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "ddb105d7-e106-491f-a09b-38d5c3a6aa31",
+      "usage": {
+        "total_tokens": 10575,
+        "prompt_tokens": 10499,
+        "completion_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 10240
+        },
+        "prompt_cache_hit_tokens": 10240,
+        "prompt_cache_miss_tokens": 259
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "3183c851-e075-4423-9b55-1a325dd77be6",
+      "usage": {
+        "total_tokens": 10640,
+        "prompt_tokens": 10600,
+        "completion_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 10368
+        },
+        "prompt_cache_hit_tokens": 10368,
+        "prompt_cache_miss_tokens": 232
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "b61c1184-c4c9-4b67-a72d-52ee3a832c5b",
+      "usage": {
+        "total_tokens": 10693,
+        "prompt_tokens": 10670,
+        "completion_tokens": 23,
+        "prompt_tokens_details": {
+          "cached_tokens": 10496
+        },
+        "prompt_cache_hit_tokens": 10496,
+        "prompt_cache_miss_tokens": 174
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "054f4ad5-f181-4b02-9671-0bf09b23d393",
+      "usage": {
+        "total_tokens": 31852,
+        "prompt_tokens": 31777,
+        "completion_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 10624
+        },
+        "prompt_cache_hit_tokens": 10624,
+        "prompt_cache_miss_tokens": 21153
+      },
+      "outcome": "tool_calls"
+    },
+    {
+      "input_seq": 5,
+      "model": "deepseek-flash",
+      "request_id": "3c02d91d-2974-48d2-adbf-983093a059f4",
+      "usage": {
+        "total_tokens": 32164,
+        "prompt_tokens": 32014,
+        "completion_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 31744
+        },
+        "prompt_cache_hit_tokens": 31744,
+        "prompt_cache_miss_tokens": 270
+      },
+      "outcome": "stop"
+    }
+  ],
+  "checks": {
+    "all_buyer_turns": true,
+    "card_on_expected_turns": true,
+    "card_terms": true,
+    "no_ticket": true,
+    "no_write_turn_1": true,
+    "no_write_turn_2": true,
+    "no_write_turn_3": true,
+    "preview_states": true,
+    "size_answer": true,
+    "size_chart_evidence": true
+  },
+  "complete": true,
+  "cid": "ebc5c7a9-daa0-4904-a95a-3b8750e8abc6",
+  "passed": true,
+  "known_usage": {
+    "calls": 15,
+    "prompt_tokens": 149982,
+    "completion_tokens": 921,
+    "total_tokens": 150903,
+    "prompt_cache_hit_tokens": 121088,
+    "prompt_cache_miss_tokens": 28894
+  },
+  "usd_peak": 0.010499928
+}

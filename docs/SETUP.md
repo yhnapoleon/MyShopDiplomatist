@@ -62,3 +62,5 @@ $out = "output/llm-service/refund-recheck-$(Get-Date -Format yyyyMMdd-HHmmss)"
 在具有本店数据读取权限的本地运维环境，将 `SERVICE_DATABASE_URL` 指向应用数据库，用 `python scripts/observe_conversation.py 会话UUID [更多会话UUID ...]` 导出同一快照内的逐轮记录及合计。去重后的会话构成所选观察组。报价成交仅计客服发出可购双屏报价后有付款记录的会话；旧数据缺少付款顺序时，该组比例显示为空。未收到反馈的回复保留在覆盖率分母。 加 `--window-hours 24` 可按首次可购报价起算一天，只统计观察窗已经结束的会话，分别报告尚未到期和时间未知的数量。
 
 本机 PostgreSQL 已启动后，在已安装项目依赖的 Python 环境运行 `python scripts/check_business_observation.py`。测试创建并清理独立测试库，使用可控模型流，无需供应商额度；已有数据库可通过 `MODULE2_TEST_ADMIN_DSN` 指向有测试建库权限的连接。已安装 Edge 时先运行 `npm.cmd run build`，再加 `--browser` 检查买家实际看到的进度和评价入口。
+
+商品查询和按身高体重选码都支持本店商品编号与订单上的规格编号。模型默认可使用本轮获准的全部工具。对照实验可设置 `$env:SERVICE_CUSTOMER_TOOL_SCOPE='adaptive'` 再启动客服；明确退款时只发送退款相关工具说明，同轮其他业务可展开工具，下一条买家消息重新选择。设为 `full` 可恢复默认配置。[逐轮结果与复现命令](../eval/README.md)
