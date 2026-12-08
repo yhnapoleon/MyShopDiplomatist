@@ -11,6 +11,9 @@ def load(path):
 
 
 def verify():
+    for document in [ROOT / "README.md", ROOT / "eval/README.md", *(ROOT / "docs").rglob("*.md")]:
+        body = document.read_text(encoding="utf-8")
+        assert all(word not in body for word in ("导师", "老师说", "老师要求", "老师指示", "老师提出")), document
     cases = load("eval/cases.json")
     panel = cases["panel"]
     assert Counter(c["scenario"] for c in panel) == dict.fromkeys(["售前", "订单", "退款", "投诉"], 20)

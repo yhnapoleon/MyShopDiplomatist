@@ -36,7 +36,7 @@
 
 以固定组 R08 为例，客服先试算 72.19 元，再按买家确认登记。按同一档历史高峰价逐轮核算，出预览这一轮占本会话模型费用的 65.80%，确认轮占 34.20%。在 `per-turn.json` 的 `sessions` 里取 R08，逐轮将缓存命中输入、未命中输入与输出 token 分别乘以 0.006、0.30 和 1.20 美元／百万 token，再求和。这个样例定位了预览环节的成本，退款组其他会话可用同一方法复核。[逐请求用量](history/business-usage.json) · [买家原话及两轮账本](history/panel/R.json)
 
-**核对图中的三种用量及数码店的首轮费用。** 在仓库根目录运行上面的 `--details per-turn.json` 命令，再在 PowerShell 执行以下代码。第一组按固定组整批回执求占比，第二组把数码店同一次前端实测的用量和等待时间逐行配对。日期与计价范围见[导师反馈专项报告](https://github.com/yhnapoleon/MyShopDiplomatist/blob/main/docs/MENTOR_FEEDBACK.md)。
+**核对图中的三种用量及数码店的首轮费用。** 在仓库根目录运行上面的 `--details per-turn.json` 命令，再在 PowerShell 执行以下代码。第一组按固定组整批回执求占比，第二组把数码店同一次前端实测的用量和等待时间逐行配对。日期与计价范围见[客服业务与响应体验评测](https://github.com/yhnapoleon/MyShopDiplomatist/blob/main/docs/MENTOR_FEEDBACK.md)。
 
 ```powershell
 @'
@@ -108,3 +108,5 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 python -c "from service.app import app; from collections import Counter; print(Counter(m for path in app.openapi()['paths'].values() for m in path if m in {'get','post','put','patch','delete','head','options','trace'}))"
 python -m unittest discover -s tests -v
 ```
+
+[目录回放与分步查询实验](history/catalog-context-optimization.json)记录旧回放、新回放和买家工具在同一数据库快照上的商品数、完整回执字符，以及先给索引再逐款或同批提取详情的累计开销。配置项目依赖后，按配置说明初始化独立测试库并指定 `SERVICE_DATABASE_URL`，从完整 Git 克隆运行 `python scripts/check_catalog_context.py --check`。固定测试驱动只负责发起商品查询，运行不需要模型凭据。[独立报告](https://github.com/yhnapoleon/MyShopDiplomatist/blob/main/docs/CONTEXT_ENGINEERING.md)

@@ -465,6 +465,28 @@ def catalog(cur, conv, sku=None):
     )
 
 
+def catalog_index(result):
+    fields = ("sku", "title", "category", "price_cents", "description")
+    return {
+        **result,
+        "products": [{key: item[key] for key in fields} for item in result["products"]],
+        "next_step": "按 SKU 查询具体参数、兼容条件、库存和商品来源。",
+    }
+
+
+def browse_catalog(cur, conv, args):
+    reference = CatalogQuery.model_validate(args).sku
+    sku = None
+    if reference is not None:
+        sku = catalog_product_id(conv["merchant"], reference)
+        if sku is None:
+            raise HTTPException(404, "本店没有这个在售商品，请先查本店目录。")
+    result = catalog(cur, conv, sku)
+    if sku is None and len(result["products"]) > 60:
+        return catalog_index(result)
+    return result
+
+
 def require_consent(job, case):
     if str(case.id) != str(job["work"].get("admitted_case", job["case_id"])):
         raise HTTPException(
@@ -725,18 +747,10 @@ def operate(store, cur, conv, job, case, name, args, work, design="baseline", *,
         store.persist(cur, case)
         return result, case
     if name == "browse_catalog":
-        sku=CatalogQuery.model_validate(args).sku
-        if sku is not None:
-            sku = catalog_product_id(conv["merchant"], sku)
-            if sku is None:
-                raise HTTPException(404, "本店没有这个在售商品，请先查本店目录。")
-        result=catalog(cur,conv,sku)
-        if not sku and len(result["products"])>60:
-            # The full stockroom stays queryable. Send a compact model index first.
-            result["products"]=[{key:item[key] for key in ("sku","title","category","price_cents","description")} for item in result["products"]]
-            result["next_step"]="按 SKU 查询具体参数、兼容条件、库存和商品来源。"
-        if sku:
-            listing=result["products"][0]
+        result = browse_catalog(cur, conv, args)
+        if args.get("sku") is not None:
+            listing = result["products"][0]
+            sku = listing["sku"]
             stock={v["option"]:v["available"] for v in listing["variants"]}
             previews=work.setdefault("surface",{}).setdefault("product_previews",{})
             previews[sku]=shopping_finder.photo_rows(sku,stock)

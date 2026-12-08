@@ -1,0 +1,248 @@
+{
+  "baseline": "48b78091c72802acc6142bbbbc64a04e5ed0dda9",
+  "method": "Seeded PostgreSQL, actual buyer tool and merchant replay; fixed model tool call, compact JSON Unicode characters.",
+  "pairs": [
+    {
+      "shop": "apparel",
+      "arguments": {
+        "sku": "regular-M"
+      },
+      "old_chars": 47369,
+      "new_chars": 1764,
+      "old_items": 30,
+      "new_items": 1,
+      "buyer_equal": true,
+      "preview_skus": [
+        "regular"
+      ],
+      "error": null
+    },
+    {
+      "shop": "electronics",
+      "arguments": {
+        "sku": "power"
+      },
+      "old_chars": 136657,
+      "new_chars": 1435,
+      "old_items": 104,
+      "new_items": 1,
+      "buyer_equal": true,
+      "preview_skus": [
+        "power"
+      ],
+      "error": null
+    },
+    {
+      "shop": "apparel",
+      "arguments": {},
+      "old_chars": 47369,
+      "new_chars": 47369,
+      "old_items": 30,
+      "new_items": 30,
+      "buyer_equal": true,
+      "preview_skus": [],
+      "error": null
+    },
+    {
+      "shop": "electronics",
+      "arguments": {},
+      "old_chars": 136657,
+      "new_chars": 13482,
+      "old_items": 104,
+      "new_items": 104,
+      "buyer_equal": true,
+      "preview_skus": [],
+      "error": null
+    },
+    {
+      "shop": "electronics",
+      "arguments": {
+        "sku": "missing"
+      },
+      "old_chars": 136657,
+      "new_chars": 31,
+      "old_items": 104,
+      "new_items": 0,
+      "buyer_equal": true,
+      "preview_skus": [],
+      "error": "本店没有这个在售商品，请先查本店目录。"
+    },
+    {
+      "shop": "electronics",
+      "arguments": {
+        "sku": "regular"
+      },
+      "old_chars": 136657,
+      "new_chars": 31,
+      "old_items": 104,
+      "new_items": 0,
+      "buyer_equal": true,
+      "preview_skus": [],
+      "error": "本店没有这个在售商品，请先查本店目录。"
+    }
+  ],
+  "index_trial": {
+    "measured_schedules": {
+      "full_browse": {
+        "tools_per_step": [
+          1
+        ],
+        "tool_chars_per_request": [
+          0,
+          47369
+        ],
+        "total_tool_chars": 47369
+      },
+      "index_browse": {
+        "tools_per_step": [
+          1
+        ],
+        "tool_chars_per_request": [
+          0,
+          3822
+        ],
+        "total_tool_chars": 3822
+      },
+      "one_detail": {
+        "tools_per_step": [
+          1,
+          1
+        ],
+        "tool_chars_per_request": [
+          0,
+          3822,
+          5586
+        ],
+        "total_tool_chars": 9408
+      },
+      "four_serial": {
+        "tools_per_step": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tool_chars_per_request": [
+          0,
+          3822,
+          5586,
+          7362,
+          9119,
+          10872
+        ],
+        "total_tool_chars": 36761
+      },
+      "five_serial": {
+        "tools_per_step": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tool_chars_per_request": [
+          0,
+          3822,
+          5586,
+          7362,
+          9119,
+          10872,
+          12379
+        ],
+        "total_tool_chars": 49140
+      },
+      "five_grouped": {
+        "tools_per_step": [
+          1,
+          5
+        ],
+        "tool_chars_per_request": [
+          0,
+          3822,
+          12379
+        ],
+        "total_tool_chars": 16201
+      }
+    },
+    "shop": "apparel",
+    "full_chars": 47369,
+    "index_chars": 3822,
+    "products": 30,
+    "fields_in_index": [
+      "sku",
+      "title",
+      "category",
+      "price_cents",
+      "description"
+    ],
+    "verified_detail_skus": [
+      "regular",
+      "collab",
+      "linen",
+      "cardigan",
+      "denim",
+      "skirt",
+      "mariner",
+      "vest",
+      "oxford",
+      "windbreaker",
+      "pleats",
+      "fleecezip",
+      "ribtee",
+      "polo",
+      "henley",
+      "hoodie",
+      "sweatcrew",
+      "flannel",
+      "bowblouse",
+      "shirtdress",
+      "blazer",
+      "trench",
+      "quiltvest",
+      "turtleneck",
+      "linentrousers",
+      "cargopants",
+      "cordpants",
+      "joggers",
+      "pleatskirt",
+      "wrapskirt"
+    ],
+    "single_detail": {
+      "sku": "regular",
+      "chars": 1764,
+      "cumulative_tool_chars": 9408
+    },
+    "sequential_details_in_catalog_order": [
+      {
+        "sku_added": "regular",
+        "cumulative_tool_chars": 9408
+      },
+      {
+        "sku_added": "collab",
+        "cumulative_tool_chars": 16770
+      },
+      {
+        "sku_added": "linen",
+        "cumulative_tool_chars": 25889
+      },
+      {
+        "sku_added": "cardigan",
+        "cumulative_tool_chars": 36761
+      },
+      {
+        "sku_added": "denim",
+        "cumulative_tool_chars": 49140
+      },
+      {
+        "sku_added": "skirt",
+        "cumulative_tool_chars": 63060
+      },
+      {
+        "sku_added": "mariner",
+        "cumulative_tool_chars": 78767
+      }
+    ]
+  }
+}

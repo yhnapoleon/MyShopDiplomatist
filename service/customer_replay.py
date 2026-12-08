@@ -58,7 +58,7 @@ def branch(cur, conv, row, messages, guide, release):
                 if name not in tools:
                     raise ValueError("评测中只开放只读工具")
                 if name == "browse_catalog":
-                    result = agent.catalog(cur, conv)
+                    result = agent.browse_catalog(cur, conv, args)
                 else:
                     tool = gateway.REGISTRY[name]
                     with cur.connection.transaction():
