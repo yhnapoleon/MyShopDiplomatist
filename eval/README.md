@@ -97,3 +97,14 @@ python scripts/compare_refund_context.py switch mixed --candidate adaptive --out
 [按需工具同题实测](history/replacement-intake-scoped.json)可用 `SERVICE_CUSTOMER_TOOL_SCOPE=adaptive` 配合 `--live-intake` 复现。模型有随机性，已登记工单、查原单和查包裹均成立的运行可与[原完整工具回执](history/replacement-intake-live.json)比较 token 和固定价格下的估算费用。
 
 [买家查询真实超时](history/tool-timeouts.json)记录订单页物流地图和退款卡店规读取在 Edge 的请求序列、实际 HTTP 状态、买家所见提示、恢复后的回执及专席接手的材料。配置 `MODULE2_TEST_ADMIN_DSN` 并构建网页后，在仓库根目录执行 `python scripts/check_tool_timeouts.py --result .local/tool-timeouts.json`。脚本创建独立 PostgreSQL 库，以排他锁阻塞真实站点或条款读取，并核对阻塞会话。模拟模型负责打开退货核查卡；超时、恢复和建单都经过实际业务接口。归档可用 `python scripts/verify_submission.py` 离线复核。
+
+## 上下文膨胀与工程规模
+
+在完整 Git 克隆的根目录运行 `python scripts/context_engineering_metrics.py --check`。程序读取提交 `2df05a9` 的源码树、固定组请求和同题实验，核对多轮会话首两轮的起始输入，再按供应商请求号关联两道跨意图题主客服的首个、最大和累计输入，并在当前事项组装器上运行可控的长历史样例。归档包含采用的源码版本、两道题的逐调用用量、目录返回规模、字符预算实测与分目录工程量。[逐项数据](history/context-engineering.json) · [同题原始轨迹](history/refund-routing)
+
+核对运行时接口和测试需要项目依赖。配好隔离 PostgreSQL 的 `SERVICE_DATABASE_URL` 及配置说明中的本地 BGE-M3 后运行下面两条命令。第一条按应用导出的 OpenAPI 统计 HTTP 方法与路径，第二条执行可发现的单元及数据库集成测试。测试回执记录跳过、失败和错误，历史实验和浏览器轨迹在本导读各专项中单列。[接口清单与本次测试回执](history/engineering-runtime.json)
+
+```powershell
+python -c "from service.app import app; from collections import Counter; print(Counter(m for path in app.openapi()['paths'].values() for m in path if m in {'get','post','put','patch','delete','head','options','trace'}))"
+python -m unittest discover -s tests -v
+```

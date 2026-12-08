@@ -1,0 +1,463 @@
+{
+  "source_commit": "2df05a9de5d05ba568bd347ca061cc6b99bf647c",
+  "inventory": {
+    "groups": {
+      "web": {
+        "files": 41,
+        "nonblank_lines": 3473
+      },
+      "tooling_and_research": {
+        "files": 47,
+        "nonblank_lines": 8014
+      },
+      "service_python": {
+        "files": 73,
+        "nonblank_lines": 15878
+      },
+      "service_sql": {
+        "files": 11,
+        "nonblank_lines": 697
+      },
+      "tests": {
+        "files": 5,
+        "nonblank_lines": 371
+      }
+    },
+    "test_methods": [
+      "tests/test_body_fit.py::BodyFitTests.test_order_option_maps_to_its_store_product_only",
+      "tests/test_body_fit.py::BodyFitTests.test_weight_above_l_at_its_height_boundary",
+      "tests/test_body_fit.py::BodyFitTests.test_inclusive_boundary_and_per_product_overlap",
+      "tests/test_body_fit.py::BodyFitTests.test_no_extrapolation_or_invented_ranges",
+      "tests/test_context.py::ContextTests.test_resumption_size_role_and_version_survive_aba_and_long_history",
+      "tests/test_context.py::ContextTests.test_old_scans_and_private_or_wrong_object_evidence_never_enter_model",
+      "tests/test_context.py::ContextTests.test_policy_must_match_revision_and_business_time",
+      "tests/test_context.py::ContextTests.test_summary_as_of_and_long_history_tokenization_limit",
+      "tests/test_context.py::ContextTests.test_required_bundle_is_atomic_at_exact_budget_boundary",
+      "tests/test_context.py::ContextTests.test_query_correction_and_eta_proof_survive_resumption",
+      "tests/test_customer_tool_scope.py::CustomerToolScopeTests.test_expansion_only_restores_tools_already_available_to_this_buyer",
+      "tests/test_customer_tool_scope.py::CustomerToolScopeTests.test_required_inspection_and_empty_terminal_toolset_take_precedence",
+      "tests/test_knowledge_publication.py::ImportTests.test_file_scope_survives_empty_cells_and_rejects_contradictions",
+      "tests/test_knowledge_publication.py::ImportTests.test_mixed_markdown_keeps_units_and_scopes_exceptions_to_section",
+      "tests/test_knowledge_publication.py::ImportTests.test_uncached_formula_plus_merged_cell_in_preview",
+      "tests/test_knowledge_publication.py::ImportTests.test_sparse_xlsx_range_fails_before_loading_grid",
+      "tests/test_knowledge_publication.py::PublicationTests.test_originals_versions_window_and_two_shops",
+      "tests/test_knowledge_publication.py::PublicationTests.test_regional_document_does_not_enter_other_regions",
+      "tests/test_knowledge_publication.py::PublicationTests.test_previews_cas_revoke_and_rollback",
+      "tests/test_knowledge_publication.py::PublicationTests.test_commit_validation_excludes_simultaneous_withdrawal",
+      "tests/test_knowledge_publication.py::PublicationTests.test_bootstrap_idempotence_and_immutable_blob",
+      "tests/test_knowledge_ranking.py::ScopedRankingTest.test_channel_scores_are_independent_and_duplicates_get_one_vote",
+      "tests/test_knowledge_ranking.py::ScopedRankingTest.test_foreign_model_revision_blocks_comparison",
+      "tests/test_knowledge_ranking.py::ScopedRankingTest.test_still_visible_source_can_acquire_new_conflicting_clause"
+    ]
+  },
+  "panel": {
+    "all": {
+      "turns": 95,
+      "p50_peak_over_first": 1.093,
+      "p95_peak_over_first": 1.215
+    },
+    "P": {
+      "turns": 20,
+      "p50_peak_over_first": 1.079,
+      "p95_peak_over_first": 1.235
+    },
+    "O": {
+      "turns": 20,
+      "p50_peak_over_first": 1.078,
+      "p95_peak_over_first": 1.115
+    },
+    "R": {
+      "turns": 32,
+      "p50_peak_over_first": 1.11,
+      "p95_peak_over_first": 1.216
+    },
+    "C": {
+      "turns": 23,
+      "p50_peak_over_first": 1.1,
+      "p95_peak_over_first": 1.142
+    }
+  },
+  "cross_turn": {
+    "turn_start_prompt_tokens": {
+      "R05": [
+        7065,
+        7886
+      ],
+      "R06": [
+        7063,
+        7886
+      ],
+      "R07": [
+        7063,
+        7849
+      ],
+      "R08": [
+        7054,
+        7824
+      ],
+      "R09": [
+        7051,
+        7845
+      ],
+      "R10": [
+        7059,
+        7889
+      ],
+      "R11": [
+        7047,
+        7828
+      ],
+      "R12": [
+        7059,
+        7911
+      ],
+      "R13": [
+        7044,
+        7571
+      ],
+      "R14": [
+        7050,
+        7571
+      ],
+      "R15": [
+        7043,
+        7526
+      ],
+      "R16": [
+        7050,
+        7519
+      ],
+      "C02": [
+        7053,
+        7404
+      ],
+      "C05": [
+        7062,
+        7549
+      ],
+      "C07": [
+        7096,
+        7575
+      ]
+    },
+    "conversations": 15,
+    "p50_second_over_first": 1.109,
+    "p95_second_over_first": 1.121
+  },
+  "case_budget_fixture": {
+    "assembler_sha256": "b54773290d36b28e209d58704d45dd6109d04c12b96d541928ffa636e28659ca",
+    "rows": [
+      {
+        "history_messages": 20,
+        "raw_history_chars": 1175,
+        "case_input_chars": 1243,
+        "limit_chars": 1740,
+        "retained_history_messages": 20,
+        "latest_size": "L",
+        "size_source_seq": 2,
+        "valid_sleeve_cm": [
+          58
+        ]
+      },
+      {
+        "history_messages": 200,
+        "raw_history_chars": 11896,
+        "case_input_chars": 1710,
+        "limit_chars": 1740,
+        "retained_history_messages": 30,
+        "latest_size": "L",
+        "size_source_seq": 2,
+        "valid_sleeve_cm": [
+          58
+        ]
+      },
+      {
+        "history_messages": 2000,
+        "raw_history_chars": 120897,
+        "case_input_chars": 1696,
+        "limit_chars": 1740,
+        "retained_history_messages": 29,
+        "latest_size": "L",
+        "size_source_seq": 2,
+        "valid_sleeve_cm": [
+          58
+        ]
+      }
+    ]
+  },
+  "paired": {
+    "mixed": {
+      "original": {
+        "source": "eval/history/refund-routing/mixed-full.json",
+        "buyer": "白色上衣买错了，先说下退一件能退多少钱，别提交。再帮我看看这款我穿多大，我身高172，体重68公斤。",
+        "tools": [
+          "list_my_orders",
+          "get_order",
+          "get_refund_options",
+          "browse_catalog",
+          "browse_catalog",
+          "check_body_fit"
+        ],
+        "catalog_results": [
+          {
+            "arguments": {
+              "sku": "regular-M"
+            },
+            "products": 0,
+            "error": "本店没有这个在售商品，请先查本店目录。",
+            "json_chars": 31
+          },
+          {
+            "arguments": {},
+            "products": 30,
+            "error": null,
+            "json_chars": 47369
+          }
+        ],
+        "main_requests": [
+          {
+            "request_id": "32455434-5add-4613-ae36-311b7cdaabe9",
+            "prompt_tokens": 9805,
+            "cache_miss": 589
+          },
+          {
+            "request_id": "f8dbc4d0-117a-4c2a-92b1-a54a21f66c93",
+            "prompt_tokens": 9946,
+            "cache_miss": 218
+          },
+          {
+            "request_id": "22555401-6e11-4226-8db9-81ce65babfb0",
+            "prompt_tokens": 10518,
+            "cache_miss": 534
+          },
+          {
+            "request_id": "b3fc44d3-8377-4e54-a229-c04363599521",
+            "prompt_tokens": 10588,
+            "cache_miss": 220
+          },
+          {
+            "request_id": "41f78fd7-9102-4aee-8ef3-3cc6e4946fdd",
+            "prompt_tokens": 31695,
+            "cache_miss": 21199
+          },
+          {
+            "request_id": "05b00fa3-2ab7-473d-af27-419ca368e726",
+            "prompt_tokens": 31932,
+            "cache_miss": 188
+          }
+        ],
+        "shape": {
+          "calls": 6,
+          "first": 9805,
+          "peak": 31932,
+          "sum": 104484,
+          "peak_over_first": 3.257
+        },
+        "checks": {
+          "all_buyer_turns": true,
+          "card_on_expected_turns": true,
+          "card_terms": true,
+          "no_ticket": true,
+          "no_write_turn_1": true,
+          "preview_states": true,
+          "quoted_amount": true,
+          "read_refund_options": true,
+          "size_answer": true,
+          "size_chart_evidence": true
+        }
+      },
+      "resolved_sku": {
+        "source": "eval/history/refund-routing/catalog/mixed-full.json",
+        "buyer": "白色上衣买错了，先说下退一件能退多少钱，别提交。再帮我看看这款我穿多大，我身高172，体重68公斤。",
+        "tools": [
+          "list_my_orders",
+          "get_order",
+          "get_refund_options",
+          "browse_catalog",
+          "check_body_fit"
+        ],
+        "catalog_results": [
+          {
+            "arguments": {
+              "sku": "regular-M"
+            },
+            "products": 1,
+            "error": null,
+            "json_chars": 1764
+          }
+        ],
+        "main_requests": [
+          {
+            "request_id": "a2c0a9cf-c4a9-44aa-9228-7270c61a5888",
+            "prompt_tokens": 9813,
+            "cache_miss": 597
+          },
+          {
+            "request_id": "b6ddfff3-d03d-41c3-a59c-9a5d31b6d845",
+            "prompt_tokens": 9954,
+            "cache_miss": 226
+          },
+          {
+            "request_id": "a6db4171-0ceb-43f0-bb67-2447d827a4ff",
+            "prompt_tokens": 10526,
+            "cache_miss": 542
+          },
+          {
+            "request_id": "c103610e-20a2-4858-821b-08a54b2606a2",
+            "prompt_tokens": 11329,
+            "cache_miss": 833
+          },
+          {
+            "request_id": "2bfc246e-ff76-46f0-bee1-3e3389ff6520",
+            "prompt_tokens": 11566,
+            "cache_miss": 174
+          }
+        ],
+        "shape": {
+          "calls": 5,
+          "first": 9813,
+          "peak": 11566,
+          "sum": 53188,
+          "peak_over_first": 1.179
+        },
+        "checks": {
+          "all_buyer_turns": true,
+          "card_on_expected_turns": true,
+          "card_terms": true,
+          "no_ticket": true,
+          "no_write_turn_1": true,
+          "preview_states": true,
+          "quoted_amount": true,
+          "read_refund_options": true,
+          "size_answer": true,
+          "size_chart_evidence": true
+        }
+      }
+    },
+    "switch": {
+      "original": {
+        "source": "eval/history/refund-routing/switch-full.json",
+        "buyer": "再帮我看下白色常规针织上衣，我身高165厘米，体重55公斤，买哪个码合适？",
+        "tools": [
+          "list_my_orders",
+          "check_body_fit",
+          "browse_catalog",
+          "browse_catalog",
+          "check_body_fit"
+        ],
+        "catalog_results": [
+          {
+            "arguments": {
+              "sku": "regular-M"
+            },
+            "products": 0,
+            "error": "本店没有这个在售商品，请先查本店目录。",
+            "json_chars": 31
+          },
+          {
+            "arguments": {},
+            "products": 30,
+            "error": null,
+            "json_chars": 47369
+          }
+        ],
+        "main_requests": [
+          {
+            "request_id": "91c7e833-04ca-45e4-b1b9-bd160b174575",
+            "prompt_tokens": 10266,
+            "cache_miss": 1050
+          },
+          {
+            "request_id": "9661643f-79a6-41e7-a330-0f476ee38508",
+            "prompt_tokens": 10480,
+            "cache_miss": 240
+          },
+          {
+            "request_id": "c3c982aa-3768-4582-aa6e-2b8875a982ab",
+            "prompt_tokens": 10581,
+            "cache_miss": 213
+          },
+          {
+            "request_id": "705a87a3-2a63-4c60-83ac-6bae082c05b7",
+            "prompt_tokens": 10651,
+            "cache_miss": 155
+          },
+          {
+            "request_id": "1a43c5ad-d10d-42fb-b5d4-3ad6b2fa40c7",
+            "prompt_tokens": 31758,
+            "cache_miss": 21134
+          },
+          {
+            "request_id": "821a7a99-9b46-43d9-8e23-aec6921f59cc",
+            "prompt_tokens": 31995,
+            "cache_miss": 251
+          }
+        ],
+        "shape": {
+          "calls": 6,
+          "first": 10266,
+          "peak": 31995,
+          "sum": 105731,
+          "peak_over_first": 3.117
+        },
+        "checks": {
+          "all_buyer_turns": true,
+          "card_on_expected_turns": true,
+          "card_terms": true,
+          "no_ticket": true,
+          "no_write_turn_1": true,
+          "no_write_turn_2": true,
+          "no_write_turn_3": true,
+          "preview_states": true,
+          "size_answer": true,
+          "size_chart_evidence": true
+        }
+      },
+      "resolved_sku": {
+        "source": "eval/history/refund-routing/catalog/switch-full.json",
+        "buyer": "再帮我看下白色常规针织上衣，我身高165厘米，体重55公斤，买哪个码合适？",
+        "tools": [
+          "list_my_orders",
+          "check_body_fit"
+        ],
+        "catalog_results": [],
+        "main_requests": [
+          {
+            "request_id": "e56364bd-7191-46db-9584-bd77d7844dc7",
+            "prompt_tokens": 10284,
+            "cache_miss": 1068
+          },
+          {
+            "request_id": "5887c29c-c976-4d1c-9935-5841d02c1251",
+            "prompt_tokens": 10498,
+            "cache_miss": 258
+          },
+          {
+            "request_id": "e30a636a-abb6-4101-b0a8-cd57f5666c77",
+            "prompt_tokens": 10736,
+            "cache_miss": 240
+          }
+        ],
+        "shape": {
+          "calls": 3,
+          "first": 10284,
+          "peak": 10736,
+          "sum": 31518,
+          "peak_over_first": 1.044
+        },
+        "checks": {
+          "all_buyer_turns": true,
+          "card_on_expected_turns": true,
+          "card_terms": true,
+          "no_ticket": true,
+          "no_write_turn_1": true,
+          "no_write_turn_2": true,
+          "no_write_turn_3": true,
+          "preview_states": true,
+          "size_answer": true,
+          "size_chart_evidence": true
+        }
+      }
+    }
+  }
+}
