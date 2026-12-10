@@ -61,8 +61,73 @@ def compact_apparel_browse(original):
     return query
 
 
-def record_tool_batches(complete, observed):
+def as_table(rows):
+    if not rows or not all(
+        isinstance(row, dict) and row.keys() == rows[0].keys() for row in rows
+    ):
+        return rows
+    columns = list(rows[0])
+    return {"columns": columns, "rows": [[row[k] for k in columns] for row in rows]}
+
+
+def expand(table):
+    if isinstance(table, list):
+        return table
+    return [
+        dict(zip(table["columns"], values, strict=True)) for values in table["rows"]
+    ]
+
+
+def full_catalog_table(messages, exposures):
+    calls = {}
+    for m in messages:
+        for call in m.get("tool_calls", []):
+            fn = call["function"]
+            if (
+                fn["name"] == "browse_catalog"
+                and json.loads(fn["arguments"] or "{}").get("sku") is None
+            ):
+                calls[call["id"]] = True
+    projected = []
+    for m in messages:
+        if m.get("role") != "tool" or m.get("tool_call_id") not in calls:
+            projected.append(m)
+            continue
+        original = json.loads(m["content"])
+        products = original.get("products") or []
+        if not products or not all("variants" in row for row in products):
+            projected.append(m)
+            continue
+        encoded = {
+            **original,
+            "products": as_table(
+                [{**row, "variants": as_table(row["variants"])} for row in products]
+            ),
+        }
+        wire = customer_agent.as_json(encoded)
+        decoded = json.loads(wire)
+        decoded["products"] = [
+            {**row, "variants": expand(row["variants"])}
+            for row in expand(decoded["products"])
+        ]
+        if decoded != original:
+            raise ValueError("Catalog fields or order changed")
+        exposures.append(
+            {
+                "tool_call_id": m["tool_call_id"],
+                "original_chars": len(m["content"]),
+                "sent_chars": len(wire),
+                "sent_sha256": hashlib.sha256(wire.encode()).hexdigest(),
+            }
+        )
+        projected.append({**m, "content": wire})
+    return projected
+
+
+def record_tool_batches(complete, observed, exposures, use_table):
     def call(messages, tools=(), **kwargs):
+        if use_table:
+            messages = full_catalog_table(messages, exposures)
         msg, receipt = complete(messages, tools, **kwargs)
         if tools and msg.get("tool_calls"):
             observed.append(
@@ -126,6 +191,15 @@ def exercise(case, arm, dsn, path):
                     (qty, shop, sku),
                 ).rowcount
                 assert changed == 1
+        if name == "dispatch":
+            for size, quantity, days in [("M", 3, 2), ("L", 11, 4)]:
+                assert (
+                    db.execute(
+                        "UPDATE sale_stock SET available=%s, dispatch_days=%s WHERE merchant=%s AND sku='collab' AND option=%s",
+                        (quantity, days, shop, size),
+                    ).rowcount
+                    == 1
+                )
         cid = check_m1.request(
             client, "/v1/conversations", {"client_event_id": str(uuid4())}, 201
         )["conversation_id"]
@@ -135,8 +209,12 @@ def exercise(case, arm, dsn, path):
         try:
             for question in messages:
                 sequence = []
+                exposures = []
                 observed = record_tool_batches(
-                    customer_agent.customer_model.complete, sequence
+                    customer_agent.customer_model.complete,
+                    sequence,
+                    exposures,
+                    arm == "D" and shop == "apparel",
                 )
                 with patch.object(customer_agent.customer_model, "complete", observed):
                     row = turn(db, client, cid, question)
@@ -147,6 +225,7 @@ def exercise(case, arm, dsn, path):
                         "facts": row["tools"],
                         "reply_request_id": row["reply"]["model_request_id"],
                         "tool_batches": sequence,
+                        "table_exposures": exposures,
                         "seconds": row["seconds"],
                         "ledger": state(db, buyer, cid, shop),
                     }
@@ -180,7 +259,7 @@ def exercise(case, arm, dsn, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--candidate", choices=["B", "C"], default="B")
+    parser.add_argument("--candidate", choices=["B", "C", "D"], default="B")
     parser.add_argument(
         "--boundary",
         action="store_true",
@@ -195,19 +274,23 @@ def main():
         cases = (
             json.loads((STUDY / "boundary-cases.json").read_text("utf8"))
             if args.boundary
+            else json.loads((STUDY / "table-cases.json").read_text("utf8"))
+            if args.candidate == "D"
             else CASES
         )
         trials = [
             (case, repeat)
-            for repeat in range(2 if args.boundary else 1)
+            for repeat in range(2 if args.boundary or args.candidate == "D" else 1)
             for case in cases
         ]
         for number, (case, repeat) in enumerate(trials):
             order = ("A", args.candidate)
-            if ((number + repeat) % 2 == 1) != (args.candidate == "C"):
+            if ((number + repeat) % 2 == 1) != (args.candidate in {"C", "D"}):
                 order = order[::-1]
             for arm in order:
-                suffix = f"-{repeat + 1}" if args.boundary else ""
+                suffix = (
+                    f"-{repeat + 1}" if args.boundary or args.candidate == "D" else ""
+                )
                 path = args.out / f"{case[0]}-{arm}{suffix}.json"
                 if path.exists():
                     prior = json.loads(path.read_text("utf8"))
