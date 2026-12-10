@@ -265,7 +265,14 @@ def main():
         action="store_true",
         help="Run two independent repeats of the new index boundary targets",
     )
+    parser.add_argument(
+        "--audit-stock",
+        action="store_true",
+        help="Recheck the conditional stock lookup with complete tool batches",
+    )
     args = parser.parse_args()
+    if args.audit_stock and (args.boundary or args.candidate != "C"):
+        parser.error("The stock audit evaluates C on its original target")
     if args.boundary and args.candidate != "C":
         parser.error("The boundary cohort evaluates C")
     args.out.mkdir(exist_ok=True, parents=True)
@@ -278,6 +285,8 @@ def main():
             if args.candidate == "D"
             else CASES
         )
+        if args.audit_stock:
+            cases = [case for case in cases if case[0] == "stock"]
         trials = [
             (case, repeat)
             for repeat in range(2 if args.boundary or args.candidate == "D" else 1)
