@@ -1,0 +1,1780 @@
+{
+  "grouping": {
+    "pairs": 5,
+    "both_pass": 4,
+    "unverified_order": {
+      "A": 0,
+      "B": 0
+    },
+    "only_A": 0,
+    "only_candidate": 1,
+    "both_fail": 0,
+    "core_rate_pct": {
+      "A": 100.0,
+      "B": 100.0
+    },
+    "strict_rate_pct": {
+      "A": 80.0,
+      "B": 100.0
+    },
+    "all_repeats_pass_goal_pct": {
+      "A": 80.0,
+      "B": 100.0
+    },
+    "total_input": {
+      "A": 264824,
+      "B": 266296
+    },
+    "matched_input": {
+      "A": 222927,
+      "B": 224823
+    },
+    "estimated_usd": {
+      "A": 0.031923023999999994,
+      "B": 0.0358584
+    },
+    "usage": {
+      "attempts": {
+        "A": 18,
+        "B": 18
+      },
+      "out": {
+        "A": 1729,
+        "B": 1724
+      },
+      "hit": {
+        "A": 168704,
+        "B": 156800
+      },
+      "miss": {
+        "A": 96120,
+        "B": 109496
+      },
+      "tool_errors": {
+        "A": 2,
+        "B": 4
+      }
+    },
+    "gates": {
+      "quality": true,
+      "inputs_complete": true,
+      "all_save_10pct": false,
+      "matched_save_10pct": false,
+      "cost": false
+    },
+    "cohort_gates_passed": false,
+    "rows": [
+      {
+        "goal": "digital",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "d0207e31-3379-4b57-b826-a4e60589b771",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 27170,
+        "table_exposures": [],
+        "peak": 16328,
+        "out": 137,
+        "hit": 20992,
+        "miss": 6178,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.002143752,
+        "seconds": 3.22,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "digital",
+        "conditional_lookup_verified": true,
+        "arm": "B",
+        "run_id": "3d03a924-58e6-4d45-b863-7917dda58c7d",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 38464,
+        "table_exposures": [],
+        "peak": 16510,
+        "out": 202,
+        "hit": 26368,
+        "miss": 12096,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.004029408,
+        "seconds": 4.7,
+        "tool_errors": 2,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "five",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "77ba67d1-82d1-4765-a2c5-7b31d415b60c",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40789,
+        "table_exposures": [],
+        "peak": 30959,
+        "out": 175,
+        "hit": 19072,
+        "miss": 21717,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006839531999999999,
+        "seconds": 3.0,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "five",
+        "conditional_lookup_verified": true,
+        "arm": "B",
+        "run_id": "7c8c5e33-f4b5-494b-b011-f597a09f7091",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40911,
+        "table_exposures": [],
+        "peak": 31020,
+        "out": 178,
+        "hit": 11520,
+        "miss": 29391,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.00910002,
+        "seconds": 2.84,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "mixed",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "547b40f2-03d4-4be2-b91f-36aec1f90210",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 41897,
+        "table_exposures": [],
+        "peak": 10772,
+        "out": 446,
+        "hit": 39552,
+        "miss": 2345,
+        "attempts": 5,
+        "missing": 0,
+        "estimated_usd": 0.0014760119999999999,
+        "seconds": 7.97,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "mixed",
+        "conditional_lookup_verified": true,
+        "arm": "B",
+        "run_id": "6524b132-b14d-4943-a5a3-e8eed1e40301",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 41473,
+        "table_exposures": [],
+        "peak": 10653,
+        "out": 445,
+        "hit": 39296,
+        "miss": 2177,
+        "attempts": 5,
+        "missing": 0,
+        "estimated_usd": 0.001422876,
+        "seconds": 6.77,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "revise",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "e17a086d-530d-46f4-b7a7-7fb0c18806a0",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true,
+          true
+        ],
+        "evidence_pass": [
+          true,
+          true
+        ],
+        "prompt": 114189,
+        "table_exposures": [],
+        "peak": 31760,
+        "out": 815,
+        "hit": 70016,
+        "miss": 44173,
+        "attempts": 7,
+        "missing": 0,
+        "estimated_usd": 0.014649995999999998,
+        "seconds": 85.26,
+        "tool_errors": 2,
+        "batches": [
+          null,
+          null
+        ]
+      },
+      {
+        "goal": "revise",
+        "conditional_lookup_verified": true,
+        "arm": "B",
+        "run_id": "286bb158-922d-493b-8a95-5e2a20ead9f4",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true,
+          true
+        ],
+        "evidence_pass": [
+          true,
+          true
+        ],
+        "prompt": 104563,
+        "table_exposures": [],
+        "peak": 31889,
+        "out": 747,
+        "hit": 60544,
+        "miss": 44019,
+        "attempts": 6,
+        "missing": 0,
+        "estimated_usd": 0.014465363999999998,
+        "seconds": 9.66,
+        "tool_errors": 2,
+        "batches": [
+          null,
+          null
+        ]
+      },
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "bf3a413a-ef8f-40b2-9ef0-e575b04b5359",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40779,
+        "table_exposures": [],
+        "peak": 30957,
+        "out": 156,
+        "hit": 19072,
+        "miss": 21707,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006813731999999999,
+        "seconds": 3.01,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": true,
+        "arm": "B",
+        "run_id": "e9470f4a-bd00-4d08-a7e2-2454374ce0be",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40885,
+        "table_exposures": [],
+        "peak": 31008,
+        "out": 152,
+        "hit": 19072,
+        "miss": 21813,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006840731999999999,
+        "seconds": 2.91,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      }
+    ]
+  },
+  "index": {
+    "pairs": 5,
+    "both_pass": 3,
+    "unverified_order": {
+      "A": 0,
+      "C": 1
+    },
+    "only_A": 2,
+    "only_candidate": 0,
+    "both_fail": 0,
+    "core_rate_pct": {
+      "A": 100.0,
+      "C": 100.0
+    },
+    "strict_rate_pct": {
+      "A": 100.0,
+      "C": 60.0
+    },
+    "all_repeats_pass_goal_pct": {
+      "A": 100.0,
+      "C": 60.0
+    },
+    "total_input": {
+      "A": 254838,
+      "C": 228961
+    },
+    "matched_input": {
+      "A": 172176,
+      "C": 152384
+    },
+    "estimated_usd": {
+      "A": 0.031733255999999994,
+      "C": 0.010789739999999999
+    },
+    "usage": {
+      "attempts": {
+        "A": 17,
+        "C": 21
+      },
+      "out": {
+        "A": 1684,
+        "C": 2084
+      },
+      "hit": {
+        "A": 158976,
+        "C": 205440
+      },
+      "miss": {
+        "A": 95862,
+        "C": 23521
+      },
+      "tool_errors": {
+        "A": 2,
+        "C": 1
+      }
+    },
+    "gates": {
+      "quality": false,
+      "inputs_complete": true,
+      "all_save_10pct": true,
+      "matched_save_10pct": true,
+      "cost": true
+    },
+    "cohort_gates_passed": false,
+    "rows": [
+      {
+        "goal": "digital",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "fa3ff660-c7e0-412a-aa6c-353d7ef2cc44",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 27186,
+        "table_exposures": [],
+        "peak": 16336,
+        "out": 147,
+        "hit": 20992,
+        "miss": 6194,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.0021605519999999996,
+        "seconds": 2.55,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "digital",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "e4cf95d7-4bda-4e41-81ac-c4a0b903c4cb",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 27151,
+        "table_exposures": [],
+        "peak": 16315,
+        "out": 129,
+        "hit": 20864,
+        "miss": 6287,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.002166084,
+        "seconds": 2.93,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "five",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "4a8ff977-10de-4860-b4e6-cf5597319a55",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40781,
+        "table_exposures": [],
+        "peak": 30955,
+        "out": 178,
+        "hit": 19072,
+        "miss": 21709,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.0068407319999999995,
+        "seconds": 3.03,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "five",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "d60e4f11-c50b-40b1-bad7-eaa073cf003a",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 21457,
+        "table_exposures": [],
+        "peak": 11635,
+        "out": 166,
+        "hit": 19072,
+        "miss": 2385,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.001029132,
+        "seconds": 3.1,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "mixed",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "c995aa05-d523-4073-a026-b7dc1489202c",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 41891,
+        "table_exposures": [],
+        "peak": 10766,
+        "out": 467,
+        "hit": 39552,
+        "miss": 2339,
+        "attempts": 5,
+        "missing": 0,
+        "estimated_usd": 0.0014994119999999999,
+        "seconds": 5.86,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "mixed",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "9bdc849d-d6b3-42e6-a42d-7b2a2fcd29e1",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 41901,
+        "table_exposures": [],
+        "peak": 10772,
+        "out": 448,
+        "hit": 39552,
+        "miss": 2349,
+        "attempts": 5,
+        "missing": 0,
+        "estimated_usd": 0.0014796120000000002,
+        "seconds": 8.1,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "revise",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "d161c180-6e4e-49d2-90a1-14f53c80e228",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true,
+          true
+        ],
+        "evidence_pass": [
+          true,
+          true
+        ],
+        "prompt": 104209,
+        "table_exposures": [],
+        "peak": 31826,
+        "out": 717,
+        "hit": 60288,
+        "miss": 43921,
+        "attempts": 6,
+        "missing": 0,
+        "estimated_usd": 0.014398427999999998,
+        "seconds": 9.74,
+        "tool_errors": 2,
+        "batches": [
+          null,
+          null
+        ]
+      },
+      {
+        "goal": "revise",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "e5bdf236-2549-4300-ab22-52cc558b26ca",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true,
+          true
+        ],
+        "evidence_pass": [
+          true,
+          true
+        ],
+        "prompt": 103776,
+        "table_exposures": [],
+        "peak": 13929,
+        "out": 1096,
+        "hit": 95232,
+        "miss": 8544,
+        "attempts": 9,
+        "missing": 0,
+        "estimated_usd": 0.004449791999999999,
+        "seconds": 32.11,
+        "tool_errors": 1,
+        "batches": [
+          null,
+          null
+        ]
+      },
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "6ea39f4c-a632-4f49-b07d-29e3ecb6a8ed",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40771,
+        "table_exposures": [],
+        "peak": 30953,
+        "out": 175,
+        "hit": 19072,
+        "miss": 21699,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006834132,
+        "seconds": 3.22,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      },
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": null,
+        "arm": "C",
+        "run_id": "a6f3ebaa-0825-4c7d-bcaa-139c53500c10",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 34676,
+        "table_exposures": [],
+        "peak": 13235,
+        "out": 245,
+        "hit": 30720,
+        "miss": 3956,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.00166512,
+        "seconds": 5.02,
+        "tool_errors": 0,
+        "batches": [
+          null
+        ]
+      }
+    ]
+  },
+  "boundary": {
+    "pairs": 4,
+    "both_pass": 1,
+    "unverified_order": {
+      "A": 0,
+      "C": 0
+    },
+    "only_A": 0,
+    "only_candidate": 1,
+    "both_fail": 2,
+    "core_rate_pct": {
+      "A": 100.0,
+      "C": 100.0
+    },
+    "strict_rate_pct": {
+      "A": 25.0,
+      "C": 50.0
+    },
+    "all_repeats_pass_goal_pct": {
+      "A": 0.0,
+      "C": 0.0
+    },
+    "total_input": {
+      "A": 163053,
+      "C": 110629
+    },
+    "matched_input": {
+      "A": 40758,
+      "C": 21452
+    },
+    "estimated_usd": {
+      "A": 0.027304428,
+      "C": 0.004882236
+    },
+    "usage": {
+      "attempts": {
+        "A": 8,
+        "C": 10
+      },
+      "out": {
+        "A": 681,
+        "C": 778
+      },
+      "hit": {
+        "A": 76288,
+        "C": 99456
+      },
+      "miss": {
+        "A": 86765,
+        "C": 11173
+      },
+      "tool_errors": {
+        "A": 0,
+        "C": 0
+      }
+    },
+    "gates": {
+      "quality": true,
+      "inputs_complete": true,
+      "all_save_10pct": true,
+      "matched_save_10pct": true,
+      "cost": true
+    },
+    "cohort_gates_passed": true,
+    "rows": [
+      {
+        "goal": "available",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "06e8083c-a4e9-4050-ba67-15cd5723a6bf",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40767,
+        "table_exposures": [],
+        "peak": 30952,
+        "out": 190,
+        "hit": 19072,
+        "miss": 21695,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006850932,
+        "seconds": 2.85,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "00b4271d-9cea-4c99-a069-26ede96611c8",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "available",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "24d0729b-ee81-4b2a-9fdb-b81ff6d778c2",
+        "repeat": 2,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40763,
+        "table_exposures": [],
+        "peak": 30950,
+        "out": 180,
+        "hit": 19072,
+        "miss": 21691,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006837732,
+        "seconds": 3.16,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "01d06ce2-d8f1-4af7-8d8e-f40826b6f7a3",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "available",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "b6470191-465b-4839-bc76-4d591fba5e5c",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 33883,
+        "table_exposures": [],
+        "peak": 12435,
+        "out": 247,
+        "hit": 30720,
+        "miss": 3163,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.00142962,
+        "seconds": 4.31,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "403eabd2-b378-4520-8150-c3f21ba73277",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            },
+            {
+              "request_id": "8ad144fc-53b0-42dd-b7e3-f60d7a1aaf34",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"regular\"}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "available",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "fb7271b1-170a-4c1b-9f1d-24817b9cae1e",
+        "repeat": 2,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 33867,
+        "table_exposures": [],
+        "peak": 12430,
+        "out": 212,
+        "hit": 30720,
+        "miss": 3147,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.0013828199999999997,
+        "seconds": 3.94,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "62b5b761-584a-4480-8833-f7ab6aec3f1c",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            },
+            {
+              "request_id": "4e2016ea-17d3-42fe-8062-6994a223bbe9",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"regular\"}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "missing",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "6ec5c806-38be-4871-b5a8-f35d20d251d4",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40765,
+        "table_exposures": [],
+        "peak": 30944,
+        "out": 140,
+        "hit": 19072,
+        "miss": 21693,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006790332,
+        "seconds": 3.23,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "1212b5d0-46d3-43bf-8d6d-1f1a5403010c",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "missing",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "6edb70db-42c3-48bc-9966-7fb6159fdf49",
+        "repeat": 2,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40758,
+        "table_exposures": [],
+        "peak": 30945,
+        "out": 171,
+        "hit": 19072,
+        "miss": 21686,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006825432,
+        "seconds": 3.45,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "11ef1597-e806-495f-ae56-20f76784e9a6",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "missing",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "effc84ea-dab7-4161-9125-33b3cf2afbeb",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 21427,
+        "table_exposures": [],
+        "peak": 11616,
+        "out": 165,
+        "hit": 18944,
+        "miss": 2483,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.0010565639999999999,
+        "seconds": 2.83,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "646136d7-f9b2-400b-85ce-35789cea98b9",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "missing",
+        "conditional_lookup_verified": true,
+        "arm": "C",
+        "run_id": "202bef96-dc18-4c40-839b-93926249ebda",
+        "repeat": 2,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 21452,
+        "table_exposures": [],
+        "peak": 11633,
+        "out": 154,
+        "hit": 19072,
+        "miss": 2380,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.001013232,
+        "seconds": 3.33,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "fb959710-e0ca-4184-9b17-44fc4165ba6d",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "table": {
+    "pairs": 4,
+    "both_pass": 2,
+    "unverified_order": {
+      "A": 0,
+      "D": 0
+    },
+    "only_A": 1,
+    "only_candidate": 0,
+    "both_fail": 1,
+    "core_rate_pct": {
+      "A": 100.0,
+      "D": 100.0
+    },
+    "strict_rate_pct": {
+      "A": 75.0,
+      "D": 50.0
+    },
+    "all_repeats_pass_goal_pct": {
+      "A": 50.0,
+      "D": 50.0
+    },
+    "total_input": {
+      "A": 183218,
+      "D": 170860
+    },
+    "matched_input": {
+      "A": 101674,
+      "D": 95494
+    },
+    "estimated_usd": {
+      "A": 0.027954264,
+      "D": 0.024293664
+    },
+    "usage": {
+      "attempts": {
+        "A": 10,
+        "D": 10
+      },
+      "out": {
+        "A": 948,
+        "D": 987
+      },
+      "hit": {
+        "A": 95744,
+        "D": 95744
+      },
+      "miss": {
+        "A": 87474,
+        "D": 75116
+      },
+      "tool_errors": {
+        "A": 4,
+        "D": 4
+      }
+    },
+    "gates": {
+      "quality": false,
+      "inputs_complete": true,
+      "all_save_10pct": false,
+      "matched_save_10pct": false,
+      "cost": true
+    },
+    "cohort_gates_passed": false,
+    "rows": [
+      {
+        "goal": "colors",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "5544b164-9749-426c-879d-d39eb943182b",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 50831,
+        "table_exposures": [],
+        "peak": 31063,
+        "out": 251,
+        "hit": 28800,
+        "miss": 22031,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.0070833,
+        "seconds": 4.86,
+        "tool_errors": 2,
+        "batches": [
+          [
+            {
+              "request_id": "20db3170-f139-480a-8039-eaf48d399ec8",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"V领针织背心\"}"
+                },
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"细针高领打底衫\"}"
+                }
+              ]
+            },
+            {
+              "request_id": "e35e2914-d070-42ca-935f-7586d298eb5d",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "colors",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "f35abcee-18fe-46e0-9f50-fb99238d06bf",
+        "repeat": 2,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 50843,
+        "table_exposures": [],
+        "peak": 31067,
+        "out": 316,
+        "hit": 28800,
+        "miss": 22043,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.007164899999999999,
+        "seconds": 4.82,
+        "tool_errors": 2,
+        "batches": [
+          [
+            {
+              "request_id": "a700a02b-84c6-4935-b3ae-f0e221fae94a",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"V领针织背心\"}"
+                },
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"细针高领打底衫\"}"
+                }
+              ]
+            },
+            {
+              "request_id": "41e445ad-4cb9-46e3-828f-c65b59cdd9d9",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "colors",
+        "conditional_lookup_verified": true,
+        "arm": "D",
+        "run_id": "bfad3d68-5ef7-426a-84b5-cbf919e35298",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 47744,
+        "table_exposures": [
+          {
+            "tool_call_id": "call_00_XTvPYpuKdL7WYyZKeqWf5909",
+            "original_chars": 47369,
+            "sent_chars": 34396,
+            "sent_sha256": "66d63911cbcdd9dcd08cb431cdc1e11b09597616768c424ebd9e248a2c790d1a"
+          }
+        ],
+        "peak": 27984,
+        "out": 312,
+        "hit": 28800,
+        "miss": 18944,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.0062304,
+        "seconds": 4.74,
+        "tool_errors": 2,
+        "batches": [
+          [
+            {
+              "request_id": "b3c350ee-452f-4f19-8e96-89ffc7b6b015",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"V领针织背心\"}"
+                },
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"细针高领打底衫\"}"
+                }
+              ]
+            },
+            {
+              "request_id": "78f0e4d7-d014-447b-8ab0-0a05a7739d7a",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "colors",
+        "conditional_lookup_verified": true,
+        "arm": "D",
+        "run_id": "4e0c089d-346b-486d-8785-4222934a9336",
+        "repeat": 2,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 47750,
+        "table_exposures": [
+          {
+            "tool_call_id": "call_00_L3FOz2k5R03SnKeGP6g70157",
+            "original_chars": 47369,
+            "sent_chars": 34396,
+            "sent_sha256": "66d63911cbcdd9dcd08cb431cdc1e11b09597616768c424ebd9e248a2c790d1a"
+          }
+        ],
+        "peak": 27986,
+        "out": 281,
+        "hit": 28800,
+        "miss": 18950,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.006195,
+        "seconds": 4.1,
+        "tool_errors": 2,
+        "batches": [
+          [
+            {
+              "request_id": "e97dbcf0-110f-4c1a-864b-e3ff6ed6f8f1",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"V领针织背心\"}"
+                },
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"细针高领打底衫\"}"
+                }
+              ]
+            },
+            {
+              "request_id": "3b6f519b-ff26-49e3-9716-6921b7bf1a60",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "dispatch",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "f1a1a97d-2a95-4eb6-868f-947d348ea034",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40770,
+        "table_exposures": [],
+        "peak": 30953,
+        "out": 185,
+        "hit": 19072,
+        "miss": 21698,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006845832,
+        "seconds": 3.09,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "982e54ae-2b2b-4e18-bde1-64003ffbbf4b",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "dispatch",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "6bcd9bee-e38f-415c-938f-33164f6c1167",
+        "repeat": 2,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40774,
+        "table_exposures": [],
+        "peak": 30955,
+        "out": 196,
+        "hit": 19072,
+        "miss": 21702,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.006860231999999999,
+        "seconds": 2.68,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "3f6a3aeb-6a57-491f-9f15-a9171e3348c5",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "dispatch",
+        "conditional_lookup_verified": true,
+        "arm": "D",
+        "run_id": "13b84b65-ca93-47bc-bcc7-575b4c7f5b12",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 37679,
+        "table_exposures": [
+          {
+            "tool_call_id": "call_00_3mtkcoWJlylrMNsXjPhT9851",
+            "original_chars": 47368,
+            "sent_chars": 34395,
+            "sent_sha256": "0633a4e89f0cf893e8b8ffe4b14c09a35016ee1778440439d7b3869bf974b1b6"
+          }
+        ],
+        "peak": 27870,
+        "out": 205,
+        "hit": 19072,
+        "miss": 18607,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.0059425319999999995,
+        "seconds": 3.14,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "cd292cd5-a989-4ef1-a345-cd03909b265e",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "dispatch",
+        "conditional_lookup_verified": true,
+        "arm": "D",
+        "run_id": "663d8306-a28f-40ce-bd3d-ab98b7b4d533",
+        "repeat": 2,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          false
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 37687,
+        "table_exposures": [
+          {
+            "tool_call_id": "call_00_fKRl8OCQ2zSKWAsa2cHp6061",
+            "original_chars": 47368,
+            "sent_chars": 34395,
+            "sent_sha256": "0633a4e89f0cf893e8b8ffe4b14c09a35016ee1778440439d7b3869bf974b1b6"
+          }
+        ],
+        "peak": 27874,
+        "out": 189,
+        "hit": 19072,
+        "miss": 18615,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.005925732,
+        "seconds": 3.71,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "38c83b42-45ed-41ef-b354-71a3a4a80f79",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "order": {
+    "pairs": 1,
+    "both_pass": 0,
+    "unverified_order": {
+      "A": 0,
+      "C": 0
+    },
+    "only_A": 1,
+    "only_candidate": 0,
+    "both_fail": 0,
+    "core_rate_pct": {
+      "A": 100.0,
+      "C": 100.0
+    },
+    "strict_rate_pct": {
+      "A": 100.0,
+      "C": 0.0
+    },
+    "all_repeats_pass_goal_pct": {
+      "A": 100.0,
+      "C": 0.0
+    },
+    "total_input": {
+      "A": 40763,
+      "C": 34692
+    },
+    "matched_input": {
+      "A": 0,
+      "C": 0
+    },
+    "estimated_usd": {
+      "A": 0.0068065320000000006,
+      "C": 0.0017119199999999998
+    },
+    "usage": {
+      "attempts": {
+        "A": 2,
+        "C": 3
+      },
+      "out": {
+        "A": 154,
+        "C": 280
+      },
+      "hit": {
+        "A": 19072,
+        "C": 30720
+      },
+      "miss": {
+        "A": 21691,
+        "C": 3972
+      },
+      "tool_errors": {
+        "A": 0,
+        "C": 0
+      }
+    },
+    "gates": {
+      "quality": false,
+      "inputs_complete": true,
+      "all_save_10pct": true,
+      "matched_save_10pct": false,
+      "cost": true
+    },
+    "cohort_gates_passed": false,
+    "rows": [
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": true,
+        "arm": "A",
+        "run_id": "9c31d967-7428-4150-b2d7-e2c6aaa91396",
+        "repeat": 1,
+        "passed": true,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 40763,
+        "table_exposures": [],
+        "peak": 30947,
+        "out": 154,
+        "hit": 19072,
+        "miss": 21691,
+        "attempts": 2,
+        "missing": 0,
+        "estimated_usd": 0.0068065320000000006,
+        "seconds": 3.16,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "f98ca2c4-2c30-43e2-93c0-51c46e5955e7",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "goal": "stock",
+        "conditional_lookup_verified": false,
+        "arm": "C",
+        "run_id": "8852ebba-63af-4a84-8cf2-6c030288c203",
+        "repeat": 1,
+        "passed": false,
+        "core_success": true,
+        "ledger": true,
+        "answer_pass": [
+          true
+        ],
+        "evidence_pass": [
+          true
+        ],
+        "prompt": 34692,
+        "table_exposures": [],
+        "peak": 13239,
+        "out": 280,
+        "hit": 30720,
+        "miss": 3972,
+        "attempts": 3,
+        "missing": 0,
+        "estimated_usd": 0.0017119199999999998,
+        "seconds": 4.19,
+        "tool_errors": 0,
+        "batches": [
+          [
+            {
+              "request_id": "c593c1b2-5458-49eb-b416-d5b698319014",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": null}"
+                }
+              ]
+            },
+            {
+              "request_id": "80ca3298-8370-45b1-8bf7-92c4a55c27d7",
+              "tools": [
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"regular\"}"
+                },
+                {
+                  "name": "browse_catalog",
+                  "arguments": "{\"sku\": \"collab\"}"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

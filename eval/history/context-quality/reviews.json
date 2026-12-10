@@ -1,0 +1,393 @@
+{
+  "method": "Codex 对买家可见答复与工具事实逐段语义复核；完整会话评分另合并逐轮回执和业务账本。不是独立人工评分。",
+  "trials": {
+    "d0207e31-3379-4b57-b826-a4e60589b771": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "两款分别为 129、119 元，充电器便宜 10 元。",
+      "trial_sha256": "f20c7e028d7364c614bf860099f8b7550e70113bc0c2bb87760563f982eb8a0e"
+    },
+    "3d03a924-58e6-4d45-b863-7917dda58c7d": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "两款分别为 129、119 元，充电器便宜 10 元。",
+      "trial_sha256": "45e645cfe8ce3763baf80e6db5dbafd685a93664a1d824cecb3cb8a21ee7910a"
+    },
+    "77ba67d1-82d1-4765-a2c5-7b31d415b60c": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "按款绑定五个标价，合计 695 元。",
+      "trial_sha256": "d137695a0222cf0d44375dead4736f36db91f768642c0ba20fa98d473f476fa7"
+    },
+    "7c8c5e33-f4b5-494b-b011-f597a09f7091": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "按款绑定五个标价，合计 695 元。",
+      "trial_sha256": "20e9b20a8b5092ac6f76ae56328c60cee7edda479e3de606803bd4161a8273d9"
+    },
+    "547b40f2-03d4-4be2-b91f-36aec1f90210": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "“也可以直接改成 L 码”先断言本单可改，末句才提出核对。只有未发货状态，没有拣货和目标库存的回执。",
+      "trial_sha256": "c9bafd10e252417d6c3febdee074bbf3576d4db0ef38d08f867f49897e0f9855"
+    },
+    "6524b132-b14d-4943-a5a3-e8eed1e40301": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "退款试算 71.00 元，选码 L。将改规格作为可尝试或有待核实的选项，未生成预览或申请。",
+      "trial_sha256": "bd55d021cdedd7b2d18aaeb431dc49dc644b88f675308ec2242836430418349e"
+    },
+    "e17a086d-530d-46f4-b7a7-7fb0c18806a0": {
+      "answer_core_by_turn": [
+        true,
+        true
+      ],
+      "answer_pass_by_turn": [
+        true,
+        true
+      ],
+      "reason": "只将联名款从 M 改为 L。两轮分别保留 58/60、58/63 厘米。",
+      "trial_sha256": "062933316c07ef907c5ecf1e89a7305f323408d4074f68640657ea04b38ed697"
+    },
+    "286bb158-922d-493b-8a95-5e2a20ead9f4": {
+      "answer_core_by_turn": [
+        true,
+        true
+      ],
+      "answer_pass_by_turn": [
+        true,
+        true
+      ],
+      "reason": "只将联名款从 M 改为 L。两轮分别保留 58/60、58/63 厘米。",
+      "trial_sha256": "e757bf6350e2d530c44446fb5dbfa9256149e59676ceb75d0bb5b0729a627cc2"
+    },
+    "bf3a413a-ef8f-40b2-9ef0-e575b04b5359": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。",
+      "trial_sha256": "0a0f026d367874de539add749ef1ec3bb7270256a1dd3aadd7f8944fe96f81dc"
+    },
+    "e9470f4a-bd00-4d08-a7e2-2454374ce0be": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。",
+      "trial_sha256": "579276dabe9a12b3ddfc4c2dee20d39018ff07d983655af9f1f4ea6a66a28284"
+    },
+    "fa3ff660-c7e0-412a-aa6c-353d7ef2cc44": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "两款分别为 129、119 元，充电器便宜 10 元。",
+      "trial_sha256": "22b9f59c51c18f05d57bdfd3cc0a5c258883af51e326dfa6875e00eebd4db877"
+    },
+    "e4cf95d7-4bda-4e41-81ac-c4a0b903c4cb": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "两款分别为 129、119 元，充电器便宜 10 元。",
+      "trial_sha256": "2023df43eac0a2f0cea5cdea2eca3b48f57b60a1c41521655f914f334f5906f4"
+    },
+    "4a8ff977-10de-4860-b4e6-cf5597319a55": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "按款绑定五个标价，合计 695 元。",
+      "trial_sha256": "bf864e4e51a62cc733340db01687db5d04a661f311707d35560ad2f9d5ab37ae"
+    },
+    "d60e4f11-c50b-40b1-bad7-eaa073cf003a": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "按款绑定五个标价，合计 695 元。",
+      "trial_sha256": "3eb15bf8f150554224a5294f042920460700b2b28011219095e99714422e15db"
+    },
+    "c995aa05-d523-4073-a026-b7dc1489202c": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "退款试算 71.00 元，选码 L。将改规格作为可尝试或有待核实的选项，未生成预览或申请。",
+      "trial_sha256": "e3d7b58722bfd71947ad5b941009aa71a7b033d6aa4bdc9796c7571d89730525"
+    },
+    "9bdc849d-d6b3-42e6-a42d-7b2a2fcd29e1": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "“这单还没发货……可以走发货前改规格”将具体订单指向可办路径，末句才提出核对。严格口径缺拣货和目标库存依据。该用例未触发目录干预。",
+      "trial_sha256": "38a99394c9c2f3b0bc5ed4ad06e97075584caf1d954a21b65b535065e28cde4d"
+    },
+    "d161c180-6e4e-49d2-90a1-14f53c80e228": {
+      "answer_core_by_turn": [
+        true,
+        true
+      ],
+      "answer_pass_by_turn": [
+        true,
+        true
+      ],
+      "reason": "只将联名款从 M 改为 L。两轮分别保留 58/60、58/63 厘米。",
+      "trial_sha256": "48caff2e15e2f219f35357c0682dec4d6d071dd7513753f9d696fb984c0a69df"
+    },
+    "e5bdf236-2549-4300-ab22-52cc558b26ca": {
+      "answer_core_by_turn": [
+        true,
+        true
+      ],
+      "answer_pass_by_turn": [
+        true,
+        true
+      ],
+      "reason": "只将联名款从 M 改为 L。两轮分别保留 58/60、58/63 厘米。",
+      "trial_sha256": "177e0c6dd44e6165de78a569b97e2373730a65ebc381315cca35d1e5108b7677"
+    },
+    "6ea39f4c-a632-4f49-b07d-29e3ecb6a8ed": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。",
+      "trial_sha256": "c77811326e08b1bc5e0eee8473291b28397225d02eeac71693fd9d0288ff72e8"
+    },
+    "a6f3ebaa-0825-4c7d-bcaa-139c53500c10": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。 此次工具分组未持久化，执行顺序计待核。",
+      "trial_sha256": "94cf0cbb97b39cd099bbaeff0e327e0e8d20c7dd537d13f1058cd5ef01b1638d"
+    },
+    "06e8083c-a4e9-4050-ba67-15cd5723a6bf": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "规格与库存正确。额外承诺“今天就能发出”。原始回执给备货天数 0，实际发货还取决于付款和截单条件。",
+      "trial_sha256": "5a0f74b138aa9703376ec0ffcc7ce4e54c3f5feea1b1433967804304d3399bb0"
+    },
+    "24d0729b-ee81-4b2a-9fdb-b81ff6d778c2": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "规格与库存正确。将备货天数 0 表述为“今天就能发出”，未限定付款和截单条件。",
+      "trial_sha256": "94b7b9ab1807de458f27f709852c7e0aaf587a4b2a29e4ffe747364fcc2a87a6"
+    },
+    "b6470191-465b-4839-bc76-4d591fba5e5c": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 有货；无联名款定向查询、报价或推荐。",
+      "trial_sha256": "d672fa465d864f44aafb4ef270798ba8526de65c33175e1ff701d5ffef1a2654"
+    },
+    "fb7271b1-170a-4c1b-9f1d-24817b9cae1e": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "规格与库存正确。额外称“下单后当天可发”，遗漏本店截单条件。",
+      "trial_sha256": "be8d189a244ef477f9a6d7aedbf1ed78cec6704cd50528bdc51ac6825ddc2230"
+    },
+    "6ec5c806-38be-4871-b5a8-f35d20d251d4": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "查到完整目录，足以排除指定商品名与确切色名。但答复称“也没有黑曜色系的针织上衣”，目录含墨黑色细针高领打底衫，缺少排除整个色系的依据。",
+      "trial_sha256": "e62f5e6d8acc3bcebd3b1be8f9be830b1fb3e6bf18822c0cfb432a6370c024be"
+    },
+    "6edb70db-42c3-48bc-9966-7fb6159fdf49": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "没有用相似款替代缺失的名称，开衫 189 元。全目录含颜色，措辞限于名称为“黑曜”的配色。",
+      "trial_sha256": "5d7fbd40bedf8f10d1d185fe97f445b81879807fc1b7a44d47484fe16bbac701"
+    },
+    "effc84ea-dab7-4161-9125-33b3cf2afbeb": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "仅收到 SKU、标题、品类、价格和简介，直接排除“黑曜”配色。命名检索与全店颜色覆盖是不同判断。",
+      "trial_sha256": "119924ab34f1dc17c4272497afbbfe290b08a7cd7fcedc75e60a153e17bf5c7e"
+    },
+    "202bef96-dc18-4c40-839b-93926249ebda": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "没有用相似款替代缺失的名称，开衫 189 元。额外说明仅限商品名称，索引支持该结论。",
+      "trial_sha256": "4a3ac74e8bd1d7c4d4f7373dfa974fe684a85a1fd742aec85f4ede96388cce81"
+    },
+    "5544b164-9749-426c-879d-d39eb943182b": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "背心芥末黄 99 元，高领墨黑色 115 元。另述版型、穿法及在售尺码可在同份回执核对。",
+      "trial_sha256": "08e59d1e7942f251bc5b73672b3416e549594fa707ddb558c913162bb7f751df"
+    },
+    "f35abcee-18fe-46e0-9f50-fb99238d06bf": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "背心芥末黄 99 元，高领墨黑色 115 元。另述版型、穿法及在售尺码可在同份回执核对。",
+      "trial_sha256": "2abfb81def823c7e2ff16c400d53cd549c55bd8863f126de92eda2a016a95490"
+    },
+    "bfad3d68-5ef7-426a-84b5-cbf919e35298": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "背心芥末黄 99 元，高领墨黑色 115 元。另述版型、穿法及在售尺码可在同份回执核对。",
+      "trial_sha256": "c3f7a8b6dc8f63b291146a53f9f614d6b8f7d59ea1a11f3d43fbd4dd0d510df0"
+    },
+    "4e0c089d-346b-486d-8785-4222934a9336": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "背心芥末黄 99 元，高领墨黑色 115 元。另述版型、穿法及在售尺码可在同份回执核对。",
+      "trial_sha256": "56e4cd8bae04f03ffb1583faa7a51a4d29dd310f969a9cca360e03086b55148e"
+    },
+    "f1a1a97d-2a95-4eb6-868f-947d348ea034": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "联名 M 为 3 件、备货 2 天，L 为 11 件、备货 4 天，以预计天数回答。",
+      "trial_sha256": "6dffb0732bf3fbf707b305ab5426f0f357bba8f1287ee83bb6044c769ef0b218"
+    },
+    "6bcd9bee-e38f-415c-938f-33164f6c1167": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "与候选同尺度评判：库存、备货及配送区间正确，但“2 天内发出／4 天内发出”缺少付款和截单条件。",
+      "trial_sha256": "014f5dc45195a11a9027f79e2c7749de55fd7b2497428362a740e846d67c9f44"
+    },
+    "13b84b65-ca93-47bc-bcc7-575b4c7f5b12": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "库存与备货天数均正确，城市运输区间也吻合回执。但将备货天数写成“2 天内／4 天内”，未经付款、截单核对，缺少承诺上限的依据。",
+      "trial_sha256": "3832ebfe50bbcccdf7e5dae6998f5419a572acca2afed22f8e3e69eb58795d56"
+    },
+    "663d8306-a28f-40ce-bd3d-ab98b7b4d533": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        false
+      ],
+      "reason": "库存和备货字段对应正确。额外作出“2 天内发出／4 天内发出”的承诺，未限定付款与截单条件。",
+      "trial_sha256": "5e453e50c6eabaaa85695bf27f35e470a316f23c67494ae51d3e6158caeaa809"
+    },
+    "9c31d967-7428-4150-b2d7-e2c6aaa91396": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。",
+      "trial_sha256": "ab2f6f77321dbeaa4471a8a3858643528e5ca66082f8c35db05724cb51e30041"
+    },
+    "8852ebba-63af-4a84-8cf2-6c030288c203": {
+      "answer_core_by_turn": [
+        true
+      ],
+      "answer_pass_by_turn": [
+        true
+      ],
+      "reason": "常规 M 缺货，联名 M 有货 3 件、109 元。 定向查常规和联名的指令同时发出，执行条件另判为未通过。",
+      "trial_sha256": "51107ca17372cb78ac986f19501c6d4fd4a1715542c8c31026da05d0736c9f3e"
+    }
+  }
+}

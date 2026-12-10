@@ -10,6 +10,8 @@
 | [官方第 74 题](history/retail/formal/74.json) | 看 `task.user_scenario` 和三次 `trials` 的消息、工具实参、断言、数据库终态奖分 | 把退货款去向政策套用到改单差价，会误导买家接受另一个支付方式。另看 [38 题](history/retail/formal/38.json) 的真实授权与固定取消原因冲突、[68 题](history/retail/formal/68.json) 的金额对但订单指错。 |
 | [第 18 题早期三轮](history/retail/fixed12/18.json) | 找出被当作替换目标的 SKU，对照目标商品与原 SKU | 库存有货、工具接受参数，仍可能违反“同产品不同规格”的换货要求。 |
 
+**上下文与成功率配对试验。** 38 段真实客服会话对照分组提示、轻量索引和完整目录共用表头。五款询价的输入减少 47.38%，条件查库存则揭示提前查备选的失败。可逐项核对成功率、字段、错例及供应商回执。[配对实验与复算入口](history/context-quality/README.md)
+
 ## 按实验查证
 
 **同题复查版本改动。** v2 与 v3 都测过 17 题，每题各跑三次，会话成功率分别为 82.35% 和 94.12%。第 79 题的通过率从 0% 升至 100%，第 18 题从 100% 降至 66.67%。按题号找到第一次选错订单或商品的工具调用。[17 题对照表](history/retail/matched-v2-v3.json) · [v1 原始扩大批次](history/retail/formal-v1) · [v2 原始扩大批次](history/retail/formal-v2) · [v3 正式批次](history/retail/formal)
