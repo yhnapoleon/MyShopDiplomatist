@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+from contextlib import nullcontext
 from pathlib import Path
 from time import monotonic
 from unittest.mock import patch
@@ -50,6 +51,16 @@ def state(db, buyer, cid, shop):
     }
 
 
+def compact_apparel_browse(original):
+    def query(cur, conv, args):
+        result = original(cur, conv, args)
+        if conv["merchant"] == "apparel" and args.get("sku") is None:
+            return customer_agent.catalog_index(result)
+        return result
+
+    return query
+
+
 def exercise(case, arm, dsn, path):
     name, shop, messages = case
     rec = {
@@ -65,6 +76,15 @@ def exercise(case, arm, dsn, path):
     rec["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
     with (
         patch.object(customer_agent, "SYSTEM", prompt),
+        (
+            patch.object(
+                customer_agent,
+                "browse_catalog",
+                compact_apparel_browse(customer_agent.browse_catalog),
+            )
+            if arm == "C"
+            else nullcontext()
+        ),
         api(dsn, "full"),
         psycopg.connect(dsn, autocommit=True, row_factory=dict_row) as db,
     ):
@@ -141,12 +161,16 @@ def exercise(case, arm, dsn, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--candidate", choices=["B", "C"], default="B")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     admin = os.environ["MODULE2_TEST_ADMIN_DSN"]
     with psycopg.connect(admin, autocommit=True) as conn:
         for number, case in enumerate(CASES):
-            for arm in "AB" if number % 2 == 0 else "BA":
+            order = ("A", args.candidate)
+            if (number % 2 == 1) != (args.candidate == "C"):
+                order = order[::-1]
+            for arm in order:
                 path = args.out / f"{case[0]}-{arm}.json"
                 if path.exists():
                     prior = json.loads(path.read_text("utf8"))
