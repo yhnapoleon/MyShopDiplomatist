@@ -61,6 +61,27 @@ def compact_apparel_browse(original):
     return query
 
 
+def record_tool_batches(complete, observed):
+    def call(messages, tools=(), **kwargs):
+        msg, receipt = complete(messages, tools, **kwargs)
+        if tools and msg.get("tool_calls"):
+            observed.append(
+                {
+                    "request_id": receipt["request_id"],
+                    "tools": [
+                        {
+                            "name": one["function"]["name"],
+                            "arguments": one["function"]["arguments"],
+                        }
+                        for one in msg["tool_calls"]
+                    ],
+                }
+            )
+        return msg, receipt
+
+    return call
+
+
 def exercise(case, arm, dsn, path):
     name, shop, messages = case
     rec = {
@@ -95,8 +116,11 @@ def exercise(case, arm, dsn, path):
         else:
             buyer = "buyer-a"
             client = check_m1.buyer(shop, buyer)
-        if name == "stock":
-            for sku, qty in (("regular", 0), ("collab", 3)):
+        if name in ("stock", "available"):
+            for sku, qty in (
+                ("regular", 3 if name == "available" else 0),
+                ("collab", 0 if name == "available" else 3),
+            ):
                 changed = db.execute(
                     "UPDATE sale_stock SET available=%s WHERE merchant=%s AND sku=%s AND option='M'",
                     (qty, shop, sku),
@@ -110,17 +134,12 @@ def exercise(case, arm, dsn, path):
         start = monotonic()
         try:
             for question in messages:
-                row = turn(db, client, cid, question)
-                # Keep tool results and the public reply. Internal model deliberations are never needed by the grader.
-                latest = db.execute(
-                    "SELECT work FROM turn WHERE conversation_id=%s ORDER BY input_seq DESC LIMIT 1",
-                    (cid,),
-                ).fetchone()["work"]
-                sequence = [
-                    [call["function"]["name"] for call in m["tool_calls"]]
-                    for m in latest.get("messages", [])
-                    if m.get("tool_calls")
-                ]
+                sequence = []
+                observed = record_tool_batches(
+                    customer_agent.customer_model.complete, sequence
+                )
+                with patch.object(customer_agent.customer_model, "complete", observed):
+                    row = turn(db, client, cid, question)
                 rec["turns"].append(
                     {
                         "buyer": question,
@@ -162,16 +181,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--candidate", choices=["B", "C"], default="B")
+    parser.add_argument(
+        "--boundary",
+        action="store_true",
+        help="Run two independent repeats of the new index boundary targets",
+    )
     args = parser.parse_args()
+    if args.boundary and args.candidate != "C":
+        parser.error("The boundary cohort evaluates C")
     args.out.mkdir(exist_ok=True, parents=True)
     admin = os.environ["MODULE2_TEST_ADMIN_DSN"]
     with psycopg.connect(admin, autocommit=True) as conn:
-        for number, case in enumerate(CASES):
+        cases = (
+            json.loads((STUDY / "boundary-cases.json").read_text("utf8"))
+            if args.boundary
+            else CASES
+        )
+        trials = [
+            (case, repeat)
+            for repeat in range(2 if args.boundary else 1)
+            for case in cases
+        ]
+        for number, (case, repeat) in enumerate(trials):
             order = ("A", args.candidate)
-            if (number % 2 == 1) != (args.candidate == "C"):
+            if ((number + repeat) % 2 == 1) != (args.candidate == "C"):
                 order = order[::-1]
             for arm in order:
-                path = args.out / f"{case[0]}-{arm}.json"
+                suffix = f"-{repeat + 1}" if args.boundary else ""
+                path = args.out / f"{case[0]}-{arm}{suffix}.json"
                 if path.exists():
                     prior = json.loads(path.read_text("utf8"))
                     if (
